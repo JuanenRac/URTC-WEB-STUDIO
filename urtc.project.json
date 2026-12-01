@@ -3,7 +3,7 @@
   "ecosystem": "URTC",
   "name": "URTC-WEB-STUDIO",
   "version": "0.5.5",
-  "min_common": "0.3.0",
+  "min_common": "0.3.2",
   "role": "ui",
   "stack": "node",
   "technologies": [
