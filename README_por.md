@@ -422,7 +422,7 @@ As versões dos programas URTC que funcionam em conjunto, e a versão do protoco
 
 ## 🏗️ Compilação e publicação
 
-### GitHub Pages (desativado até o dono o ativar)
+### GitHub Pages (opcional: ativo enquanto a variável do repositório for true)
 
 O repositório pode publicar o site compilado no GitHub Pages (fluxo `.github/workflows/pages.yml`: `npm ci`, verificação de tipos, testes, `npm run build` com o caminho base do projeto e depois `upload-pages-artifact` e `deploy-pages`). **O fluxo é opcional**: os seus dois trabalhos só correm quando a variável do repositório `URTC_PAGES_ENABLED` vale `true` (Settings > Secrets and variables > Actions > Variables), o que acontece desde a primeira release oficial assinada do URTC. A compilação executa então `npm run sync-firmware -- --require-official`: usa apenas o firmware da última release oficial (nunca uma pré-release), recusa qualquer ficheiro sem assinatura de release válida e qualquer imagem de aplicação compilada com a chave pública de desenvolvimento, pelo que a página publicada não pode conter imagens da chave de desenvolvimento. O Pages também tem de ser ativado uma vez (Settings > Pages > Source: GitHub Actions); com a variável por definir o fluxo é ignorado. O Web Serial precisa de um navegador baseado em Chromium e de https, que o Pages fornece.
 
