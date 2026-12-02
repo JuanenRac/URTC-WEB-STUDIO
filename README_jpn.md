@@ -424,7 +424,7 @@ npm run preview
 
 ## 🏗️ ビルドとリリース
 
-### GitHub Pages（所有者が有効にするまで停止）
+### GitHub Pages（任意：リポジトリ変数が true の間は有効）
 
 このリポジトリは、ビルドしたサイトを GitHub Pages に公開できます（ワークフロー `.github/workflows/pages.yml`：`npm ci`、型チェック、テスト、プロジェクトのベースパスを指定した `npm run build`、続いて `upload-pages-artifact` と `deploy-pages`）。**このワークフローは任意です**。2 つのジョブは、リポジトリ変数 `URTC_PAGES_ENABLED` が `true` のときだけ実行されます（Settings > Secrets and variables > Actions > Variables）。URTC の最初の署名済み正式リリース以降、この値は `true` です。そのときビルドは `npm run sync-firmware -- --require-official` を実行し、最新の正式リリースのファームウェアだけを取得します（プレリリースは使いません）。有効なリリース署名のないファイルや、公開の開発用鍵で作られたアプリケーションイメージは拒否されるため、公開ページに開発用鍵のイメージが含まれることはありません。Pages 自体も一度有効にする必要があります（Settings > Pages > Source: GitHub Actions）。変数が未設定ならワークフローはスキップされます。Web Serial には Chromium 系ブラウザーと https が必要で、Pages は https を提供します。
 

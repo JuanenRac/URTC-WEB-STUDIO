@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 - **The copy of the shared CAN identifiers and vectors is current again:** it takes the reply reason that tells a target refused by the longest pre-heat (the page does not send or read it).
 
+- **The heading of the GitHub Pages section no longer says the workflow is switched off:** the repository variable that turns it on is set, as the text under the heading already said. The eight languages follow.
+
 - **An image of the public development key is confirmed again before it is flashed:** the question was asked only when the signature came from the manifest of an older build; with the signature record next to the image (what is published today) and for the expansion slave it was not asked.
 
 - **README facts checked against the code:** which images carry the development key, what an older manifest holds, the frames of the slave update and the GitHub Pages deployment.

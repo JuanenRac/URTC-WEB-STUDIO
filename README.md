@@ -417,7 +417,7 @@ Which versions of the URTC programs work together, and which protocol version ea
 
 ## 🏗️ Build & Release
 
-### GitHub Pages (switched off until the owner turns it on)
+### GitHub Pages (optional: on while the repository variable is true)
 
 The repository can publish the built site on GitHub Pages (workflow `.github/workflows/pages.yml`: `npm ci`, type check, tests, `npm run build` with the project base path, then `upload-pages-artifact` and `deploy-pages`). **The workflow is optional**: both jobs run only when the repository variable `URTC_PAGES_ENABLED` is `true` (Settings > Secrets and variables > Actions > Variables), which is the case since the first signed official release of URTC. The build then runs `npm run sync-firmware -- --require-official`: it takes the firmware of the newest official release only (never a pre-release), refuses any file without a valid release signature and any application image built with the public development key, so the published page cannot carry development-key images. Pages itself must also be enabled once (Settings > Pages > Source: GitHub Actions); with the variable unset the workflow is skipped. Web Serial needs a Chromium-based browser and https, which Pages provides.
 
