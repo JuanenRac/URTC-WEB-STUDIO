@@ -4,7 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
-- **The copy of the shared CAN identifiers and vectors is current again:** it takes the reply reason that tells a target refused by the longest pre-heat (the page does not send or read it).
+- **The copy of the shared CAN identifiers and vectors is current again:** it takes the reply reason that tells a target refused by the longest pre-heat (the page does not send or read it). The language files take the text of that reason from the shared catalog, in the eight languages.
 
 - **The heading of the GitHub Pages section no longer says the workflow is switched off:** the repository variable that turns it on is set, as the text under the heading already said. The eight languages follow.
 

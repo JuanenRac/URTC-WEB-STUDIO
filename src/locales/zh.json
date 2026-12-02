@@ -850,6 +850,7 @@
     "rack_reply_not_heatable": "已拒绝：该工具没有加热器",
     "rack_reply_held_rate": "已搁置：距上一条命令太近，请稍后重发",
     "rack_reply_unknown_command": "已拒绝：机架不认识此命令",
+    "rack_reply_preheat_limit": "已拒绝：此槽位已达预热上限，请发送0或更换工具",
     "evidence_title": "证据历史",
     "evidence_subtitle": "刷写器、测试器和更新器写入的记录（urtc-evidence/1）：逐条检查，列表按最新优先显示。不会上传任何内容：文件仅在本页中读取。",
     "evidence_choose": "选择证据文件（.json、.jsonl）",

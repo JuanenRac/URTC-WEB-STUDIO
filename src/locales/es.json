@@ -850,6 +850,7 @@
     "rack_reply_not_heatable": "rechazada: esta herramienta no tiene calentador",
     "rack_reply_held_rate": "retenida: demasiado pronto tras la orden anterior, envíala de nuevo más tarde",
     "rack_reply_unknown_command": "rechazada: el rack no conoce esta orden",
+    "rack_reply_preheat_limit": "rechazada: se alcanzó el límite de precalentamiento de esta ranura, envía 0 o cambia la herramienta",
     "evidence_title": "Historial de evidencias",
     "evidence_subtitle": "Los registros (urtc-evidence/1) que escriben el flasheador, el probador y el actualizador: cada uno se comprueba y la lista muestra primero el más reciente. No se sube nada: los archivos se leen en esta página.",
     "evidence_choose": "Elige los archivos de evidencias (.json, .jsonl)",
