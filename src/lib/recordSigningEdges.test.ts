@@ -41,7 +41,7 @@ describe("the key of this browser", () => {
     expect(await loadOrCreateKey(store)).toEqual(first);
   });
   it("is replaced when what was kept is not a usable Ed25519 key or not even JSON", async () => {
-    for (const kept of ["{ nope", JSON.stringify({ kty: "RSA", crv: "Ed25519", d: "a", x: "b" }), JSON.stringify({ kty: "OKP", crv: "Ed25519", x: "b" }), JSON.stringify({ kty: "OKP", crv: "P-256", d: "a", x: "b" })]) {
+    for (const kept of ["{ nope", "null", JSON.stringify({ kty: "RSA", crv: "Ed25519", d: "a", x: "b" }), JSON.stringify({ kty: "OKP", crv: "Ed25519", x: "b" }), JSON.stringify({ kty: "OKP", crv: "P-256", d: "a", x: "b" })]) {
       const store = memoryStore(kept);
       const made = await loadOrCreateKey(store);
       expect(made?.d).toBeTruthy();

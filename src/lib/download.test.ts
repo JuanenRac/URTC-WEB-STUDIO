@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { REVOKE_DELAY_MS, downloadBlob } from "./download";
 
 afterEach(() => {
+  vi.unstubAllGlobals();
   vi.useRealTimers();
   vi.restoreAllMocks();
 });
@@ -35,13 +36,15 @@ describe("saving a blob as a file", () => {
 
   it("uses the page, the URL object and a timer when no environment is given", () => {
     vi.useFakeTimers();
+    const events: string[] = [];
+    const link = { href: "", download: "", style: { display: "" }, click: () => events.push("click"), remove: () => events.push("remove") };
+    vi.stubGlobal("document", { createElement: () => link, body: { appendChild: () => events.push("append") } });
     const create = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:page");
     const revoke = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => undefined);
-    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => undefined);
     downloadBlob(new Blob(["x"]), "a.txt");
     expect(create).toHaveBeenCalledTimes(1);
-    expect(click).toHaveBeenCalledTimes(1);
-    expect(document.querySelector("a[download]")).toBeNull();
+    expect(link.download).toBe("a.txt");
+    expect(events).toEqual(["append", "click", "remove"]);
     expect(revoke).not.toHaveBeenCalled();
     vi.advanceTimersByTime(REVOKE_DELAY_MS - 1);
     expect(revoke).not.toHaveBeenCalled();

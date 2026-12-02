@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A damaged saved signing key no longer turns signing off for good:** when the key kept in the browser was not valid JSON (or was the word null), the key loader gave up and every later record was saved without a signature; it now makes a new key and keeps it. The signing key, the signature check and the file download are tested for their failure paths.
+
 ## [0.5.6] - Current copies of the shared code, a confirmed development key image and texts that say which bootloader takes a key
 
 - **The copy of the shared CAN identifiers and vectors is current again:** it takes the reply reason that tells a target refused by the longest pre-heat (the page does not send or read it). The language files take the text of that reason from the shared catalog, in the eight languages.
