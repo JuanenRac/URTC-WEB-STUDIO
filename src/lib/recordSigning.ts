@@ -62,8 +62,12 @@ export async function loadOrCreateKey(store: KeyStore | null = defaultStore()): 
   try {
     const kept = store?.getItem(KEY_STORAGE_NAME);
     if (kept) {
-      const parsed = JSON.parse(kept) as JsonWebKey;
-      if (parsed.kty === 'OKP' && parsed.crv === 'Ed25519' && parsed.d && parsed.x) return parsed;
+      try {
+        const parsed = JSON.parse(kept) as JsonWebKey | null;
+        if (parsed && parsed.kty === 'OKP' && parsed.crv === 'Ed25519' && parsed.d && parsed.x) return parsed;
+      } catch {
+        // what was kept is not JSON (damaged storage): a new key is made below instead of giving up on signing for good
+      }
     }
     const pair = (await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify'])) as CryptoKeyPair;
     const jwk = await crypto.subtle.exportKey('jwk', pair.privateKey);
