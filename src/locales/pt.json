@@ -850,6 +850,7 @@
     "rack_reply_not_heatable": "recusada: esta ferramenta não tem aquecedor",
     "rack_reply_held_rate": "retida: demasiado cedo após o comando anterior, envie-o de novo mais tarde",
     "rack_reply_unknown_command": "recusada: o rack não conhece este comando",
+    "rack_reply_preheat_limit": "recusada: o limite de pré-aquecimento desta ranhura foi atingido, envie 0 ou troque a ferramenta",
     "evidence_title": "Histórico das evidências",
     "evidence_subtitle": "Os registos (urtc-evidence/1) que o gravador, o testador e o atualizador escrevem: cada um é verificado e a lista mostra primeiro o mais recente. Nada é enviado: os ficheiros são lidos nesta página.",
     "evidence_choose": "Escolha os ficheiros de evidências (.json, .jsonl)",

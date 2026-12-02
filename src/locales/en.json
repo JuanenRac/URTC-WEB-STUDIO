@@ -850,6 +850,7 @@
     "rack_reply_not_heatable": "refused: this tool has no heater",
     "rack_reply_held_rate": "held: too soon after the previous command, send it again later",
     "rack_reply_unknown_command": "refused: the rack does not know this command",
+    "rack_reply_preheat_limit": "refused: the pre-heat limit of this slot was reached, send 0 or swap the tool",
     "evidence_title": "History of the evidence",
     "evidence_subtitle": "The records (urtc-evidence/1) that the flasher, the tester and the updater write: each one is checked and the list shows the newest first. Nothing is uploaded: the files are read in this page.",
     "evidence_choose": "Choose the evidence files (.json, .jsonl)",
