@@ -153,7 +153,7 @@ export function selectEvidence(entries: EvidenceEntry[], filter: EvidenceFilter 
     const r = entry.record;
     if (filter.kind && r.kind !== filter.kind) return false;
     if (filter.outcome && r.outcome !== filter.outcome) return false;
-    if (filter.tool && String(r.tool ?? '').toLowerCase() !== filter.tool.toLowerCase()) return false;
+    if (filter.tool && cell(r.tool).toLowerCase() !== filter.tool.toLowerCase()) return false;
     if (filter.since && entry.time < filter.since) return false;
     if (filter.until && entry.time > filter.until) return false;
     if (filter.onlyInvalid && entry.valid) return false;
@@ -178,13 +178,16 @@ export function summarizeEvidence(entries: EvidenceEntry[]): EvidenceSummary {
   return { records: entries.length, valid, invalid: entries.length - valid, outcomes, kinds, first: times[0] ?? '', last: times[times.length - 1] ?? '' };
 }
 
+/** A value as the text of a cell; one of the wrong type (a record that is not valid) is shown as its JSON text. `String()` throws for an object that has its own `toString`. */
+const cell = (value: unknown): string => (typeof value === 'string' ? value : value === null || value === undefined ? '' : JSON.stringify(value));
+
 /** The columns of the list for one entry. */
 export function evidenceRow(entry: EvidenceEntry) {
   const r = entry.record;
   const subject = (r.subject !== null && typeof r.subject === 'object' && !Array.isArray(r.subject) ? r.subject : {}) as { [key: string]: Json };
   return {
-    time: entry.time, kind: String(r.kind ?? ''), outcome: String(r.outcome ?? ''), tool: String(r.tool ?? ''), subject: String(subject.name ?? ''),
-    versionBefore: String(subject.version_before ?? ''), versionAfter: String(subject.version_after ?? ''),
+    time: entry.time, kind: cell(r.kind), outcome: cell(r.outcome), tool: cell(r.tool), subject: cell(subject.name),
+    versionBefore: cell(subject.version_before), versionAfter: cell(subject.version_after),
     artifacts: Array.isArray(r.artifacts) ? r.artifacts.length : 0, valid: entry.valid, file: entry.file + (entry.line ? `:${entry.line}` : ''),
   };
 }

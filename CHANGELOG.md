@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A damaged evidence record no longer stops the evidence list:** a record whose kind, tool or subject was an object of a certain shape raised an error while the list, the filter or the CSV was built; it is now listed as not valid, with the value written as text. Test added.
+
 - **A damaged saved signing key no longer turns signing off for good:** when the key kept in the browser was not valid JSON (or was the word null), the key loader gave up and every later record was saved without a signature; it now makes a new key and keeps it. The signing key, the signature check and the file download are tested for their failure paths. The coverage floors go to lines 97, functions 96 and branches 93 percent (measured 97.9, 96.4 and 93.4), and the CI log lists the coverage of each file.
 
 ## [0.5.6] - Current copies of the shared code, a confirmed development key image and texts that say which bootloader takes a key
