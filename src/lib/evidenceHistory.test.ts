@@ -122,3 +122,14 @@ describe('the signature of a record', () => {
     }
   });
 });
+
+describe('a record with values of the wrong type', () => {
+  it('is listed as not valid instead of stopping the list, the filter and the CSV', async () => {
+    const odd = { toString: 1, valueOf: 1 };
+    const entries = await parseEvidenceFile('odd.json', JSON.stringify({ ...TEST, kind: odd, outcome: odd, tool: odd, subject: { name: odd, version_before: odd, version_after: odd } }));
+    expect(entries[0].valid).toBe(false);
+    expect(evidenceRow(entries[0]).tool).toBe('{"toString":1,"valueOf":1}');
+    expect(selectEvidence(entries, { tool: 'URTC-TESTER' })).toEqual([]);
+    expect(evidenceCsv(entries)).toContain('toString');
+  });
+});
