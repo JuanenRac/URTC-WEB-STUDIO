@@ -2270,18 +2270,18 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "id": 21,
     "name": "Wire Stripper & Crimper",
     "category": "Expansion (v0.1)",
-    "description": "High-torque crimping actuator driven via expansion TMC5160A 10A stepper driver for automated wiring harness assembly.",
+    "description": "High-torque crimping actuator driven via expansion TMC5160A stepper driver (10 A design aim) for automated wiring harness assembly.",
     "heroMetricLabel": "CRIMP CYCLE",
     "heroMetricUnit": "mm",
     "defaultSetpoint": 4.2,
     "minVal": 0.5,
     "maxVal": 8,
     "pinsUsed": [
-      "Expansion SPI (TMC5160A 10A Driver)",
+      "Expansion SPI (TMC5160A Driver, 10 A design aim)",
       "Expansion DIAG0 (StallGuard)"
     ],
     "features": [
-      "TMC5160 10A High Current Mode",
+      "TMC5160 High Current Mode (10 A design aim)",
       "StallGuard Force Peak",
       "Strip Length Control"
     ],
