@@ -37,7 +37,7 @@
 
 | | |
 |---|---|
-| Version | `0.5.6` |
+| Version | `0.5.7` |
 | Reifegrad | Funktionsfähig |
 | Tests | 1892 (`npm test`) |
 | Technik | Web Serial API / TypeScript |

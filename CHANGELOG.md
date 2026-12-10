@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.5.7] - Signed downgrade order, stricter hand-typed frames and sturdier saved data
+
+- **Current copies of the shared code:** they are those of version 0.3.6 of the shared code.
+
 - **A downgrade needs a signed order:** with the downgrade allowed, the page sends the order `<image>.bin.downgrade` (picked with the image, or published next to it) to a bootloader that asks for it, and does not start the update when there is none. A board with an earlier bootloader is authorised with the fixed message on `0x7FD`, as before; a board that does not say which it is gets both, and each ignores the other.
 
 - **Current copies of the shared CAN identifiers and vectors:** they carry the signed downgrade order and the check of a thermal chunk.
