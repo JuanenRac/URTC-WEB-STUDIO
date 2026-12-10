@@ -40,7 +40,7 @@
     },
     "urtcCanIds.ts": {
       "from": "generated/urtcCanIds.ts",
-      "sha256": "8b9c0f9b1cfc722060d25481145da135f3088fae212de4b96132c0dd77a84fd9"
+      "sha256": "903a10bb6d5bf7a8c8df8b6d664060361250d32100e4122c54a043e5d81a9ef7"
     },
     "urtcTools.ts": {
       "from": "generated/urtcTools.ts",

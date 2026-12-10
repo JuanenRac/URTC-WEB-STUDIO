@@ -41,6 +41,8 @@ export interface BoardVersionInfo {
   patchAware: boolean;
   /** The bootloader that answered reads the patch from the minor field of END_UPDATE. */
   acceptsPatchInEndUpdate: boolean;
+  /** Present and true when the bootloader that answered installs an older version only with a signed order. */
+  wantsSignedDowngrade?: boolean;
   bootMajor?: number;
   bootMinor?: number;
   bootPatch?: number;
@@ -107,6 +109,7 @@ export async function queryMainVersion(bus: VersionBus): Promise<BoardVersionInf
     info.patchAware = true;
     info.appPatch = patch.patch;
     info.acceptsPatchInEndUpdate = patch.acceptsPatchInEndUpdate;
+    if (patch.wantsSignedDowngrade) info.wantsSignedDowngrade = true;
   }
   return info;
 }

@@ -38,6 +38,18 @@ export function recordChunkData(record: ArrayLike<number>, index: number): numbe
   return out;
 }
 
+/** The signed downgrade order travels next to the image as `<image>.bin.downgrade`: 76 bytes, sent on 0x7FD in the same 11 frames of index and seven bytes as the record. */
+export const DOWNGRADE_SUFFIX = '.downgrade';
+
+/** The content of a `.downgrade` file (152 hexadecimal digits on one line) as bytes; anything else is an error and is never ignored. */
+export function parseDowngradeOrder(text: string): Uint8Array {
+  const line = text.trim();
+  if (line.length !== RECORD_SIZE * 2 || !/^[0-9a-fA-F]+$/.test(line)) throw new Error('a .downgrade file holds exactly 152 hexadecimal digits on one line');
+  const out = new Uint8Array(RECORD_SIZE);
+  for (let i = 0; i < RECORD_SIZE; i++) out[i] = parseInt(line.slice(i * 2, i * 2 + 2), 16);
+  return out;
+}
+
 /** The content of a `.imgsig` file (152 hexadecimal digits on one line) as bytes; anything else is an error and is never ignored. */
 export function parseImgsig(text: string): Uint8Array {
   const line = text.trim();

@@ -19,7 +19,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
-  <img src="https://img.shields.io/badge/Tests-1879-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-1892-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Framework-React-61DAFB.svg" alt="React">
   <img src="https://img.shields.io/badge/API-Web%20Serial-green.svg" alt="Web Serial">
   <img src="https://img.shields.io/badge/Tool-Vite-646CFF.svg" alt="Vite">
@@ -39,7 +39,7 @@
 |---|---|
 | 版本 | `0.5.6` |
 | 成熟度 | 可用 |
-| 测试 | 1879 (`npm test`) |
+| 测试 | 1892 (`npm test`) |
 | 技术栈 | Web Serial API / TypeScript |
 | 目标 | 使用者电脑上的网页浏览器 |
 | 真实硬件 | 仅模拟：使用模拟器、替身或仿真测试；此版本没有在真实硬件上运行的记录 |
@@ -170,6 +170,9 @@ CAN ID：
   进度是轮询获取的，而非推送的）。
 - **降级授权**（`0x7FD`）——一个带确认门控的复选框，授权当前尝试绕过
   引导程序的防回滚检查，用于刻意恢复到旧版本。
+  当前版本的引导程序仅在有签名指令时才允许降级：即与 `.bin` 一起选择（或发布在
+  其旁边）的 `<image>.bin.downgrade` 文件。没有它，更新不会开始。旧版引导程序
+  不需要任何文件。
 - **刷写前擦除 F-RAM**（`0x192`），可选，仅限主板。
 - **CAN 错误计数器查询**（`0x7FB`/`0x7FC`，直接从 CAN 控制器自身的错误
   寄存器读取 TEC/REC）——能够区分真实的总线问题与应用/引导程序端的问题。
@@ -382,7 +385,7 @@ npm run preview
 
 ## 🧪 测试
 
-`npm test`（Vitest）运行 1879 个纯逻辑测试：SLCAN 解析、请求与应答的匹配、固件镜像和清单检查、发布签名、工具限值、确认、把模拟器与真实总线分开的规则、轨迹的导出和回放、节点选择器、机架模拟器、保存的会话记录、离线副本、固件同步以及八种界面语言。`npm run lint` 检查源码类型，`npm run test:e2e` 在真实的 Chromium 中针对建模的适配器和板卡运行 25 个端到端检查（`npm run test:coverage` 增加覆盖率下限）。界面和 Web Serial 传输没有自己的单元测试，由端到端检查来驱动它们。这一切都没有针对真实的适配器或板卡运行过。
+`npm test`（Vitest）运行 1892 个纯逻辑测试：SLCAN 解析、请求与应答的匹配、固件镜像和清单检查、发布签名、工具限值、确认、把模拟器与真实总线分开的规则、轨迹的导出和回放、节点选择器、机架模拟器、保存的会话记录、离线副本、固件同步以及八种界面语言。`npm run lint` 检查源码类型，`npm run test:e2e` 在真实的 Chromium 中针对建模的适配器和板卡运行 25 个端到端检查（`npm run test:coverage` 增加覆盖率下限）。界面和 Web Serial 传输没有自己的单元测试，由端到端检查来驱动它们。这一切都没有针对真实的适配器或板卡运行过。
 
 ## 🏗️ 构建与发布
 

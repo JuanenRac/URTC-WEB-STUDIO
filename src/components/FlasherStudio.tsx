@@ -26,7 +26,8 @@ interface FlasherStudioProps {
     remote: RemoteFirmware | undefined,
     opts: { triggerBootloader: boolean; eraseFram: boolean; allowDowngrade: boolean; refuseKeyMismatch?: boolean; imageHeaderPolicy?: HeaderPolicy },
     manifestFile?: File | null,
-    recordFile?: File | null
+    recordFile?: File | null,
+    orderFile?: File | null
   ) => void;
   onStartSwdFlash: (firmwareFile: string, fileObj?: File | null, bootloaderFile?: string, bootloaderObj?: File | null) => void;
   onReadback: () => void;
@@ -110,6 +111,7 @@ export const FlasherStudio: React.FC<FlasherStudioProps> = ({
   // The <image>.manifest.json picked together with a browsed image: a page cannot read a file next to it, so it is picked with it.
   const [customManifest, setCustomManifest] = useState<File | null>(null);
   const [customRecord, setCustomRecord] = useState<File | null>(null);   // the <image>.imgsig picked together with a browsed image
+  const [customOrder, setCustomOrder] = useState<File | null>(null);   // the <image>.bin.downgrade (or <image>.downgrade) picked together with a browsed image
 
   // GitHub Firmware State
   const [githubFirmwares, setGithubFirmwares] = useState<RemoteFirmware[]>([]);
@@ -392,7 +394,7 @@ export const FlasherStudio: React.FC<FlasherStudioProps> = ({
                       )}
                       {customFile && <option value={customFile.name}>{customFile.name} {t('flasher.option_browsed', '(browsed)')}</option>}
                     </select>
-                    <input type="file" accept=".bin,.json,.imgsig" multiple ref={fileInputRef} className="hidden"
+                    <input type="file" accept=".bin,.json,.imgsig,.downgrade" multiple ref={fileInputRef} className="hidden"
                       onChange={(e) => {
                         const picked = Array.from(e.target.files ?? []);
                         const image = picked.find(f => f.name.toLowerCase().endsWith('.bin'));
@@ -400,6 +402,7 @@ export const FlasherStudio: React.FC<FlasherStudioProps> = ({
                           setCustomFile(image);
                           setCustomManifest(picked.find(f => f.name === `${image.name}.manifest.json`) ?? null);
                           setCustomRecord(picked.find(f => f.name === `${image.name}.imgsig`) ?? null);
+                          setCustomOrder(picked.find(f => f.name === `${image.name}.downgrade` || f.name === `${image.name.slice(0, -4)}.downgrade`) ?? null);
                           setSelectedFirmware(image.name);
                         }
                         e.target.value = '';
@@ -445,6 +448,7 @@ export const FlasherStudio: React.FC<FlasherStudioProps> = ({
                       {customRecord
                         ? t('flasher.browsed_record_found', 'Signature record selected: {{name}}', { name: customRecord.name })
                         : t('flasher.browsed_record_hint', 'To flash with its signature record, select the .bin together with its .bin.imgsig (Ctrl-click).')}
+                      {customOrder && ` ${t('flasher.browsed_order_found', 'Signed downgrade order selected: {{name}}', { name: customOrder.name })}`}
                     </div>
                   )}
                   {githubError && <div className="text-[10px] text-red-400 mt-1">{t('flasher.github_listing_error', 'GitHub listing:')} {githubError}</div>}
@@ -499,7 +503,7 @@ export const FlasherStudio: React.FC<FlasherStudioProps> = ({
                       <input type="checkbox" checked={allowDowngrade} disabled={flashTarget === 'slave'} onChange={(e) => setAllowDowngrade(e.target.checked)} className="mt-0.5 accent-amber-500 rounded bg-slate-900 border-slate-700" />
                       <div>
                         <span className="font-semibold block text-slate-200">{t('flasher.downgrade_label', 'Allow downgrade (bypass anti-rollback, CAN 0x7FD)')}</span>
-                        <span className="text-[10px] text-slate-500 block leading-tight mt-0.5">{t('flasher.downgrade_sub', 'Main board only. One-shot per attempt - only lifts the version-ordering check, the full image still transfers and is verified normally.')}</span>
+                        <span className="text-[10px] text-slate-500 block leading-tight mt-0.5">{t('flasher.downgrade_sub', 'Main board only. One-shot per attempt - only lifts the version-ordering check, the full image still transfers and is verified normally. A current bootloader also needs the signed order of that image (<image>.bin.downgrade).')}</span>
                       </div>
                     </label>
 
@@ -530,7 +534,7 @@ export const FlasherStudio: React.FC<FlasherStudioProps> = ({
                     onClick={() => {
                       if (allowDowngrade && !window.confirm(t('flasher.alert_downgrade_confirm', 'You are about to authorize a firmware DOWNGRADE, bypassing the bootloader\'s anti-rollback protection. Continue?'))) return;
                       if (!window.confirm(t('flasher.alert_flash_confirm', 'Flash "{{firmware}}" to the {{target}} now?', { firmware: selectedFirmware, target: flashTarget === 'slave' ? t('flasher.alert_target_slave', 'expansion slave') : t('flasher.alert_target_main', 'main board') }))) return;
-                      onStartCanOta(flashTarget, selectedFirmware, customFile, githubFirmwares.find(f => f.name === selectedFirmware), { triggerBootloader: runAppTrigger, eraseFram, allowDowngrade, refuseKeyMismatch, imageHeaderPolicy }, customFile ? customManifest : null, customFile ? customRecord : null);
+                      onStartCanOta(flashTarget, selectedFirmware, customFile, githubFirmwares.find(f => f.name === selectedFirmware), { triggerBootloader: runAppTrigger, eraseFram, allowDowngrade, refuseKeyMismatch, imageHeaderPolicy }, customFile ? customManifest : null, customFile ? customRecord : null, customFile ? customOrder : null);
                     }}
                     disabled={busy || !isConnected}
                     className="flex-1 py-2.5 px-4 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-slate-950 font-semibold text-xs transition shadow-md shadow-amber-500/10 flex items-center justify-center gap-2"

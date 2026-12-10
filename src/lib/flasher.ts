@@ -205,6 +205,8 @@ export interface PatchInfo {
   side: 'application' | 'bootloader';
   patch: number | undefined; // undefined when the board reported 0xFF
   acceptsPatchInEndUpdate: boolean;
+  /** Present and true when the bootloader installs an older version only with a signed order on 0x7FD. */
+  wantsSignedDowngrade?: boolean;
 }
 
 /** Reads a 0x7E9 frame: length 3 or more (extra bytes ignored), anything shorter is not one. */
@@ -214,6 +216,7 @@ export function parsePatchFrame(data: number[]): PatchInfo | null {
     side: data[0] === 0x00 ? 'application' : 'bootloader',
     patch: data[1] === PATCH_UNKNOWN ? undefined : data[1],
     acceptsPatchInEndUpdate: (data[2] & PATCH_FLAG_ACCEPTS_IN_END_UPDATE) !== 0,
+    ...((data[2] & generated.VERSION_FLAG_SIGNED_DOWNGRADE) !== 0 ? { wantsSignedDowngrade: true } : {}),
   };
 }
 

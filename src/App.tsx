@@ -31,7 +31,7 @@ import { BoardVersionInfo, SlaveVersionInfo, SlaveAppVersionInfo, installedVersi
 import { RemoteFirmware, downloadAsset, downloadAssetText, digestMismatch, GithubReleaseError } from './lib/githubRelease';
 import { readPublishedManifest, requireReadableSidecar, UnreadablePublishedFile } from './lib/publishedFiles';
 import { resolveSignature } from './lib/firmwareSignature';
-import { parseImgsig } from './lib/flashFrames';
+import { DOWNGRADE_SUFFIX, parseDowngradeOrder, parseImgsig } from './lib/flashFrames';
 import { checkReleaseSignature } from './lib/releaseSignature';
 import { validateImage, checkSidecar, resolveVersion } from './lib/firmwareImage';
 import { HeaderPolicy, inspectImage, headerVersionText, hex32, versionPartsFromName } from './lib/imageHeader';
@@ -587,6 +587,33 @@ export default function App() {
     }
   };
 
+  // <file>.downgrade: the signed order that allows this image over a newer version. Only looked for when a downgrade is asked for; same sources as the record,
+  // and, like it, a file that is there but is not an order is an error.
+  const tryFetchDowngradeOrder = async (fileName: string, remote?: RemoteFirmware, orderFile?: File | null): Promise<Uint8Array | null> => {
+    let text: string | null = null;
+    try {
+      if (orderFile) {
+        text = await orderFile.text();
+      } else if (remote) {
+        if (!remote.downgrade) return null;
+        text = await downloadAssetText(fetch, remote.downgrade);
+      } else {
+        const res = await fetch(`${import.meta.env.BASE_URL}firmware/${fileName}${DOWNGRADE_SUFFIX}`);
+        const type = res.headers.get('content-type') ?? '';
+        if (res.ok && !type.includes('text/html')) text = await res.text();
+      }
+    } catch {
+      if (remote) throw new Error(t('flasher.err_downgrade_order_download', 'The signed downgrade order of this image could not be downloaded from the GitHub release.'));
+      return null;
+    }
+    if (text === null) return null;
+    try {
+      return parseDowngradeOrder(text);
+    } catch {
+      throw new Error(t('flasher.err_downgrade_order_bad', 'The signed downgrade order is not valid: it must hold exactly 152 hexadecimal digits on one line.'));
+    }
+  };
+
   const loadFirmwareBytes = async (fwFile: string, fileObj?: File | null, remote?: RemoteFirmware): Promise<Uint8Array> => {
     if (fileObj) return new Uint8Array(await fileObj.arrayBuffer());
     if (remote) return new Uint8Array(await downloadAsset(fetch, remote.asset));
@@ -612,7 +639,8 @@ export default function App() {
     remote: RemoteFirmware | undefined,
     opts: { triggerBootloader: boolean; eraseFram: boolean; allowDowngrade: boolean; refuseKeyMismatch?: boolean; imageHeaderPolicy?: HeaderPolicy },
     manifestFile?: File | null,
-    recordFile?: File | null
+    recordFile?: File | null,
+    orderFile?: File | null
   ) => {
     if (!serialCan.isConnected) {
       alert(t('flasher.alert_connect_first', 'Please connect to the USB-CAN adapter first using the top header.'));
@@ -805,6 +833,16 @@ export default function App() {
       refuse(t('flasher.err_no_record', 'This image has no signature record (<image>.imgsig): the bootloader installs nothing without one. Nothing was sent to the board.'));
       return;
     }
+    let downgradeOrder: Uint8Array | null = null;
+    if (opts.allowDowngrade && target === 'main') {
+      try {
+        // a file picked from disk has only what was picked with it
+        downgradeOrder = fileObj && !orderFile ? null : await tryFetchDowngradeOrder(fileName, remote, fileObj ? orderFile : null);
+      } catch (e: any) {
+        refuse(e.message);
+        return;
+      }
+    }
     // An image of the PUBLIC development key proves nothing about who made it: the person is asked whatever carries the signature (the record next to the image,
     // the value of an older manifest, or the record of the slave image).
     if (signedWithDevKey(manifest?.signingKeyKind)) {
@@ -838,7 +876,7 @@ export default function App() {
       if (target === 'slave') {
         await flasher.flashSlave(data, { triggerBootloader: opts.triggerBootloader, reportMajor, reportMinor, reportPatch, record: record as Uint8Array });
       } else {
-        await flasher.flashMain(data, { ...opts, reportMajor, reportMinor, reportPatch, signature, record, signingKeyId: manifest?.signingKeyId });
+        await flasher.flashMain(data, { ...opts, reportMajor, reportMinor, reportPatch, signature, record, signingKeyId: manifest?.signingKeyId, downgradeOrder, downgradeOrderName: `${fileName}${DOWNGRADE_SUFFIX}` });
         handleResetSplash();
       }
     } catch (e: any) {

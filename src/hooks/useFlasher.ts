@@ -27,6 +27,8 @@ export interface FlashOptions {
   triggerBootloader: boolean;
   eraseFram: boolean;
   allowDowngrade: boolean;
+  downgradeOrder?: Uint8Array | null; // the 76-byte signed order found next to the image (<image>.bin.downgrade); sent only when a downgrade is asked for
+  downgradeOrderName?: string; // the file the order is expected in, for the message when it is missing
   reportMajor: number;
   reportMinor: number;
   reportPatch?: number; // declared only to a bootloader that announced the patch extension (CANBUS.TXT, FIRMWARE PATCH NUMBER)
@@ -142,6 +144,8 @@ export function useFlasher(serialCan: SerialCanBus) {
     const signature = opts.signature;
     const record = opts.record ?? null;
     if (record !== null && record.length !== RECORD_SIZE) throw new FlashError('The signature record must be 76 bytes');
+    const downgradeOrder = opts.allowDowngrade ? opts.downgradeOrder ?? null : null;
+    if (downgradeOrder !== null && downgradeOrder.length !== RECORD_SIZE) throw new FlashError('The signed downgrade order must be 76 bytes');
     // A bootloader that verifies the record has no use for an HMAC; an image with neither a record nor an HMAC cannot be sent.
     if (signature.length !== 32 && !(signature.length === 0 && record !== null)) throw new FlashError('HMAC-SHA256 signature must be 32 bytes');
 
@@ -240,6 +244,22 @@ export function useFlasher(serialCan: SerialCanBus) {
     );
     checkCancelled();
 
+    // A downgrade: which authorisation does this bootloader take? Asked before anything is erased, so that a missing order stops the update at once.
+    let wantsSignedOrder = false;
+    if (opts.allowDowngrade) {
+      try {
+        const info = await queryMainVersion(serialCan);
+        wantsSignedOrder = info?.responder === 'bootloader' && info.wantsSignedDowngrade === true;
+      } catch {
+        wantsSignedOrder = false;
+      }
+      if (wantsSignedOrder && downgradeOrder === null) {
+        const name = opts.downgradeOrderName ?? '<image>.bin.downgrade';
+        throw new FlashError(t('flasher.err_downgrade_needs_order', 'This bootloader installs an older version only with a signed order: {{name}} is missing. Keep it next to the image, or select it together with the .bin. The update was not started.', { name }));
+      }
+      checkCancelled();
+    }
+
     serialCan.flushFrames(CAN_ID_STATUS); // only statuses sent after START_UPDATE count
     await serialCan.sendFrame(CAN_ID_START_UPDATE, startUpdateData(data.length, THIS_HARDWARE_ID), 'START_UPDATE (size + HardwareID)');
     // ERASING (0x02) arrives first and RECEIVING (0x03) when the erase is done (up to a couple of seconds later): the first is not a refusal, only 0x03 starts the transfer.
@@ -270,10 +290,6 @@ export function useFlasher(serialCan: SerialCanBus) {
         await serialCan.sendFrame(CAN_ID_HMAC_CHUNK, hmacChunkData(signature, i), `HMAC chunk ${i + 1}/4`);
         await new Promise(r => setTimeout(r, 10));
       }
-    }
-
-    if (opts.allowDowngrade) {
-      await serialCan.sendFrame(CAN_ID_AUTHORIZE_DOWNGRADE, AUTHORIZE_DOWNGRADE_MAGIC, 'Authorize downgrade (bypass anti-rollback for this attempt)');
     }
 
     setFlasherState(prev => ({ ...prev, progress: 15, statusText: t('flasher.status_signature_accepted', '2/5: Signature accepted. Transferring pages...') }));
@@ -327,6 +343,22 @@ export function useFlasher(serialCan: SerialCanBus) {
       statusText: t('flasher.status_pages_written', '3/5: Pages written. Verifying backup slot...'),
       log: [...prev.log, t('flasher.log_all_pages_written', 'All pages written. Sending END_UPDATE.')]
     }));
+
+    // 0x7FD authorizes an older version for this attempt only, and must arrive before END_UPDATE, where the bootloader judges it. A current bootloader takes the
+    // signed order (11 frames of 8 bytes); an earlier one takes the four fixed bytes. Each ignores the other form, so a board that did not say which it is gets both.
+    if (opts.allowDowngrade) {
+      if (downgradeOrder !== null) {
+        appendLog(t('flasher.log_downgrade_order_sending', 'Sending the signed downgrade order ({{id}}, 11 frames)...', { id: '0x7FD' }));
+        for (let i = 0; i < RECORD_CHUNK_COUNT; i++) {
+          checkCancelled();
+          await serialCan.sendFrame(CAN_ID_AUTHORIZE_DOWNGRADE, recordChunkData(downgradeOrder, i), `Signed downgrade order ${i + 1}/${RECORD_CHUNK_COUNT}`);
+          await new Promise(r => setTimeout(r, 10));
+        }
+      }
+      if (!wantsSignedOrder) {
+        await serialCan.sendFrame(CAN_ID_AUTHORIZE_DOWNGRADE, AUTHORIZE_DOWNGRADE_MAGIC, 'Authorize downgrade (bypass anti-rollback for this attempt)');
+      }
+    }
 
     await serialCan.sendFrame(
       CAN_ID_END_UPDATE,

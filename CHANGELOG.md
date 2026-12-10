@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A downgrade needs a signed order:** with the downgrade allowed, the page sends the order `<image>.bin.downgrade` (picked with the image, or published next to it) to a bootloader that asks for it, and does not start the update when there is none. A board with an earlier bootloader is authorised with the fixed message on `0x7FD`, as before; a board that does not say which it is gets both, and each ignores the other.
+
+- **Current copies of the shared CAN identifiers and vectors:** they carry the signed downgrade order and the check of a thermal chunk.
+
 - **A frame typed by hand is judged by the protocol specification:** the lists of identifiers to confirm or never send were written by hand and had fallen behind, so 15 identifiers that change the board (among them the multi-node and feature settings, the register write of the expansion board and two bootloader commands) went out without a question. They are now generated from the specification, with the same rule the gateway applies.
 
 - **A damaged evidence record no longer stops the evidence list:** a record whose kind, tool or subject was an object of a certain shape raised an error while the list, the filter or the CSV was built; it is now listed as not valid, with the value written as text. Test added.

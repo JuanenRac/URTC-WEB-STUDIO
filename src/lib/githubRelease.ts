@@ -43,6 +43,8 @@ export interface RemoteFirmware {
   signature?: ReleaseAsset;
   /** The Ed25519 signature record of the image (<image>.imgsig, 152 hexadecimal digits), which the bootloader verifies. */
   record?: ReleaseAsset;
+  /** The signed order that allows installing this image over a newer version (<image>.downgrade), when the release has one. */
+  downgrade?: ReleaseAsset;
 }
 
 export type GithubReleaseErrorCode = 'rate_limit' | 'no_release' | 'http' | 'network' | 'no_images';
@@ -76,6 +78,7 @@ export function imagesFromRelease(release: any, target: FlashTarget): RemoteFirm
       manifest: byName.get(firmwareSidecarName(a.name, '.manifest.json')),
       signature: byName.get(firmwareSidecarName(a.name, '.sig')),
       record: byName.get(`${a.name}.imgsig`),
+      downgrade: byName.get(`${a.name}.downgrade`),
     }));
 }
 
