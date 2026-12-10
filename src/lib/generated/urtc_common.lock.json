@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "urtc_common_version": "0.3.2",
+  "urtc_common_version": "0.3.5",
   "files": {
     "blackbox_vectors.json": {
       "from": "conformance/blackbox_vectors.json",
@@ -9,6 +9,10 @@
     "bus_health_vectors.json": {
       "from": "conformance/bus_health_vectors.json",
       "sha256": "b467743f85c14f7812cca39acd5959c41432d5a0025790d747b43f53c144fcfd"
+    },
+    "dangerousIds.ts": {
+      "from": "generated/dangerousIds.ts",
+      "sha256": "d626854a691bc37f86d5f438219a3938f62ad8e6e0c24f330edc783ce501b129"
     },
     "firmwareNames.ts": {
       "from": "generated/firmwareNames.ts",

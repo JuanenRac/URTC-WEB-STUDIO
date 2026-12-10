@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A frame typed by hand is judged by the protocol specification:** the lists of identifiers to confirm or never send were written by hand and had fallen behind, so 15 identifiers that change the board (among them the multi-node and feature settings, the register write of the expansion board and two bootloader commands) went out without a question. They are now generated from the specification, with the same rule the gateway applies.
+
 - **A damaged evidence record no longer stops the evidence list:** a record whose kind, tool or subject was an object of a certain shape raised an error while the list, the filter or the CSV was built; it is now listed as not valid, with the value written as text. Test added.
 
 - **A damaged saved signing key no longer turns signing off for good:** when the key kept in the browser was not valid JSON (or was the word null), the key loader gave up and every later record was saved without a signature; it now makes a new key and keeps it. The signing key, the signature check and the file download are tested for their failure paths. The coverage floors go to lines 97, functions 96 and branches 93 percent (measured 97.9, 96.4 and 93.4), and the CI log lists the coverage of each file.
