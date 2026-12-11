@@ -3,7 +3,7 @@
  * Takes the screenshots of the README: the built Studio in a real browser (headless Microsoft Edge, no window) with a board modelled behind the
  * adapter (e2e/support/fakeBoard.ts) and made-up data. Nothing real is behind them. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
  *
- *   npm run build                                 the Studio built (dist/)
+ *   npm run build                                 the Studio built (dist/site/)
  *   node tools/make_screenshots.mjs               writes images/screenshots/<name>.png at 1920x1080
  *   node tools/make_screenshots.mjs --out DIR     writes them in DIR instead
  *

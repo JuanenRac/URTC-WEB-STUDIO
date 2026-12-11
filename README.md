@@ -391,19 +391,19 @@ The development server listens on `localhost` only: Web Serial works on https or
 
 ### Static Build
 
-Compiles into a static, optimized bundle in `dist/`:
+Compiles into a static, optimized bundle in `dist/site/`:
 - **Windows:** double-click `build.bat` or run `npm run build`
 - **Linux/Mac:** run `./build.sh` or `npm run build`
 
 This is a plain static site - there's no bundled server component (unlike
-`HYDRA-UMC STUDIO`'s own `server.ts`). Preview the built `dist/` folder
+`HYDRA-UMC STUDIO`'s own `server.ts`). Preview the built `dist/site/` folder
 locally with:
 
 ```bash
 npm run preview
 ```
 
-or serve `dist/` with any static file host of your choice. `npm run lint`
+or serve `dist/site/` with any static file host of your choice. `npm run lint`
 runs the TypeScript compiler in check-only mode.
 
 The built page declares a content security policy (scripts only from the page itself; connections only to itself and to GitHub) and loads each tab when it is first opened. `npm run test:e2e` drives it in a real Chromium against a modelled board; it has not been tried with a real adapter.

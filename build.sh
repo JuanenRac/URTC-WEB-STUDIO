@@ -50,7 +50,7 @@ echo " Compiling URTC Web Studio (Prod Mode) "
 echo "========================================"
 npm run build
 echo ""
-echo "Build complete! The static output is in dist/ - preview it locally with:"
+echo "Build complete! The static output is in dist/site/ - preview it locally with:"
 echo "npm run preview"
 echo ""
 if [ -t 0 ] && [ "${URTC_CI:-}" != "1" ] && [ -z "${CI:-}" ]; then read -r -p "Press Enter to close this window..." _ || true; fi

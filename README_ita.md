@@ -400,19 +400,19 @@ Il server di sviluppo ascolta solo su `localhost`: Web Serial funziona con https
 
 ### Build statico
 
-Compila in un bundle statico e ottimizzato in `dist/`:
+Compila in un bundle statico e ottimizzato in `dist/site/`:
 - **Windows:** doppio clic su `build.bat` o esegui `npm run build`
 - **Linux/Mac:** esegui `./build.sh` o `npm run build`
 
 Questo è un sito statico semplice - non c'è alcun componente server incluso (a
 differenza del proprio `server.ts` di `HYDRA-UMC STUDIO`). Visualizza in anteprima
-la cartella `dist/` compilata localmente con:
+la cartella `dist/site/` compilata localmente con:
 
 ```bash
 npm run preview
 ```
 
-oppure servi `dist/` con qualsiasi host di file statici a tua scelta. `npm run
+oppure servi `dist/site/` con qualsiasi host di file statici a tua scelta. `npm run
 lint` esegue il compilatore TypeScript in modalità solo-controllo.
 
 La pagina compilata dichiara una content security policy (script solo dalla pagina stessa; connessioni solo verso se stessa e GitHub) e carica ogni scheda alla prima apertura. `npm run test:e2e` la pilota in un vero Chromium davanti a una scheda modellata; non è stata provata con un adattatore reale.

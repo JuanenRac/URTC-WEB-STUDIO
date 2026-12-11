@@ -397,19 +397,19 @@ O servidor de desenvolvimento escuta apenas em `localhost`: o Web Serial funcion
 
 ### Compilação estática
 
-Compila para um pacote estático e otimizado em `dist/`:
+Compila para um pacote estático e otimizado em `dist/site/`:
 - **Windows:** faça duplo clique em `build.bat` ou execute `npm run build`
 - **Linux/Mac:** execute `./build.sh` ou `npm run build`
 
 Este é um site estático simples - não existe nenhum componente de servidor incluído (ao
 contrário do próprio `server.ts` do `HYDRA-UMC STUDIO`). Pré-visualize localmente a pasta
-`dist/` compilada com:
+`dist/site/` compilada com:
 
 ```bash
 npm run preview
 ```
 
-ou sirva o `dist/` com qualquer alojamento de ficheiros estáticos à sua escolha. O `npm run lint`
+ou sirva o `dist/site/` com qualquer alojamento de ficheiros estáticos à sua escolha. O `npm run lint`
 executa o compilador de TypeScript em modo de apenas verificação.
 
 A página compilada declara uma política de segurança de conteúdo (scripts só da própria página; ligações só a si mesma e ao GitHub) e carrega cada separador quando é aberto pela primeira vez. `npm run test:e2e` conduz-a num Chromium real perante uma placa modelada; ainda não foi experimentada com um adaptador real.

@@ -120,7 +120,7 @@ Every file of the repository with a line on what it does: the annotated tree tha
 ├── e2e/                             The end-to-end checks and the model of the adapter and the board they drive
 ├── .env.example                     No variable is read by the app
 ├── dev.bat / dev.sh                 Install deps + start the Vite dev server
-├── build.bat / build.sh             Install deps + produce the static dist/ build
+├── build.bat / build.sh             Install deps + produce the static dist/site/ build
 ├── build-test.bat / build-test.sh   Non-versioning check: type check, tests and build
 ├── tools/
 │   ├── ci_validate.py               Manifest/CHANGELOG/docs validation used by CI

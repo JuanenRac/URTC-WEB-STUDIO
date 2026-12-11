@@ -64,6 +64,6 @@ echo  Compiling URTC Web Studio (Prod Mode)
 echo ========================================
 call npm run build
 echo.
-echo Build complete! The static output is in dist/ - preview it locally with:
+echo Build complete! The static output is in dist/site/ - preview it locally with:
 echo npm run preview
 %KEEP_OPEN%

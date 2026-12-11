@@ -26,8 +26,8 @@
       "level": "config",
       "title": "A static host",
       "lines": [
-        "dist/ is a plain static site with",
-        "an offline copy; GitHub Pages",
+        "dist/site/ is a plain static site",
+        "with an offline copy; GitHub Pages",
         "stays switched off"
       ],
       "code": [

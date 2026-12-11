@@ -100,6 +100,8 @@ export default defineConfig({
   // GitHub Pages serves a project site under /<repository>/; the workflow passes that path.
   base: process.env.URTC_BASE_PATH || '/',
   plugins: [react(), tailwindcss(), contentSecurityPolicy(), versionFile(), serviceWorker()],
+  // A folder of its own inside dist/: vite empties its output folder before each build, and dist/ also keeps the packaged releases (dist/release-<version>/).
+  build: { outDir: 'dist/site' },
   define: { __APP_VERSION__: JSON.stringify(APP_VERSION) },
   // The worker that reads a long recording of CAN frames (src/lib/traceWorker.ts) is a module worker, served from the page itself (worker-src 'self').
   worker: { format: 'es' },

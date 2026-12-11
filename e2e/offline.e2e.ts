@@ -38,7 +38,7 @@ test.describe('the offline copy', () => {
   });
 
   test('keeps the bundled firmware and its signatures for the bench with no internet', async ({ page, context }) => {
-    test.skip(!existsSync(join(process.cwd(), 'dist', 'firmware', 'firmware_manifest.json')), 'the firmware of the release was not downloaded for this build');
+    test.skip(!existsSync(join(process.cwd(), 'dist', 'site', 'firmware', 'firmware_manifest.json')), 'the firmware of the release was not downloaded for this build');
     await page.goto('/');
     await page.evaluate(async () => { await navigator.serviceWorker.ready; });
     await context.setOffline(true);

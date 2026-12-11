@@ -361,18 +361,18 @@ npm install
 
 ### 静态构建
 
-编译为 `dist/` 中一个静态的、经过优化的构建包：
+编译为 `dist/site/` 中一个静态的、经过优化的构建包：
 - **Windows：** 双击 `build.bat`，或运行 `npm run build`
 - **Linux/Mac：** 运行 `./build.sh` 或 `npm run build`
 
 这是一个纯粹的静态网站——没有内置的服务器组件（不同于 `HYDRA-UMC STUDIO`
-自身的 `server.ts`）。使用以下命令在本地预览构建好的 `dist/` 文件夹：
+自身的 `server.ts`）。使用以下命令在本地预览构建好的 `dist/site/` 文件夹：
 
 ```bash
 npm run preview
 ```
 
-或使用你选择的任何静态文件托管服务提供 `dist/`。`npm run lint` 以仅检查
+或使用你选择的任何静态文件托管服务提供 `dist/site/`。`npm run lint` 以仅检查
 模式运行 TypeScript 编译器。
 
 构建出的页面声明了内容安全策略（脚本只来自页面本身；连接只指向页面本身和 GitHub），并在首次打开每个标签页时才加载它。`npm run test:e2e` 会在真实的 Chromium 中针对建模的板卡驱动它；尚未配合真实适配器试用过。

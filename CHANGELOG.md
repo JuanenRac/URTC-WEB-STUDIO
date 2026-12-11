@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The site is built into `dist/site/`:** a build used to empty the whole of `dist/`, with the packaged releases kept there. Whoever serves the built page takes it from `dist/site/`; `npm run preview` and the workflows already do.
+
 ## [0.5.7] - Signed downgrade order, stricter hand-typed frames and sturdier saved data
 
 - **Current copies of the shared code:** they are those of version 0.3.6 of the shared code.

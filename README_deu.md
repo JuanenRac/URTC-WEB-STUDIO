@@ -411,20 +411,20 @@ Der Entwicklungsserver lauscht nur auf `localhost`: Web Serial funktioniert übe
 
 ### Statischer Build
 
-Kompiliert zu einem statischen, optimierten Bundle in `dist/`:
+Kompiliert zu einem statischen, optimierten Bundle in `dist/site/`:
 - **Windows:** Doppelklick auf `build.bat` oder `npm run build` ausführen
 - **Linux/Mac:** `./build.sh` oder `npm run build` ausführen
 
 Dies ist eine reine statische Website - es gibt keine gebündelte
 Serverkomponente (anders als das eigene `server.ts` von
-`HYDRA-UMC STUDIO`). Sehen Sie sich den erstellten `dist/`-Ordner lokal in
+`HYDRA-UMC STUDIO`). Sehen Sie sich den erstellten `dist/site/`-Ordner lokal in
 der Vorschau an mit:
 
 ```bash
 npm run preview
 ```
 
-oder liefern Sie `dist/` über einen beliebigen statischen Datei-Host Ihrer
+oder liefern Sie `dist/site/` über einen beliebigen statischen Datei-Host Ihrer
 Wahl aus. `npm run lint` führt den TypeScript-Compiler im reinen
 Prüfmodus aus.
 
