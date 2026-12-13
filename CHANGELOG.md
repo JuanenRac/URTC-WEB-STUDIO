@@ -17,6 +17,7 @@ All notable changes to this project are documented here.
 - **Current copies of the shared CAN identifiers and vectors:** they carry the signed downgrade order and the check of a thermal chunk.
 
 - **A frame typed by hand is judged by the protocol specification:** the lists of identifiers to confirm or never send were written by hand and had fallen behind, so 15 identifiers that change the board (among them the multi-node and feature settings, the register write of the expansion board and two bootloader commands) went out without a question. They are now generated from the specification, with the same rule the gateway applies.
+- **The 10 A figure of the TMC5160A expansion is labelled as a design aim:** the hardware panel (eight languages) and the tool profile of the crimping actuator no longer read as a measured rating.
 
 - **A damaged evidence record no longer stops the evidence list:** a record whose kind, tool or subject was an object of a certain shape raised an error while the list, the filter or the CSV was built; it is now listed as not valid, with the value written as text. Test added.
 
