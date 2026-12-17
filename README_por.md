@@ -37,7 +37,7 @@
 
 | | |
 |---|---|
-| Versão | `0.5.7` |
+| Versão | `0.5.8` |
 | Maturidade | Funcional |
 | Testes | 1892 (`npm test`) |
 | Tecnologia | Web Serial API / TypeScript |
