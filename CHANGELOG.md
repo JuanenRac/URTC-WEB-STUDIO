@@ -10,6 +10,8 @@ All notable changes to this project are documented here.
 
 - **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
 
+- **The end-to-end checks of the flasher find the file input again:** the input of the image now also accepts the signed downgrade order (`.downgrade`), and the checks and the screenshot script looked for the older list of extensions, so they waited for an input that was no longer there.
+
 - **The update hook is tested end to end:** `useFlasher` (the main-board and expansion-slave transfers, the signing-key checks and their rotation, the downgrade order, page acknowledgements, final statuses, a lost confirmation, cancelling at every step, the readback and the version and error-counter queries) is exercised against a scripted bus, taking the coverage of the whole project back above its floors (statements 96, branches 93).
 
 - **The site is built into `dist/site/`:** a build used to empty the whole of `dist/`, with the packaged releases kept there. Whoever serves the built page takes it from `dist/site/`; `npm run preview` and the workflows already do.
