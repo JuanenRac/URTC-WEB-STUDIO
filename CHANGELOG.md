@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ## [0.5.8] - No scheduled triggers and a site built into its own folder
 
+- **The lock of the language files is current again:** `urtc_i18n.lock.json` names the catalog and the hash of each generated language file as they are now (shared code 0.3.6), so the check that no language file is edited by hand passes.
+
 - **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
 
 - **The site is built into `dist/site/`:** a build used to empty the whole of `dist/`, with the packaged releases kept there. Whoever serves the built page takes it from `dist/site/`; `npm run preview` and the workflows already do.
