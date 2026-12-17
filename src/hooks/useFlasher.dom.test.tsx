@@ -581,7 +581,7 @@ describe('readBack', () => {
   it('collects the image, reports progress and acknowledges the last page', async () => {
     const s = setup({ requests: { [CAN_ID_READBACK]: () => size(20) }, chunks: [bytes(8, 1), bytes(8, 2), bytes(4, 3)], tick: 0 });
     const progress = vi.fn();
-    let out = new Uint8Array(0);
+    let out: Uint8Array = new Uint8Array(0);
     expect(await attempt(async () => { out = await s.hook.result.current.readBack(progress); })).toBe('');
     expect(Array.from(out)).toEqual([...Array(8).fill(1), ...Array(8).fill(2), ...Array(4).fill(3)]);
     expect(progress).toHaveBeenLastCalledWith(100);
