@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The lock of the shared development tools follows URTC-DEVTOOLS 0.1.1:** `tools/devtools.lock.json` names the new version and no longer lists `dashboard-dispatch.yml`, which is not a shared file any more.
+
 ## [0.5.8] - No scheduled triggers and a site built into its own folder
 
 - **The lock of the language files is current again:** `urtc_i18n.lock.json` names the catalog and the hash of each generated language file as they are now (shared code 0.3.6), so the check that no language file is edited by hand passes.
