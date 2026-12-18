@@ -262,6 +262,16 @@ def _screenshots_ci(root: Path) -> list[str]:
     return screenshots_check.run_in_ci(root)
 
 
+def _e2e_selectors_ci(root: Path) -> list[str]:
+    """What the end-to-end checks look for (test ids, accept lists, ids) is still in the source of the page; see tools/e2e_selector_guard.py."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import e2e_selector_guard
+    except ImportError:
+        return []
+    return e2e_selector_guard.run_in_ci(root)
+
+
 def main() -> int:
     try:
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
@@ -349,6 +359,8 @@ def main() -> int:
         fail(_facts_problem)
     for _shots_problem in _screenshots_ci(ROOT):
         fail(_shots_problem)
+    for _e2e_problem in _e2e_selectors_ci(ROOT):
+        fail(_e2e_problem)
     print(f"CI_VALIDATION=PASS project={manifest['name']} version={manifest['version']}")
     return 0
 

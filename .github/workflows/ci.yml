@@ -34,6 +34,8 @@ jobs:
         with:
           node-version: "22"
           cache: npm
+      - name: Tests of the repository tools
+        run: python -m unittest discover -s tools -p "test_*.py"
       - name: Install the locked dependencies
         run: npm ci --ignore-scripts
       - name: Download the firmware images of the release (verified against the release signature)
