@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A selector the end-to-end checks look for can no longer vanish unnoticed:** `tools/e2e_selector_guard.py` reads the files of `e2e/` and checks, without a browser or the network, that every test id, every `accept` list of a file input and every `#id` they use is still in the source of the page; `tools/ci_validate.py` runs it (so it fails locally and in the CI baseline), and its unit tests run in the workflow.
+
 - **The lock of the shared development tools follows URTC-DEVTOOLS 0.1.1:** `tools/devtools.lock.json` names the new version and no longer lists `dashboard-dispatch.yml`, which is not a shared file any more.
 
 ## [0.5.8] - No scheduled triggers and a site built into its own folder
