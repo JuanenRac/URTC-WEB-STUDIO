@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { CAN_ID_BOOTLOADER_KEY_ID, CAN_ID_BOOTLOADER_SELECT, CAN_ID_BOOTLOADER_SELECT_RESPONSE } from './generated/urtcCanIds';
 import type { VersionBus } from './boardVersion';
 import { type KeyCheck, compareSigningKey } from './signingKeyCheck';

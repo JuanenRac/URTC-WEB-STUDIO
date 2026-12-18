@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it } from "vitest";
 import { dataChunkData, endUpdateData, hmacChunkData, parseImgsig, recordChunkData, RECORD_CHUNK_COUNT, RECORD_SIZE, startUpdateData } from "./flashFrames";
 import { packUInt32BE, unpackUInt32BE } from "./flasher";

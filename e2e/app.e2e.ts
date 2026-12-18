@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { expect, test } from '@playwright/test';
 import { TABS, collectErrors, openTab } from './support/studio';
 

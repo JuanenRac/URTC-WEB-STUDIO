@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { decodeThermalStatsResp } from './generated/urtcCanIds';
 import { THERMAL_FAULT_NAMES } from './blackBox';
 

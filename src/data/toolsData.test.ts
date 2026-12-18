@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it } from "vitest";
 import { TOOL_PROFILES } from "./toolsData";
 import { MAX_HEATER_SETPOINT_C } from "../lib/toolLimits";

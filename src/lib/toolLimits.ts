@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // Limits the firmware enforces, so the panels never offer a value it would
 // turn into a latched fault or reinterpret as another command.
 

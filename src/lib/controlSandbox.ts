@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // The Control tab models a board, and with a board connected it sends real frames to the bus (always real; the simulator stays for the slider and for no board).
 // It sends only for a tool whose setpoint is one single frame, only inside the limits of the tool, and only after the person confirms that very frame (the drill
 // and the laser ask twice, the second time with an explicit text). A drill or a laser that is on is asked again only when the power changes by more than the

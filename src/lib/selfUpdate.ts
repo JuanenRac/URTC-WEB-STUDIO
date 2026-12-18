@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // "A newer version of this page is being served": the built page carries its own version, the host serves a small
 // `version.json` next to it, and the page compares the two. Nothing is reloaded by itself (a reload in the middle of a
 // flash or a bench session would be harmful): the person is told, and a click reloads.

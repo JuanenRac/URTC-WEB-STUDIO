@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 /**
  * The history of the evidence the programs wrote: records of the shape `urtc-evidence/1` read from files, checked and listed.
  *

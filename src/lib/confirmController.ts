@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { Risk } from "./dangerousActions";
 
 export interface ConfirmOptions {

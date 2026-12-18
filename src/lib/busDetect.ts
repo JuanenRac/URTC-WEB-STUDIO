@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // Finds the speed of a CAN bus without putting a single frame on it, and opens a channel at a speed the person chose.
 //
 // A channel opened in normal mode that sends a question at a speed the bus does not run at disturbs the heads that do run at it (they count the

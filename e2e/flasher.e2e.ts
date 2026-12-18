@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { expect, test, type Page } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import { FLASH_PAGE_SIZE, HARDWARE_ID_MAIN } from '../src/lib/generated/urtcCanIds';

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // The window of a long list: which rows are drawn for a given scroll position, and where the keyboard moves. Pure functions, no React and no DOM,
 // so the trace viewer can hold 200,000 rows and draw only the few dozen in view.
 

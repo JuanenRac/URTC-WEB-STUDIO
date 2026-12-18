@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import type { ThermalStats } from './thermalStats';
 
 // The lifetime thermal counters of the board (lib/thermalStats.ts) read again and again become a history: how the hours of the heater

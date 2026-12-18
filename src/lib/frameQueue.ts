@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // Frames that arrive while nobody is waiting for them are kept briefly so a
 // request answered "just before" the wait begins is not lost. A frame older
 // than MAX_QUEUED_FRAME_AGE_MS is an answer to something else (a telemetry

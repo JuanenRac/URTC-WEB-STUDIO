@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // What the build needs to write the service worker (scripts/sw.template.js) next to the page: the list of files to keep, the name
 // of the stored copy, and the worker text with both filled in. Pure functions with no file access, so they are tested directly;
 // vite.config.ts reads the files and calls them. Node only (it is part of the build, not of the page).

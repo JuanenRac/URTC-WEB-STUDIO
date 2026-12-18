@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it } from "vitest";
 import { checkSession, manifestJson, sessionFileNames, sessionLogText, sessionManifest, sha256Hex, signedManifest } from "./sessionRecord";
 import { checkSignature, loadOrCreateKey, signPayload } from "./recordSigning";

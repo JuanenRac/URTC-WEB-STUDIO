@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it } from "vitest";
 import { toAscTrace, toTrcTrace } from "./traceExport";
 import { LOOP_PAUSE_MS, MAX_GAP_MS, parseTrace, Scheduler, TraceEntry, TracePlayer } from "./traceReplay";

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // The button that lifts a latched critical error of a head, and the three switches that go with it and with the communication watchdog.
 //
 // The command (0x1B2, the magic "CLER") works only on a head whose CLEAR_ERROR switch was turned on, and the head refuses it unless the tool is cool and every

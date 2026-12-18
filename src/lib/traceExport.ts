@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { CanFrame } from '../types';
 
 // Trace files the usual CAN tools can open. Both formats need the time of each

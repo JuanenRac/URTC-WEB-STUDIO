@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import React, { useState, useEffect } from 'react';
 import { BUNDLED_FIRMWARE } from '../lib/bundledFirmware';
 import { isFlashableFirmwareName, resolveVersion } from '../lib/firmwareImage';

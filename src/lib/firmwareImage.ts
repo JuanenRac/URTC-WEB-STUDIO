@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { FirmwareVersion, FirmwareManifest, APP_MAX_SIZE, SLAVE_APP_MAX_SIZE, THIS_HARDWARE_ID, SLAVE_HARDWARE_ID } from './flasher';
 import { parseFirmwareImageName } from './generated/firmwareNames';
 

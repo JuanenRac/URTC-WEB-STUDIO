@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // Simulator of the tool rack (URTC-SMART-RACK) for the studio: no board needed. Same rules as urtc_common.rack_sim and as the C code
 // of the rack; the shared vectors check all three. Frame version 2: every multi-byte value is big-endian, like the bus.
 export const RACK_SOF = 0xA5;

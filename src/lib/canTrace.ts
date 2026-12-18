@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // The trace viewer: reads a recorded CAN trace (the PCAN-View .trc and Vector .asc files that lib/traceExport.ts writes and
 // that the tester records, the log of SocketCAN's candump, and the rows of the viewer's own JSON export, one per line or as a document), names every frame with the layouts of the specification (generated/urtcCanIds.ts), marks the
 // refusals and the odd things in the recording, filters and sorts the rows, and writes the selection as CSV or JSON.

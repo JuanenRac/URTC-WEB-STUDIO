@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { expect, type Page } from '@playwright/test';
 
 /** The buttons of the side navigation, in the order the page lists them. */

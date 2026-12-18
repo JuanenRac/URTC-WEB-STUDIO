@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it, vi } from 'vitest';
 import { DEFAULT_RECONFIRM_PERCENT, canHoldTool, confirmPlan, planControlSend, powerChangeNeedsConfirmation, reconfirmPercent, runControlSend, scaleToByte, stopFrameFor } from './controlSandbox';
 import controlConfig from './controlConfig.json';

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { defineConfig, devices } from '@playwright/test';
 
 // End-to-end checks of the built Studio in a real browser. They run against the output of `npm run build`, served by `vite preview`

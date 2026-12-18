@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // The trust store of public keys: the keys whose signatures of evidence records the person trusts, by alias. It is written one per line as `alias=<public key>`
 // (64 hexadecimal digits) and kept in this browser only. It holds PUBLIC keys only: a line that is not a public key is left out and counted, never kept, and the
 // store is never uploaded. The rules are the ones of the common code (record_signing.trust_store_from_config), so a store means the same in every program.

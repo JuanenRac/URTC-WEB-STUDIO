@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it } from 'vitest';
 import { URTC_TOOL_PROFILES } from './generated/urtcTools';
 import { MOTION_TOOL_IDS, OWN_COMMAND_MOTION_TOOL_IDS, WELD_PULSE_MAX_MS } from './canIds';

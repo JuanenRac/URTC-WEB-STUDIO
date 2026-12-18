@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it } from "vitest";
 import {
   HISTORY_LIMIT, HISTORY_STORAGE_KEY, addSample, faultsAdded, loadHistory, niceCeiling, saveHistory, thermalHistoryChart, thermalHistoryCsv,

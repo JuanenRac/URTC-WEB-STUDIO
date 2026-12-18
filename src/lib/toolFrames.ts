@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 /**
  * The data bytes of the commands that the tool panels of the tester send, as pure functions.
  *

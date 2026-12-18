@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { defineConfig } from '@playwright/test';
 
 // The pictures of the README (see tools/make_screenshots.mjs): the built Studio, served by `vite preview` on this machine only, seen by

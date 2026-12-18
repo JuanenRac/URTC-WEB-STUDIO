@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { featuresWrite } from '../../lib/toolFrames';

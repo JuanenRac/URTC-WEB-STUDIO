@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // What a panel needs to show the thermal inspection tool of the head (tool 22, 0x250 to 0x255): the chunks put back together, the image
 // in false colour (the ramp of URTC-VISION-TOOL) and the statistics of a region. Same rules as urtc_common.thermal_view.
 export const THERMAL_TRIGGER_ID = 0x250;

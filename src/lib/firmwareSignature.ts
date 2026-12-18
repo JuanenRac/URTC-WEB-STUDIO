@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { FirmwareManifest, computeHmacSha256, computeSha256Hex } from './flasher';
 
 // Decides which HMAC-SHA256 signature goes to the bootloader for an image,

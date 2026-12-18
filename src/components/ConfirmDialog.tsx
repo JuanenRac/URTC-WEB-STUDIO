@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import React, { useEffect, useRef, useSyncExternalStore } from 'react';
 import { AlertTriangle, ShieldAlert } from 'lucide-react';
 import { confirmController } from '../lib/confirmController';

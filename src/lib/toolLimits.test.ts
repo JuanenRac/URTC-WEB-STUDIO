@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it } from "vitest";
 import { MAX_HEATER_SETPOINT_C, MAX_MOTION_STEPS, clampInt, configWordToBytes, isConfigWord, stepsToBytes } from "./toolLimits";
 import { TOOL_PROFILES } from "../data/toolsData";

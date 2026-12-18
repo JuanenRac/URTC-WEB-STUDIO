@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 // The hook only uses useCallback and the translation function, so both are replaced by plain stand-ins and it can be called as a function.

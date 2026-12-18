@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import type { Page } from '@playwright/test';
 import {
   CAN_ID_ACTIVE_TOOL_RESP, CAN_ID_DATA, CAN_ID_END_UPDATE, CAN_ID_ENTER_BOOTLOADER, CAN_ID_HMAC_CHUNK, CAN_ID_PAGE_ACK, CAN_ID_QUERY_ACTIVE_TOOL,

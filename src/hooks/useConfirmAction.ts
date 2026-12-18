@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { confirmController } from '../lib/confirmController';

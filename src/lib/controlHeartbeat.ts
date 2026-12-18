@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // A confirmed setpoint of the Control tab that is refreshed inside the 250 ms window of the firmware, for a bounded time. It ends on STOP, when the time is up, when
 // the window loses focus, when the tab is left, when the connection is lost and when the page goes away, and every end sends the frame that switches the tool off.
 

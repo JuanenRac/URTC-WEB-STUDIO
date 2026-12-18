@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // The release-signature check of scripts/sync-firmware.mjs: a wrong signature is always refused,
 // a missing one only with --allow-unsigned, and a signed set is copied together with its signatures.
 import { createHash, generateKeyPairSync, sign } from 'node:crypto';

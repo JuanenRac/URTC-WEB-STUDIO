@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // The predefined messages of the CAN Bus Protocol Analyzer, and the rule that
 // keeps the simulator apart from the real bus.
 //

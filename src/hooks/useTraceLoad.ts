@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { useEffect, useMemo, useState } from 'react';
 import { DEFAULT_TRACE_SETTINGS, parseCanTrace, type TraceLoad, type TraceSettings } from '../lib/canTrace';
 import { TRACE_WORKER_MIN_CHARS, createTraceParser, type TraceWorkerPort } from '../lib/traceParseClient';

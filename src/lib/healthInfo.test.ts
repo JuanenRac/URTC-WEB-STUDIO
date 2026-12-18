@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it } from 'vitest';
 import vectors from './generated/bus_health_vectors.json';
 import { CAN_ID_HEALTH_INFO as GENERATED_ID, BUS_RATE_MBIT_1, BUS_RATE_KBIT_500, BUS_RATE_KBIT_250, BUS_RATE_KBIT_125, BUS_RATE_UNKNOWN, PROTOCOL_VERSION } from './generated/urtcCanIds';
