@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The lock of the shared development tools lists the profile path check:** `tools/devtools.lock.json` carries the line of `tools/_profile_paths.py`, now one of the shared files, so the check of the shared tools finds an edited copy of it.
+
 - **A versioned file can no longer name the home folder of a person:** `tools/ci_validate.py` runs the new `tools/_profile_paths.py` (the same check as URTC, URTC-COMMON and the other repositories of the family), which fails when a versioned text file holds a path such as `C:/Users/<name>/...` (with backslashes, or seen from WSL); placeholders such as `x` or `<workspace-root>` are fine. Tests in `tools/test_profile_paths.py`.
 
 - **A selector the end-to-end checks look for can no longer vanish unnoticed:** `tools/e2e_selector_guard.py` reads the files of `e2e/` and checks, without a browser or the network, that every test id, every `accept` list of a file input and every `#id` they use is still in the source of the page; `tools/ci_validate.py` runs it (so it fails locally and in the CI baseline), and its unit tests run in the workflow.
