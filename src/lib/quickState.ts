@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // Decodes the URTC 0x111 "active tool + quick state" answer (URTC
 // docs/CANBUS.TXT). Firmware before 0.3.2 answers 4 bytes; 0.3.2 and newer add
 // byte 4 (why the thermal runaway guard cut the heater) and byte 5 (RCC

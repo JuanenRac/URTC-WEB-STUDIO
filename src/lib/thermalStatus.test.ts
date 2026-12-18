@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it } from 'vitest';
 import { ThermalError, ThermalStatusError, THERMAL_STATUS_ERROR, THERMAL_STATUS_READY, thermalStatus, waitThermalReady } from './thermalView';
 

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FrameRouter } from "./frameRouter";
 

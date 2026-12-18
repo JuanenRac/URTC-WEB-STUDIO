@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // Every actuator that is kept alive by a repeated command registers here how
 // to switch itself off. The registry lets one call (closing the page, losing
 // the connection, an emergency stop) turn all of them off, whichever panel

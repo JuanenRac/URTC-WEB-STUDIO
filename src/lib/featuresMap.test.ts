@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it } from 'vitest';
 import { FEATURES_QUERY_EXTENDED, FEATURE_COMMS_WATCHDOG, FEATURE_EXT_ALLOW_UPDATE_ACTIVE_ACTUATOR, FEATURE_EXT_WATCHDOG_HOST_ONLY, featuresWriteFor, parseFeaturesAnswer } from './featuresMap';
 import { FEATURES_MAGIC, featuresWrite } from './toolFrames';

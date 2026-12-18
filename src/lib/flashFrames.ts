@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 /**
  * The data bytes of the frames of a firmware update, as pure functions.
  *

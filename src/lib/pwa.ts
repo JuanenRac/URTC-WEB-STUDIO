@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // The offline copy of the Studio: the page asks the browser to register the service worker the build wrote (scripts/sw.template.js)
 // and learns when the copy is complete. The worker only exists in the built page, on https or on localhost; anywhere else the
 // Studio simply works as a normal page. No React here, the environment is passed in, so the rules are tested directly.

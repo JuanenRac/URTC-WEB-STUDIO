@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it, vi } from "vitest";
 import { relativeTimesMs, timestampToMs, toAscTrace, toTrcTrace, traceBitCount } from "./traceExport";
 import { downloadBlob, REVOKE_DELAY_MS } from "./download";

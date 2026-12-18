@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // A signature on the record of a saved session, made with a key that stays in this browser. The desktop programs sign their records the
 // same way (urtc_common/record_signing.py): the message is "urtc-record/1", the kind and the payload on three lines, the signature is Ed25519
 // and the block that goes into the record has the algorithm, the key id (the start of the SHA-256 of the public key), the public key and the

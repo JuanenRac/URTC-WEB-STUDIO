@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it } from "vitest";
 import { CanFrame } from "../types";
 import { VersionBus, queryMainVersion } from "./boardVersion";

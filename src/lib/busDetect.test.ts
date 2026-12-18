@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it } from 'vitest';
 import { BITRATE_TRY_ORDER } from './busRate';
 import { AUTO_RATE, BusDetectIo, chosenRate, detectBusRate, openAtBusRate, passiveIdentifiers } from './busDetect';

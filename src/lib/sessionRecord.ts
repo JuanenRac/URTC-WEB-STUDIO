@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import type { CanFrame } from '../types';
 import { checkSignature, SESSION_KIND, sessionPayload, signPayload, type SignatureBlock, type SignatureCheck } from './recordSigning';
 

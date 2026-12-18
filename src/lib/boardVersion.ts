@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { CanFrame } from '../types';
 import { CAN_ID_SLAVE_REG_READ, CAN_ID_SLAVE_APP_PATCH, decodeSlaveAppPatch, encodeSlaveRegReadRequest } from './generated/urtcCanIds';
 import {

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // Replay of a recorded CAN trace (PCAN-View .trc or Vector .asc, the two formats lib/traceExport.ts writes) into
 // the screens, with no board and no adapter. Only the frames that were *received* are played: a line marked as
 // transmitted is what the recording tool itself sent, and it never arrived from the bus. No React and no timer of

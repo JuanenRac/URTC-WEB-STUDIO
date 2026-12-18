@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it } from "vitest";
 import { VERIFY_FAIL_CODES } from "./canIds";
 import en from "../locales/en.json";

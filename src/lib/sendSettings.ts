@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // Three switches of the page, both with a conservative default that keeps what the page did before:
 //  - real_send_enabled: the Control tab may put a confirmed frame on the real bus (default on; off keeps the tab as a simulator and nothing reaches the bus).
 //  - require_release_signature: an image without a verified release signature is refused instead of only noted in the log (default off, because the images

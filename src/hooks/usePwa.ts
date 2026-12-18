@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { askToInstall, registerOfflineCopy, type InstallPromptEvent, type OfflineCopyState } from '../lib/pwa';
 

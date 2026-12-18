@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it } from "vitest";
 import { PRESET_GROUPS, SAFE_QUERY_PRESETS, planPreset } from "./simPresets";
 import { rawSendPolicy } from "./dangerousActions";

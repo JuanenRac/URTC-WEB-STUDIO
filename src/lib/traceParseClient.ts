@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { parseCanTrace, type TraceLoad, type TraceSettings } from './canTrace';
 
 /** A recording shorter than this many characters is read at once in the page: a round trip to a worker would cost more than the reading. */

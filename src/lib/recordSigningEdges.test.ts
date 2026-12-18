@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { KEY_STORAGE_NAME, checkSignature, loadOrCreateKey, sessionPayload, signPayload, signingAvailable, signingMessage } from "./recordSigning";
 

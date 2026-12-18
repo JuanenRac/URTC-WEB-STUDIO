@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 export type CustomFrameResult =
   | { ok: true; id: number; data: number[] }
   | { ok: false; error: 'bad_id' | 'bad_byte' | 'too_many_bytes' };

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 

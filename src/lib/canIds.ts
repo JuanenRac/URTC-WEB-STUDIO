@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // =============================================================================
 // URTC Web Studio - CAN protocol constants shared by Tester Studio and (where
 // relevant) Flasher Studio. Follows tester_config.py / flasher_config.py from

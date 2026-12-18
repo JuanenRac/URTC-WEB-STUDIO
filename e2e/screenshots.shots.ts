@@ -1,4 +1,5 @@
-﻿import { test, type Page } from '@playwright/test';
+﻿// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+import { test, type Page } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';

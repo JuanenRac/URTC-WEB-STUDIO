@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // The fault recorder ("black box") of the board: put the 22 chunks of its record (0x1A8 / 0x1A9) back together, check the
 // record, and export it as CSV or JSON. Same rules as urtc_common.blackbox (the shared vectors check both).
 export const BLACK_BOX_QUERY_ID = 0x1A8;

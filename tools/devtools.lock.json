@@ -5,19 +5,20 @@
   "files": {
     ".github/actions/urtc-baseline/action.yml": "7e4c005fac2292f53e18554f7ed464178a8b4a7ef29ccc4de13d2f2432e1996b",
     "bump_manifest_version.py": "fbd3433f100e701457c2053495e2ba86771f9cb25f8d396eba2d173ef5462bda",
-    "test.bat": "3c60fe2dc61297d38e3e1b069d79f79b531e289fbf20d1b96ab7896c06608a11",
-    "test.sh": "d8ad7f4ffee586950cf542361571f4e7a0a22147d12be3527b966cf59846b2db",
+    "test.bat": "e49198dd9155f8751fe6f942bf7756c6b3dd85e8ea93b7744783645f519417a8",
+    "test.sh": "017cdfdfbe0e330fec6419fcc251542e4818be00286ad2548103b84423c43389",
     "tools/_doc_policy.py": "30bfcea1e2641563ee813fdce9b0d5cc361c62341ec638a898369d55695b70ca",
+    "tools/_file_headers.py": "34fc94f3d2554716d05bd0fa1b4a82d4841a2beb394f4cd5f34d952eadb3235b",
     "tools/_profile_paths.py": "42ae43894960a22e762d1ac0897e791e6ff1916ff5a3f65eb7a4c23bbe49724c",
     "tools/_readme_parity.py": "ed77ae2050457f6e1bd18c7d4d03b3de5efc0d8bf2e641f7f3b76fadb28172bb",
-    "tools/_readme_svg.py": "7bb8388deb11c15dfbc202c8da1b808540853ec2c263260795d3cb2664d6f94d",
+    "tools/_readme_svg.py": "aa18ba5a0266bce6ec0a26aea5fc19d3422aa818311dd991a2e04370484c7925",
     "tools/_tracked_names.py": "a63c02e5b399d7ac331b694589e391a9bc2d407063688a7225a6e36dfa4d867d",
     "tools/build_test.py": "10e57bad90f17201ad16f6086992f1e9e216dcf717b8f5ffdc9f5bed267683a9",
-    "tools/make_architecture.py": "9df7d6c00af0f1178c44eae8e849c31218bae196984ec718a7fdc63daa2e2fa9",
-    "tools/make_structure.py": "27615e9b6374cbb6cc21b52d52bad4e9db1c9307319a8910b4b75c4ecb9fe5c8",
+    "tools/make_architecture.py": "90332f8d8f47e5e72adc4d77e8c00e3b1ffa6cd4a12326001625261212e23521",
+    "tools/make_structure.py": "288089ae082cb691ebcda0d709bdeffbeff3ce99a50db251b6fdc3d0aaef3d3a",
     "tools/pretty_run.py": "1698bfec531568afaf5319f0a220e9bf7c0087f39cbf5e6e88e7035bfc1327c5",
-    "tools/status_lights.py": "79c7dcebb2e9c2dcb278e96ad21e068d32ec26faeb566dc60388494f4cc6de86",
+    "tools/status_lights.py": "4d7c1493ab8abd2857f02a1504045304e141a39cadd2405872a36014ba99a7cd",
     "tools/sync_manifests.py": "a12202988d734ea8c0be62b086b6ad688ae999d48ccd9c722a36160ac354aba0",
-    "tools/universal_readme_check.py": "ad56c0a62fd7cb0a74291c62324b8234bfa904737926158db8bcac24175ffeaf"
+    "tools/universal_readme_check.py": "27efb7ad0f0786dbdd1d5b3c9f8a21bcf9a93fad0c902284aabd92c1939cd69d"
   }
 }

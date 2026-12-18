@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CanFrame } from '../types';
 import { parseTrace, PlayerState, TraceEntry, TracePlayer } from '../lib/traceReplay';

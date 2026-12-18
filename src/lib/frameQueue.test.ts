@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it } from "vitest";
 import { MAX_QUEUED_FRAMES, MAX_QUEUED_FRAME_AGE_MS, pushQueuedFrame, takeFreshFrame, QueuedFrame } from "./frameQueue";
 

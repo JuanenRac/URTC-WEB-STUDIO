@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // The optional functions of a tool head (0x1AE / 0x1AF) have two mask bytes: the first one has its eight bits taken, the second one starts with the switch that
 // makes the communication watchdog count only frames of the host side. A head that only knows the first byte answers with three bytes and is written with five.
 import { ESTOP_ALIVE_TIMEOUT_MAX_MS, ESTOP_ALIVE_TIMEOUT_MIN_MS } from './generated/urtcCanIds';

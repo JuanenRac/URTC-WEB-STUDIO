@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { QueuedFrame, takeFreshFrame, pushQueuedFrame } from "./frameQueue";
 
 // Routes the frames that come from the bus to the callers that wait for an

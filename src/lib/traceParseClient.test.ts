@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it, vi } from "vitest";
 import { DEFAULT_TRACE_SETTINGS, parseCanTrace } from "./canTrace";
 import { TRACE_WORKER_MIN_CHARS, answerTraceJob, createTraceParser, type TraceAnswer, type TraceJob, type TraceWorkerPort } from "./traceParseClient";

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // What the Control tab may say after it switched something off: it never claims that an off frame went out when it did not.
 import type { CutReason } from './controlHeartbeat';
 

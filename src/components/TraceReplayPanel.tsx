@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import React, { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FileUp, Pause, Play, Square } from 'lucide-react';

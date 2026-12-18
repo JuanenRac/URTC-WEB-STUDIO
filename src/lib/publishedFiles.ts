@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // The files published next to an image (<image>.sha256, <image>.manifest.json). A file that is there but cannot be read is not the same as no
 // file: what it said about the image is unknown, so the image is not flashed. The same rule as the desktop flasher.
 import { parseManifest } from './flasher';

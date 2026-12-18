@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // The identity frame of a head (0x1BB) read for both versions of the protocol, and the bit rate of the bus that a head declares in it: the same reading as
 // urtc_common.health_info of URTC-COMMON (Python), held to the same cases (generated/bus_health_vectors.json, section "info").
 //

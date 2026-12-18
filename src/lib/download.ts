@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // Saves a Blob as a file download. The link is attached to the page while it is
 // clicked (some browsers ignore a link that is not) and the object URL is
 // released only afterwards, so the download is not cut short.

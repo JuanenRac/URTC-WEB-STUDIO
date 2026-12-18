@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';

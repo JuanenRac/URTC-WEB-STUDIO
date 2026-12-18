@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // What the Raw Bus Monitor shows: only some CAN IDs and/or only frames whose data changed (like the filter of the raw bus monitor of the
 // desktop Tester). The counters of the monitor keep counting every frame; the filter only decides which frames become rows. No React here.
 

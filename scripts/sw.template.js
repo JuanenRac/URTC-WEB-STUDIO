@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // Service worker of the Studio: it keeps a copy of the page and of the bundled firmware so the Studio opens and works
 // without a network (a workshop with no internet). The build (vite.config.ts, plugin urtc-service-worker) fills in the
 // two markers below and writes the result next to index.html as sw.js; this file is the template and is not served.

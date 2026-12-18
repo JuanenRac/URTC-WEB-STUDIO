@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // Bundles the URTC firmware (the application and bootloader .bin of both boards plus
 // the <bin>.sha256 and <bin>.manifest.json sidecars, and the .hex/.elf when present)
 // into public/firmware and regenerates src/lib/bundledFirmware.ts, so the files this

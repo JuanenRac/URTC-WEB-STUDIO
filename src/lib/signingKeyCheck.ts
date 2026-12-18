@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // The signing key the bootloader accepts against the key the image was signed with, compared before a single data frame goes out.
 // The bootloader publishes the first eight bytes of the fingerprint of its key on 0x7ED (eight bytes, right after its 0x7F9 answer; 0x7FA stays at the
 // three bytes of the version); the manifest of the image declares `signing_key_id`, which may be that fingerprint or a longer one that starts with it.

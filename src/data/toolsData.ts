@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { ToolProfile } from '../types';
 import { URTC_TOOL_PROFILES } from '../lib/generated/urtcTools';
 

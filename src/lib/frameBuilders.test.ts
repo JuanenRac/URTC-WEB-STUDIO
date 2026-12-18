@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it } from 'vitest';
 import {
   FEATURES_MAGIC, featuresWrite, motionMove, motionStop, spiPassthrough, statusLedCommand, thermalMotionCommand, weldFire,

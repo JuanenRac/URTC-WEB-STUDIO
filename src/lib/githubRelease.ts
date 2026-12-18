@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { isFlashableFirmwareName, FlashTarget } from './firmwareImage';
 import { firmwareSidecarName, parseFirmwareImageName } from './generated/firmwareNames';
 

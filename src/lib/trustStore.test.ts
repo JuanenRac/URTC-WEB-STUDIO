@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it } from 'vitest';
 import {
   aliasOfKey, exportTrustFile, formatTrustStore, importTrustFile, loadTrustText, mergeTrustStore, parseTrustStore, saveTrustText, TRUST_FILE_FORMAT, TRUST_FILE_MAX_BYTES, TRUST_LINE_LIMIT,

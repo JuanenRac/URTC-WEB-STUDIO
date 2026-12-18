@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it } from 'vitest';
 import { BITRATE, BITRATE_LEGACY, SLCAN_BITRATES, SLCAN_BITRATE_DEFAULT_CODE } from './generated/urtcCanIds';
 import { BITRATE_TRY_ORDER } from './busRate';

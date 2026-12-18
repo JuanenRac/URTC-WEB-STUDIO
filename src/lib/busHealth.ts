@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // Is the bus of the tool heads healthy, or does it mix speeds? Decided from what the heads declare and, when they declare nothing, from the symptoms: the same judgement as
 // urtc_common.bus_health of URTC-COMMON (Python), held to the same cases (generated/bus_health_vectors.json).
 //

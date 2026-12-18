@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { CanFrame } from '../types';
 import { decodeQuickState } from './quickState';
 import { CAN_ID_ACTIVE_TOOL_RESP, CAN_ID_SOLDER_TELEMETRY } from './canIds';

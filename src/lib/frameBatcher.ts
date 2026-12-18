@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // Collects items and hands them over together, at most once per `delayMs`.
 // The bus can deliver dozens of frames per second; updating the screen once per
 // frame would re-render the whole application each time and slow down the very
