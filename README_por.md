@@ -178,7 +178,7 @@ CAN IDs:
 - **Autorização de downgrade** (`0x7FD`) - uma caixa de seleção protegida por confirmação
   que autoriza a tentativa atual a contornar a verificação anti-rollback do bootloader,
   para uma reversão deliberada para uma versão mais antiga.
-  Um bootloader atual só a permite com uma ordem assinada: o ficheiro
+  Um bootloader atual só a permite com uma ordem assinada (testado apenas com um simulador): o ficheiro
   `<imagem>.bin.downgrade`, selecionado com o `.bin` (ou publicado junto dele).
   Sem ele, a atualização não começa. Um bootloader anterior não precisa de
   ficheiro nenhum.

@@ -178,7 +178,7 @@ ID:
 - **Autorizzazione al downgrade** (`0x7FD`) - una casella protetta da conferma che
   autorizza il tentativo corrente a bypassare il controllo anti-rollback del
   bootloader, per un ritorno deliberato a una release più vecchia.
-  Un bootloader attuale lo consente solo con un ordine firmato: il file
+  Un bootloader attuale lo consente solo con un ordine firmato (provato solo con un simulatore): il file
   `<immagine>.bin.downgrade`, selezionato insieme al `.bin` (o pubblicato accanto
   ad esso). Senza, l'aggiornamento non parte. Un bootloader precedente non ha
   bisogno di alcun file.

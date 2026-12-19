@@ -178,7 +178,7 @@ IDs:
 - **Downgrade authorization** (`0x7FD`) - a confirmation-gated checkbox that
   authorizes the current attempt to bypass the bootloader's anti-rollback
   check, for a deliberate revert to an older release.
-  A current bootloader allows it only with a signed order: the file
+  A current bootloader allows it only with a signed order (tested against a simulator only): the file
   `<image>.bin.downgrade`, picked together with the `.bin` (or published next to
   it). Without it the update does not start. An earlier bootloader needs no file.
 - **F-RAM erase before flashing** (`0x192`), optional, main board only.
