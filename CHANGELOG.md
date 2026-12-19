@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The copies of the table of versions are current:** taken again from the shared code after the latest releases.
+
 - **The README says what the signed downgrade order was tried against:** the sentence about the downgrade with a signed order now says it is tested against a simulator only, in the eight languages, so the nightly check of claims across the family accepts it.
 
 ## [0.5.9] - Source headers, profile path check and end-to-end selector guard
