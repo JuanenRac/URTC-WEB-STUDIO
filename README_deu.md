@@ -182,7 +182,7 @@ dieselben CAN-IDs:
   Checkbox, die den aktuellen Versuch autorisiert, die
   Anti-Rollback-Prüfung des Bootloaders zu umgehen, für eine gezielte
   Rückkehr zu einer älteren Version.
-  Ein aktueller Bootloader erlaubt das nur mit einem signierten Auftrag: der
+  Ein aktueller Bootloader erlaubt das nur mit einem signierten Auftrag (nur gegen einen Simulator getestet): der
   Datei `<image>.bin.downgrade`, zusammen mit der `.bin` ausgewählt (oder neben
   ihr veröffentlicht). Ohne sie startet das Update nicht. Ein früherer
   Bootloader braucht keine Datei.

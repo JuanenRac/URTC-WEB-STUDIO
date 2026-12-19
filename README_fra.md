@@ -178,7 +178,7 @@ CAN ID :
   confirmation qui autorise la tentative actuelle à contourner le contrôle
   anti-rollback du bootloader, pour un retour délibéré à une version plus
   ancienne.
-  Un bootloader actuel ne l'autorise qu'avec un ordre signé : le fichier
+  Un bootloader actuel ne l'autorise qu'avec un ordre signé (testé seulement avec un simulateur) : le fichier
   `<image>.bin.downgrade`, sélectionné avec le `.bin` (ou publié à côté de lui).
   Sans lui, la mise à jour ne démarre pas. Un bootloader antérieur n'a besoin
   d'aucun fichier.
