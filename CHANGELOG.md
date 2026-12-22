@@ -4,7 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
-- **An SPI transfer of more than seven bytes is refused:** the passthrough of the expansion board sent the first seven bytes and dropped the rest without a word. Now nothing goes to the bus and the panel says "An SPI transfer carries at most 7 bytes. Nothing was sent.", in the eight languages (copied from the shared text catalog). Tests of the reader and of the panel; not tried on a real board or adapter.
+- **An SPI transfer of more than seven bytes is refused:** the passthrough of the expansion board sent the first seven bytes and dropped the rest without a word. Now nothing goes to the bus and the panel says "An SPI transfer carries at most 7 bytes. Nothing was sent.", in the eight languages (copied from the shared text catalog). Tests of the reader and of the message; not tried on a real board or adapter.
 - **The replay of a recorded trace is tested at its edges:** a data field with an odd number of digits, an identifier that does not fit in eleven bits, a trace longer than the limit, lines out of time order, the player on the clock of the browser (pause, stop, second start, speed limit) and the times and name of an exported trace. 8 new tests; the README says 1955.
 
 ### Fixed

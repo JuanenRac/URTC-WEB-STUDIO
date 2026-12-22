@@ -1,6 +1,6 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it } from "vitest";
-import { parseHexByte, parseHexBytes, readTxBytes } from "./hexBytes";
+import { parseHexByte, parseHexBytes, readTxBytes, txBytesErrorText } from "./hexBytes";
 
 describe("the bytes of the SPI passthrough", () => {
   it("are the typed bytes, up to seven", () => {
@@ -17,6 +17,18 @@ describe("the bytes of the SPI passthrough", () => {
     for (const long of ["01 02 03 04 05 06 07 08", "01 02 03 04 05 06 07 08 09"]) {
       expect(readTxBytes(long, 7), long).toEqual({ ok: false, error: "too_many_bytes" });
     }
+  });
+});
+
+describe("the message of a refused SPI transfer", () => {
+  const english = (_key: string, text: string) => text;
+  const key = (k: string) => k;
+  it("says that there are too many bytes and that nothing was sent", () => {
+    expect(txBytesErrorText(english, "too_many_bytes")).toBe("An SPI transfer carries at most 7 bytes. Nothing was sent.");
+    expect(txBytesErrorText(key, "too_many_bytes")).toBe("testerglobal.spi_too_many_bytes");
+  });
+  it("says that a byte is not valid with the text of the custom frame", () => {
+    expect(txBytesErrorText(key, "bad_byte")).toBe("testerglobal.custom_frame_bad_byte");
   });
 });
 

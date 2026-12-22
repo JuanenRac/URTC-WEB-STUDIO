@@ -11,7 +11,7 @@ import { FrameFilter } from '../../lib/frameFilter';
 import { checkSession, manifestJson, sessionFileNames, sessionLogText, sessionManifest, signedManifest } from '../../lib/sessionRecord';
 import { loadOrCreateKey } from '../../lib/recordSigning';
 import { parseCustomFrame, customFrameErrorText } from '../../lib/customFrame';
-import { readTxBytes } from '../../lib/hexBytes';
+import { readTxBytes, txBytesErrorText } from '../../lib/hexBytes';
 import { spiPassthrough, statusLedCommand } from '../../lib/toolFrames';
 import { Section, Field, inputCls, btnCls, btnPrimaryCls, safeInt } from './shared';
 import { ToolCtx } from './ToolPanels';
@@ -96,9 +96,7 @@ const ExpansionBoardPanelBody: React.FC<{ ctx: ToolCtx }> = ({ ctx }) => {
     // A byte that is not one or two hexadecimal digits, or more than seven bytes, are refused: nothing goes to the bus that was not typed.
     const typed = readTxBytes(txHex, 7);
     if (typed.ok === false) {
-      setSpiError(typed.error === 'bad_byte'
-        ? customFrameErrorText(t, 'bad_byte')
-        : t('testerglobal.spi_too_many_bytes', 'An SPI transfer carries at most 7 bytes. Nothing was sent.'));
+      setSpiError(txBytesErrorText(t, typed.error));
       return;
     }
     setSpiError('');

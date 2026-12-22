@@ -1,5 +1,8 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 
+import { customFrameErrorText } from './customFrame';
+import type { Translate } from './customFrame';
+
 /**
  * Strict reading of a byte typed in hexadecimal: one or two ASCII hexadecimal digits and nothing else, so 0 to 255.
  * A sign, a space, a "0x" prefix, an underscore, a third digit or any other character gives null: parseInt(text, 16) would stop at the first
@@ -10,7 +13,15 @@ export function parseHexByte(text: string): number | null {
   return parseInt(text, 16);
 }
 
-export type TxBytes = { ok: true; bytes: number[] } | { ok: false; error: 'bad_byte' | 'too_many_bytes' };
+export type TxBytesError = 'bad_byte' | 'too_many_bytes';
+export type TxBytes = { ok: true; bytes: number[] } | { ok: false; error: TxBytesError };
+
+/** The words for a refused SPI transfer. A byte that is not valid is said as in the custom frame panel; the SPI limit (7) is not the one of a frame. */
+export function txBytesErrorText(t: Translate, error: TxBytesError): string {
+  return error === 'bad_byte'
+    ? customFrameErrorText(t, 'bad_byte')
+    : t('testerglobal.spi_too_many_bytes', 'An SPI transfer carries at most 7 bytes. Nothing was sent.');
+}
 
 /**
  * What the SPI passthrough sends: the typed bytes, or a refusal when one of them is not valid or there are more than `max` of them. The text is
