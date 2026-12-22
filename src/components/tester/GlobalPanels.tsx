@@ -11,7 +11,7 @@ import { FrameFilter } from '../../lib/frameFilter';
 import { checkSession, manifestJson, sessionFileNames, sessionLogText, sessionManifest, signedManifest } from '../../lib/sessionRecord';
 import { loadOrCreateKey } from '../../lib/recordSigning';
 import { parseCustomFrame, customFrameErrorText } from '../../lib/customFrame';
-import { parseHexBytes } from '../../lib/hexBytes';
+import { readTxBytes } from '../../lib/hexBytes';
 import { spiPassthrough, statusLedCommand } from '../../lib/toolFrames';
 import { Section, Field, inputCls, btnCls, btnPrimaryCls, safeInt } from './shared';
 import { ToolCtx } from './ToolPanels';
@@ -94,13 +94,13 @@ const ExpansionBoardPanelBody: React.FC<{ ctx: ToolCtx }> = ({ ctx }) => {
 
   const sendSpi = async () => {
     // A byte that is not one or two hexadecimal digits is refused: nothing goes to the bus with a value that was not typed.
-    const typed = parseHexBytes(txHex);
-    if (typed === null) {
+    const typed = readTxBytes(txHex, 7);
+    if (typed.ok === false) {
       setSpiError(customFrameErrorText(t, 'bad_byte'));
       return;
     }
     setSpiError('');
-    const bytes = typed.slice(0, 7);
+    const bytes = typed.bytes;
     const resp = await ctx.request(CAN_ID_EXPANSION_SPI_REQ, spiPassthrough(bytes), CAN_ID_EXPANSION_SPI_RESP, 1000, 'Expansion SPI passthrough');
     if (resp) {
       const n = resp.data[0];

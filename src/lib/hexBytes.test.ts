@@ -1,6 +1,19 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it } from "vitest";
-import { parseHexByte, parseHexBytes } from "./hexBytes";
+import { parseHexByte, parseHexBytes, readTxBytes } from "./hexBytes";
+
+describe("the bytes of the SPI passthrough", () => {
+  it("are the typed bytes, at most seven", () => {
+    expect(readTxBytes("01 02 03", 7)).toEqual({ ok: true, bytes: [1, 2, 3] });
+    expect(readTxBytes("01 02 03 04 05 06 07 08 09", 7)).toEqual({ ok: true, bytes: [1, 2, 3, 4, 5, 6, 7] });
+    expect(readTxBytes("", 7)).toEqual({ ok: true, bytes: [] });
+  });
+  it("are refused, with nothing to send, when one byte is not valid", () => {
+    for (const bad of ["G1", "1FF", "01 zz 03", "0x10", "-1", "1_0", "01 02 03 04 05 06 07 G8"]) {
+      expect(readTxBytes(bad, 7), bad).toEqual({ ok: false });
+    }
+  });
+});
 
 describe("a byte typed in hexadecimal", () => {
   it("is read as one or two digits, 0 to 255", () => {

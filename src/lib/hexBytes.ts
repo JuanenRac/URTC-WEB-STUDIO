@@ -10,6 +10,12 @@ export function parseHexByte(text: string): number | null {
   return parseInt(text, 16);
 }
 
+/** What the SPI passthrough sends: the typed bytes, at most `max` of them (the rest are not sent), or a refusal when one of them is not valid. */
+export function readTxBytes(text: string, max: number): { ok: true; bytes: number[] } | { ok: false } {
+  const bytes = parseHexBytes(text);
+  return bytes === null ? { ok: false } : { ok: true, bytes: bytes.slice(0, max) };
+}
+
 /**
  * Reads bytes typed in hexadecimal and separated by white space. If one of them is not valid the whole text is refused (null): a byte is never
  * dropped, replaced or shifted, so what is sent is always what was typed. An empty text is a valid list with no bytes.
