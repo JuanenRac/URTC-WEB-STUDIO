@@ -614,6 +614,7 @@
     "custom_frame_bad_id": "L'identificatore deve avere da 1 a 3 cifre esadecimali, da 0 a 7FF.",
     "custom_frame_bad_byte": "Ogni byte di dati deve avere 1 o 2 cifre esadecimali.",
     "custom_frame_too_many": "Un frame CAN contiene al massimo 8 byte di dati.",
+    "spi_too_many_bytes": "Un trasferimento SPI contiene al massimo 7 byte. Non è stato inviato nulla.",
     "session_save": "Salva la sessione",
     "session_check": "Verifica una sessione salvata",
     "session_empty": "Non ci sono ancora frame da salvare.",

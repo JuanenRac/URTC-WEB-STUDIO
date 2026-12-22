@@ -10,10 +10,16 @@ export function parseHexByte(text: string): number | null {
   return parseInt(text, 16);
 }
 
-/** What the SPI passthrough sends: the typed bytes, at most `max` of them (the rest are not sent), or a refusal when one of them is not valid. */
-export function readTxBytes(text: string, max: number): { ok: true; bytes: number[] } | { ok: false } {
+export type TxBytes = { ok: true; bytes: number[] } | { ok: false; error: 'bad_byte' | 'too_many_bytes' };
+
+/**
+ * What the SPI passthrough sends: the typed bytes, or a refusal when one of them is not valid or there are more than `max` of them. The text is
+ * never cut: a transfer with bytes missing is not the one that was typed.
+ */
+export function readTxBytes(text: string, max: number): TxBytes {
   const bytes = parseHexBytes(text);
-  return bytes === null ? { ok: false } : { ok: true, bytes: bytes.slice(0, max) };
+  if (bytes === null) return { ok: false, error: 'bad_byte' };
+  return bytes.length > max ? { ok: false, error: 'too_many_bytes' } : { ok: true, bytes };
 }
 
 /**

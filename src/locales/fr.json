@@ -614,6 +614,7 @@
     "custom_frame_bad_id": "L'identifiant doit comporter de 1 à 3 chiffres hexadécimaux, de 0 à 7FF.",
     "custom_frame_bad_byte": "Chaque octet de données doit comporter 1 ou 2 chiffres hexadécimaux.",
     "custom_frame_too_many": "Une trame CAN contient au plus 8 octets de données.",
+    "spi_too_many_bytes": "Un transfert SPI contient au plus 7 octets. Rien n'a été envoyé.",
     "session_save": "Enregistrer la session",
     "session_check": "Vérifier une session enregistrée",
     "session_empty": "Il n'y a pas encore de trames à enregistrer.",

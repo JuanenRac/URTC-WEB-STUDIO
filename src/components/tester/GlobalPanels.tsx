@@ -93,10 +93,12 @@ const ExpansionBoardPanelBody: React.FC<{ ctx: ToolCtx }> = ({ ctx }) => {
   const [mlxVariant, setMlxVariant] = useState<number | null>(null);
 
   const sendSpi = async () => {
-    // A byte that is not one or two hexadecimal digits is refused: nothing goes to the bus with a value that was not typed.
+    // A byte that is not one or two hexadecimal digits, or more than seven bytes, are refused: nothing goes to the bus that was not typed.
     const typed = readTxBytes(txHex, 7);
     if (typed.ok === false) {
-      setSpiError(customFrameErrorText(t, 'bad_byte'));
+      setSpiError(typed.error === 'bad_byte'
+        ? customFrameErrorText(t, 'bad_byte')
+        : t('testerglobal.spi_too_many_bytes', 'An SPI transfer carries at most 7 bytes. Nothing was sent.'));
       return;
     }
     setSpiError('');
