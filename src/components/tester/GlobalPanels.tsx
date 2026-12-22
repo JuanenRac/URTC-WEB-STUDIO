@@ -11,6 +11,7 @@ import { FrameFilter } from '../../lib/frameFilter';
 import { checkSession, manifestJson, sessionFileNames, sessionLogText, sessionManifest, signedManifest } from '../../lib/sessionRecord';
 import { loadOrCreateKey } from '../../lib/recordSigning';
 import { parseCustomFrame, customFrameErrorText } from '../../lib/customFrame';
+import { readTxBytes } from '../../lib/hexBytes';
 import { spiPassthrough, statusLedCommand } from '../../lib/toolFrames';
 import { Section, Field, inputCls, btnCls, btnPrimaryCls, safeInt } from './shared';
 import { ToolCtx } from './ToolPanels';
@@ -86,12 +87,20 @@ const ExpansionBoardPanelBody: React.FC<{ ctx: ToolCtx }> = ({ ctx }) => {
   const { t } = useTranslation();
   const [txHex, setTxHex] = useState('01 02 03');
   const [spiResult, setSpiResult] = useState<string | null>(null);
+  const [spiError, setSpiError] = useState('');
   const [diag0, setDiag0] = useState<boolean | null>(null);
   const [expansionType, setExpansionType] = useState<number | null>(null);
   const [mlxVariant, setMlxVariant] = useState<number | null>(null);
 
   const sendSpi = async () => {
-    const bytes = txHex.trim().split(/\s+/).filter(Boolean).map(h => parseInt(h, 16)).slice(0, 7);
+    // A byte that is not one or two hexadecimal digits is refused: nothing goes to the bus with a value that was not typed.
+    const typed = readTxBytes(txHex, 7);
+    if (typed.ok === false) {
+      setSpiError(customFrameErrorText(t, 'bad_byte'));
+      return;
+    }
+    setSpiError('');
+    const bytes = typed.bytes;
     const resp = await ctx.request(CAN_ID_EXPANSION_SPI_REQ, spiPassthrough(bytes), CAN_ID_EXPANSION_SPI_RESP, 1000, 'Expansion SPI passthrough');
     if (resp) {
       const n = resp.data[0];
@@ -120,6 +129,7 @@ const ExpansionBoardPanelBody: React.FC<{ ctx: ToolCtx }> = ({ ctx }) => {
           <Field label={t('testerglobal.tx_bytes_label', 'TX bytes (hex, up to 7)')}><input value={txHex} onChange={(e) => setTxHex(e.target.value)} className={inputCls} /></Field>
           <button className={btnCls} onClick={sendSpi}>{t('testerglobal.send', 'Send')}</button>
         </div>
+        {spiError && <div role="alert" className="text-xs text-red-400 mb-2">{spiError}</div>}
         <div className="text-xs text-slate-400 mb-3">{t('testerglobal.reply_label', 'Reply:')} <span className="font-mono text-slate-200">{spiResult ?? '--'}</span></div>
         <div className="flex items-center gap-3">
           <button className={btnCls} onClick={queryDiag0}>{t('testerglobal.query_diag0', 'Query DIAG0')}</button>
