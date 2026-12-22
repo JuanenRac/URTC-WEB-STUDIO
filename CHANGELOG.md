@@ -6,6 +6,10 @@ All notable changes to this project are documented here.
 
 - **The replay of a recorded trace is tested at its edges:** a data field with an odd number of digits, an identifier that does not fit in eleven bits, a trace longer than the limit, lines out of time order, the player on the clock of the browser (pause, stop, second start, speed limit) and the times and name of an exported trace. 8 new tests; the README says 1955.
 
+### Fixed
+
+- **The bytes of the SPI passthrough are read strictly:** a byte typed as `G1` was read as 0 and sent to the bus without a word, and `1FF` was cut to 255. Now a byte must be one or two hexadecimal digits (no sign, space, `0x` or underscore); otherwise the panel shows "Every data byte must be 1 or 2 hexadecimal digits." and nothing is sent. The frames of the simulator log are read the same way and a frame that is not valid is not logged. The message already exists in the eight languages. Tests for the reader and for the panel; not tried on a real board or adapter.
+
 ### Changed
 
 - **The test launchers carry the licence line:** `test.sh` and `test.bat` are taken again from the shared tools, with the same header as in the other family; `tools/devtools.lock.json` holds the new hashes.

@@ -37,6 +37,7 @@ import { checkReleaseSignature } from './lib/releaseSignature';
 import { validateImage, checkSidecar, resolveVersion } from './lib/firmwareImage';
 import { HeaderPolicy, inspectImage, headerVersionText, hex32, versionPartsFromName } from './lib/imageHeader';
 import { parseCustomFrame, customFrameErrorText } from './lib/customFrame';
+import { parseHexBytes } from './lib/hexBytes';
 import { BUNDLED_FIRMWARE } from './lib/bundledFirmware';
 import { CAN_ID_QUERY_ACTIVE_TOOL } from './lib/canIds';
 import { createBatcher, Batcher } from './lib/frameBatcher';
@@ -236,8 +237,11 @@ export default function App() {
   const logSimFrame = (idHex: string, dataHex: string, desc: string, direction: 'Tx' | 'Rx' = 'Tx') => {
     if (direction === 'Rx' && serialCan.isConnected) return;
 
-    const idNum = parseInt(idHex.replace('0x', ''), 16);
-    const dataBytes = dataHex.trim().split(/\s+/).filter(Boolean).map(h => parseInt(h, 16));
+    // A frame whose identifier or bytes are not valid hexadecimal is not logged: it would show a 0 that nobody typed.
+    const parsedId = parseCustomFrame(idHex, '');
+    const dataBytes = parseHexBytes(dataHex);
+    if (parsedId.ok === false || dataBytes === null) return;
+    const idNum = parsedId.id;
     const now = new Date();
     const timestamp = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')}.${now.getMilliseconds().toString().padStart(3, '0')}`;
 
