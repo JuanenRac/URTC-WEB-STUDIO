@@ -5,8 +5,8 @@
   "files": {
     ".github/actions/urtc-baseline/action.yml": "7e4c005fac2292f53e18554f7ed464178a8b4a7ef29ccc4de13d2f2432e1996b",
     "bump_manifest_version.py": "fbd3433f100e701457c2053495e2ba86771f9cb25f8d396eba2d173ef5462bda",
-    "test.bat": "e49198dd9155f8751fe6f942bf7756c6b3dd85e8ea93b7744783645f519417a8",
-    "test.sh": "017cdfdfbe0e330fec6419fcc251542e4818be00286ad2548103b84423c43389",
+    "test.bat": "1987a3adf72d813f6e94eb2ac374ae48ea1d3145c09db630b26e2b543034042c",
+    "test.sh": "2ddd02a1d139bd2b9bb401fdb7e648704978f6ad0262d1b501035b439dc8dedf",
     "tools/_doc_policy.py": "30bfcea1e2641563ee813fdce9b0d5cc361c62341ec638a898369d55695b70ca",
     "tools/_file_headers.py": "34fc94f3d2554716d05bd0fa1b4a82d4841a2beb394f4cd5f34d952eadb3235b",
     "tools/_profile_paths.py": "42ae43894960a22e762d1ac0897e791e6ff1916ff5a3f65eb7a4c23bbe49724c",
