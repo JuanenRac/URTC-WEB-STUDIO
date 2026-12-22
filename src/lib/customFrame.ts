@@ -20,7 +20,7 @@ export function parseCustomFrame(idText: string, dataText: string): CustomFrameR
   return { ok: true, id, data };
 }
 
-type Translate = (key: string, fallback: string) => string;
+export type Translate = (key: string, fallback: string) => string;
 
 export function customFrameErrorText(t: Translate, error: 'bad_id' | 'bad_byte' | 'too_many_bytes'): string {
   switch (error) {

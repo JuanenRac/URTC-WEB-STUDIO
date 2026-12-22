@@ -1,17 +1,34 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { describe, expect, it } from "vitest";
-import { parseHexByte, parseHexBytes, readTxBytes } from "./hexBytes";
+import { parseHexByte, parseHexBytes, readTxBytes, txBytesErrorText } from "./hexBytes";
 
 describe("the bytes of the SPI passthrough", () => {
-  it("are the typed bytes, at most seven", () => {
+  it("are the typed bytes, up to seven", () => {
     expect(readTxBytes("01 02 03", 7)).toEqual({ ok: true, bytes: [1, 2, 3] });
-    expect(readTxBytes("01 02 03 04 05 06 07 08 09", 7)).toEqual({ ok: true, bytes: [1, 2, 3, 4, 5, 6, 7] });
+    expect(readTxBytes("01 02 03 04 05 06 07", 7)).toEqual({ ok: true, bytes: [1, 2, 3, 4, 5, 6, 7] });
     expect(readTxBytes("", 7)).toEqual({ ok: true, bytes: [] });
   });
   it("are refused, with nothing to send, when one byte is not valid", () => {
     for (const bad of ["G1", "1FF", "01 zz 03", "0x10", "-1", "1_0", "01 02 03 04 05 06 07 G8"]) {
-      expect(readTxBytes(bad, 7), bad).toEqual({ ok: false });
+      expect(readTxBytes(bad, 7), bad).toEqual({ ok: false, error: "bad_byte" });
     }
+  });
+  it("are refused, never cut, when there are more than seven", () => {
+    for (const long of ["01 02 03 04 05 06 07 08", "01 02 03 04 05 06 07 08 09"]) {
+      expect(readTxBytes(long, 7), long).toEqual({ ok: false, error: "too_many_bytes" });
+    }
+  });
+});
+
+describe("the message of a refused SPI transfer", () => {
+  const english = (_key: string, text: string) => text;
+  const key = (k: string) => k;
+  it("says that there are too many bytes and that nothing was sent", () => {
+    expect(txBytesErrorText(english, "too_many_bytes")).toBe("An SPI transfer carries at most 7 bytes. Nothing was sent.");
+    expect(txBytesErrorText(key, "too_many_bytes")).toBe("testerglobal.spi_too_many_bytes");
+  });
+  it("says that a byte is not valid with the text of the custom frame", () => {
+    expect(txBytesErrorText(key, "bad_byte")).toBe("testerglobal.custom_frame_bad_byte");
   });
 });
 

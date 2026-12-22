@@ -614,6 +614,7 @@
     "custom_frame_bad_id": "The identifier must be 1 to 3 hexadecimal digits, from 0 to 7FF.",
     "custom_frame_bad_byte": "Every data byte must be 1 or 2 hexadecimal digits.",
     "custom_frame_too_many": "A CAN frame carries at most 8 data bytes.",
+    "spi_too_many_bytes": "An SPI transfer carries at most 7 bytes. Nothing was sent.",
     "session_save": "Save the session",
     "session_check": "Check a saved session",
     "session_empty": "There are no frames to save yet.",

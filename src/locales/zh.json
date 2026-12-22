@@ -614,6 +614,7 @@
     "custom_frame_bad_id": "标识符必须是 1 到 3 位十六进制数字，范围 0 到 7FF。",
     "custom_frame_bad_byte": "每个数据字节必须是 1 或 2 位十六进制数字。",
     "custom_frame_too_many": "一个 CAN 帧最多携带 8 个数据字节。",
+    "spi_too_many_bytes": "一次 SPI 传输最多携带 7 个字节。未发送任何数据。",
     "session_save": "保存会话",
     "session_check": "校验已保存的会话",
     "session_empty": "还没有可保存的帧。",

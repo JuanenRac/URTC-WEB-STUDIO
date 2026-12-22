@@ -614,6 +614,7 @@
     "custom_frame_bad_id": "識別子は 0 から 7FF までの 1 ～ 3 桁の16進数で指定してください。",
     "custom_frame_bad_byte": "各データバイトは 1 桁または 2 桁の16進数で指定してください。",
     "custom_frame_too_many": "CAN フレームのデータは最大 8 バイトです。",
+    "spi_too_many_bytes": "SPI 転送は最大 7 バイトです。何も送信されていません。",
     "session_save": "セッションを保存",
     "session_check": "保存したセッションを検証",
     "session_empty": "保存するフレームがまだありません。",

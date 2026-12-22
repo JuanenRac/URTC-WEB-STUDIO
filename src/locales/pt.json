@@ -614,6 +614,7 @@
     "custom_frame_bad_id": "O identificador deve ter de 1 a 3 dígitos hexadecimais, de 0 a 7FF.",
     "custom_frame_bad_byte": "Cada byte de dados deve ter 1 ou 2 dígitos hexadecimais.",
     "custom_frame_too_many": "Uma trama CAN leva no máximo 8 bytes de dados.",
+    "spi_too_many_bytes": "Uma transferência SPI leva no máximo 7 bytes. Nada foi enviado.",
     "session_save": "Guardar a sessão",
     "session_check": "Verificar uma sessão guardada",
     "session_empty": "Ainda não há tramas para guardar.",

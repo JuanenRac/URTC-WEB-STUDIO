@@ -614,6 +614,7 @@
     "custom_frame_bad_id": "Die Kennung muss aus 1 bis 3 Hexadezimalziffern bestehen, von 0 bis 7FF.",
     "custom_frame_bad_byte": "Jedes Datenbyte muss aus 1 oder 2 Hexadezimalziffern bestehen.",
     "custom_frame_too_many": "Ein CAN-Frame enthält höchstens 8 Datenbytes.",
+    "spi_too_many_bytes": "Eine SPI-Übertragung umfasst höchstens 7 Bytes. Es wurde nichts gesendet.",
     "session_save": "Sitzung speichern",
     "session_check": "Gespeicherte Sitzung prüfen",
     "session_empty": "Es gibt noch keine Frames zum Speichern.",
