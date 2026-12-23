@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The pictures of the README are taken again:** they showed an earlier interface and version; they are the built Studio with a modelled board and made-up data.
+
 ## [0.6.0] - Strict hexadecimal bytes and no SPI transfer cut without a word
 
 - **An SPI transfer of more than seven bytes is refused:** the passthrough of the expansion board sent the first seven bytes and dropped the rest without a word. Now nothing goes to the bus and the panel says "An SPI transfer carries at most 7 bytes. Nothing was sent.", in the eight languages (copied from the shared text catalog). Tests of the reader and of the message; not tried on a real board or adapter.
