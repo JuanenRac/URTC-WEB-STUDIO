@@ -43,7 +43,7 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| 版本 | `0.5.9` |
+| 版本 | `0.6.0` |
 | 成熟度 | 可用 |
 | 测试 | 1955 (`npm test`) |
 | 技术栈 | Web Serial API / TypeScript |

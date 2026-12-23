@@ -43,7 +43,7 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Versión | `0.5.9` |
+| Versión | `0.6.0` |
 | Madurez | Funcional |
 | Tests | 1955 (`npm test`) |
 | Tecnología | Web Serial API / TypeScript |
