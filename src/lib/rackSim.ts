@@ -182,7 +182,13 @@ export class SimulatedRack {
     const prev = this.lastSeq.get(tool);
     if (prev !== undefined) {
       const d = (seq - prev) & 0xFF;
-      if (d === 0 || d >= 128) return told('ack', 'none', tool, null, 'retransmission already applied', 'repeat');
+      if (d === 0 || d >= 128) {
+        if (target !== 0) return told('ack', 'none', tool, null, 'retransmission already applied', 'repeat');
+        // an order to switch a heater off is applied whatever its sequence number says; the number already recorded is kept
+        const off = this.find(tool);
+        if (off !== null) { this.expired.delete(off); this.slots[off].targetC = 0; }
+        return told('ack', 'set_target', tool, 0, 'off order applied', 'repeat');
+      }
     }
     // a command that would be applied is held back when the same tool had one accepted less than the interval ago (a flood): nothing changes, no acknowledgement,
     // and its sequence is not spent; a refusal above (a safe state) and a retransmission are never held back
