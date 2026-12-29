@@ -1,4 +1,5 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+import { confirmedOff } from "./adapterRefusals";
 import { registerSafeOff } from "./safeOff";
 
 export interface KeepaliveLoop {
@@ -7,19 +8,23 @@ export interface KeepaliveLoop {
   off?: () => void | Promise<void>;
   /** Told once, after the "off" action: true when it went out. */
   onOffDone?: (sent: boolean) => void;
+  /** Told when the global switch-off ended the loop, so the screen stops showing it as running. */
+  onCancelled?: () => void;
 }
 
 /**
  * Sends immediately and then every `intervalMs`. The returned function stops
  * the loop and sends the "off" action once, so an actuator is never left
- * running on a command that nobody repeats any more. While the loop runs, the
- * "off" is also registered for a global switch-off (page closing, emergency).
+ * running on a command that nobody repeats any more. While it runs, the loop is
+ * registered for a global switch-off (page closing, emergency), which stops the
+ * repetition BEFORE it sends the "off": nothing switches the actuator on again.
  */
 export function startKeepaliveLoop(intervalMs: number, loop: () => KeepaliveLoop): () => void {
   let stopped = false;
-  let offDone = false;
+  let offSent: Promise<boolean> | null = null;
 
   const tick = async () => {
+    if (stopped) return;
     try {
       await loop().send();
     } catch (e) {
@@ -28,26 +33,37 @@ export function startKeepaliveLoop(intervalMs: number, loop: () => KeepaliveLoop
     }
   };
 
-  const runOff = async () => {
-    if (offDone) return;
-    offDone = true;
-    let sent = true;
-    try {
-      await loop().off?.();
-    } catch (e) {
-      sent = false;
-      console.error("Switching off failed:", e);
-    }
-    loop().onOffDone?.(sent);
+  const runOff = (): Promise<boolean> => {
+    offSent ??= (async () => {
+      let sent = true;
+      try {
+        if (loop().off) await confirmedOff(() => loop().off?.());
+      } catch (e) {
+        sent = false;
+        console.error("Switching off failed:", e);
+      }
+      loop().onOffDone?.(sent);
+      return sent;
+    })();
+    return offSent;
   };
 
-  const unregister = loop().off ? registerSafeOff(runOff) : () => {};
-  void tick();
-  const id = setInterval(tick, intervalMs);
-  return () => {
+  let id: ReturnType<typeof setInterval> | undefined;
+  const halt = () => {
     stopped = true;
     clearInterval(id);
     unregister();
+  };
+  const unregister: () => void = registerSafeOff(() => {
+    halt();
+    const done = runOff();
+    loop().onCancelled?.();
+    return done;
+  });
+  void tick();
+  if (!stopped) id = setInterval(tick, intervalMs);
+  return () => {
+    halt();
     void runOff();
   };
 }

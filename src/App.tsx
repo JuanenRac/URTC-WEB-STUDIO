@@ -52,6 +52,7 @@ import { loadRealSend, saveRealSend, loadRequireSignature, saveRequireSignature,
 import { useControlSession } from './hooks/useControlSession';
 import { cutMessage, stopMessage } from './lib/controlCutMessage';
 import { runAllSafeOff } from './lib/safeOff';
+import { confirmedOff } from './lib/adapterRefusals';
 import { downloadBlob } from './lib/download';
 
 export type { BoardVersionInfo, SlaveVersionInfo, SlaveAppVersionInfo };
@@ -319,6 +320,14 @@ export default function App() {
     };
   }, []);
 
+  // Something that STOP ALL could not switch off is said on screen: it is never taken as done.
+  const [stopAllFailed, setStopAllFailed] = useState(false);
+  const handleStopAll = async () => {
+    setStopAllFailed(false);
+    const { failed } = await runAllSafeOff();
+    setStopAllFailed(failed > 0);
+  };
+
   const handleDisconnect = async () => {
     await runAllSafeOff();
     await serialCan.disconnect();
@@ -420,7 +429,7 @@ export default function App() {
     const stop = stopFrameFor(activeToolId);
     let ownOff: boolean | null = null;
     if (stop && serialCan.isConnected) {
-      try { await sendControlFrame(stop.id, stop.data); ownOff = true; } catch (error) { ownOff = false; console.error(error); }
+      try { await confirmedOff(() => sendControlFrame(stop.id, stop.data)); ownOff = true; } catch (error) { ownOff = false; console.error(error); }
     }
     const message = stopMessage(pressed.sessionOff ? await pressed.sessionOff : null, ownOff);
     setRealSendMessage(t(message.key, message.fallback, { reason: 'stop' }));
@@ -976,7 +985,7 @@ export default function App() {
         isConnected={serialCan.isConnected}
         onConnect={serialCan.connect}
         onDisconnect={handleDisconnect}
-        onStopAll={() => { void runAllSafeOff(); }}
+        onStopAll={() => { void handleStopAll(); }}
         onOpenHeads={() => setHeadsOpen(true)}
         headsSummary={nodePicker.snapshot.mode === 'multi' ? (nodePicker.snapshot.selected !== null ? t('nodes.bus_selected', { node: nodePicker.snapshot.selected }) : t('nodes.bus_found', { count: nodePicker.snapshot.count })) : undefined}
         portName={serialCan.portName}
@@ -985,6 +994,14 @@ export default function App() {
         pwa={pwa}
       />
       <NodePickerDialog open={headsOpen} onClose={() => setHeadsOpen(false)} picker={nodePicker} />
+
+      {stopAllFailed && (
+        <div className="max-w-[1400px] w-full mx-auto px-2 md:px-4 pt-2" role="alert" data-testid="stop-all-failed">
+          <p className="px-3 py-2 rounded-lg bg-red-950/80 text-red-200 border border-red-800/80 text-xs font-medium">
+            {t('toolcatalog.real_off_not_sent', 'The off frame could not be sent. Nothing confirms that the tool is off: the firmware cuts it by its own timeout, and the physical stop is the safe way.')}
+          </p>
+        </div>
+      )}
 
       {busRates !== null && (
         <div className="max-w-[1400px] w-full mx-auto px-2 md:px-4 pt-2" data-testid="bus-rate-declared">

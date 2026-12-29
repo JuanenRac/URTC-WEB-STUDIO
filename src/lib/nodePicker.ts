@@ -206,12 +206,21 @@ export class NodePicker {
   }
 
   // -- finding the heads -----------------------------------------------------------------------------------------------------------
+  /** Switches every head off without needing a selection: the gate lets the frames of the extension pass. */
+  async stopHeads(): Promise<void> {
+    const frame = encodeMnSafeStop(STOP_REASON_HOST_LAPSE);
+    await this.io.send(frame.id, frame.data);
+  }
+
   /** Read the switch of the extension, look for heads and say what was found. Never selects anything. */
   async scan(): Promise<void> {
+    const held = this.wanted !== null;
     this.pending = null;
     this.inBootloaderSession = false;
     this.wanted = null;
     try {
+      // The head that was selected is switched off before it is forgotten.
+      if (held) await this.stopHeads();
       if (this.readConfig) {
         this.switch = switchState(await this.readConfig());
       } else {

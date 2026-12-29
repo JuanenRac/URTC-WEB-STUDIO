@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CutReason, Heartbeat, startHeartbeat } from '../lib/controlHeartbeat';
 import { registerSafeOff } from '../lib/safeOff';
+import { confirmedOff } from '../lib/adapterRefusals';
 
 type Send = (id: number, data: number[]) => Promise<unknown>;
 
@@ -46,7 +47,7 @@ export function useControlSession(options: ControlSessionOptions) {
       heartbeat.current = null;
       running.stop(reason);               // sends the off frame and tells onEnd
     } else if (once) {
-      const offSent = Promise.resolve().then(() => latest.current.send(once.id, once.offData)).then(() => true, () => false);
+      const offSent = confirmedOff(() => latest.current.send(once.id, once.offData)).then(() => true, () => false);
       latest.current.onEnd(reason, offSent);
     }
     setHolding(false);
@@ -64,10 +65,11 @@ export function useControlSession(options: ControlSessionOptions) {
     disarm();
     single.current = null;
     let sent = true;
-    try { await latest.current.send(once.id, once.offData); } catch { sent = false; /* the port may already be gone */ }
+    try { await confirmedOff(() => latest.current.send(once.id, once.offData)); } catch { sent = false; /* the port may already be gone */ }
     latest.current.onEnd('stop', Promise.resolve(sent));
     setHolding(false);
     setActive(false);
+    return sent;
   }, [cut, disarm]);
 
   const arm = useCallback(() => { disarm(); unregister.current = registerSafeOff(switchOffAll); }, [disarm, switchOffAll]);
@@ -90,6 +92,7 @@ export function useControlSession(options: ControlSessionOptions) {
       durationMs: seconds * 1000,
       onEnd: (reason, offSent) => {
         heartbeat.current = null;
+        disarm();
         setHolding(false);
         setActive(false);
         latest.current.onEnd(reason, offSent);
@@ -98,7 +101,7 @@ export function useControlSession(options: ControlSessionOptions) {
     arm();
     setHolding(true);
     setActive(true);
-  }, [cut, arm]);
+  }, [cut, arm, disarm]);
 
   useEffect(() => { if (!options.connected) cut('connection'); }, [options.connected, cut]);
   useEffect(() => { if (!options.tabActive) cut('tab'); }, [options.tabActive, cut]);

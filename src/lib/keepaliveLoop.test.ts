@@ -60,4 +60,33 @@ describe("the repeated command of an actuator", () => {
     const stop = startKeepaliveLoop(150, () => ({ send: () => {}, off: () => { throw new Error("gone"); } }));
     expect(() => stop()).not.toThrow();
   });
+
+  it("a global switch-off ends the repetition: nothing switches the actuator on again", async () => {
+    const order: string[] = [];
+    const onCancelled = vi.fn();
+    const stop = startKeepaliveLoop(150, () => ({ send: () => { order.push("on"); }, off: () => { order.push("off"); }, onCancelled }));
+    await runAllSafeOff();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(order).toEqual(["on", "off"]);
+    expect(onCancelled).toHaveBeenCalledTimes(1);
+    stop();
+    expect(order).toEqual(["on", "off"]);
+  });
+
+  it("a global switch-off also ends a repetition that has no off frame", async () => {
+    const send = vi.fn();
+    const stop = startKeepaliveLoop(150, () => ({ send }));
+    await runAllSafeOff();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(activeSafeOffCount()).toBe(0);
+    stop();
+  });
+
+  it("says that an off frame did not go out", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const stop = startKeepaliveLoop(150, () => ({ send: () => {}, off: () => { throw new Error("gone"); } }));
+    expect((await runAllSafeOff()).failed).toBe(1);
+    stop();
+  });
 });

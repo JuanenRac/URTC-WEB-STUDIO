@@ -14,14 +14,17 @@ export function registerSafeOff(off: Off): () => void {
   return () => { entries.delete(off); };
 }
 
-/** Number of actuators that are currently switched on. */
+/** Number of registered switch-offs (something may be on). */
 export function activeSafeOffCount(): number {
   return entries.size;
 }
 
-/** Runs every registered "off". A failing one never stops the others. Resolves when all have finished. */
-export async function runAllSafeOff(): Promise<number> {
+/**
+ * Runs every registered "off". A failing one never stops the others. Resolves when all have finished, with how many there were and how many could not
+ * switch off (they threw, or they resolved to `false`).
+ */
+export async function runAllSafeOff(): Promise<{ total: number; failed: number }> {
   const all = [...entries];
-  await Promise.allSettled(all.map(async (off) => { await off(); }));
-  return all.length;
+  const results = await Promise.allSettled(all.map(async (off) => off()));
+  return { total: all.length, failed: results.filter((r) => r.status === "rejected" || r.value === false).length };
 }

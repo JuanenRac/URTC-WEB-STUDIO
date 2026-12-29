@@ -5,6 +5,7 @@ import {
   NodeBlocked, NodeNotReady, NodePicker, classifyNode, discoverWindowMs, failKey, readConfigAnswer, STOP_REASON_HOST_LAPSE, switchState,
   configRequest,
 } from './nodePicker';
+import { encodeMnSafeStop } from './generated/urtcCanIds';
 import { SimBus, SimNode } from './multinodeSim';
 import {
   MN_NODE_TIMEOUT_MS, MN_STATE_BOOTLOADER, MN_STATE_SELECTED, CAN_ID_ENTER_BOOTLOADER, CAN_ID_MULTINODE_CONFIG_RESP, encodeMnDiscover, encodeMultinodeConfigRespResponse, MN_VERSION,
@@ -217,5 +218,30 @@ describe('the window of the tool heads', () => {
     await picker.scan();
     expect(picker.mode).toBe('idle');
     expect(last(picker.takeNotices())).toMatchObject({ key: 'msg_scan_failed', level: 'error', params: { text: 'adapter unplugged' } });
+  });
+});
+
+describe('switching off without a selection', () => {
+  it('puts the selected head in its safe state before a new search forgets it', async () => {
+    const { picker, io } = makeBus([2, 5], { config: { stored: 1, running: 1 } });
+    await picker.scan();
+    picker.ask(2);
+    await picker.confirm();
+    const sent: number[] = [];
+    const send = io.send;
+    io.send = (id: number, data: number[]) => { sent.push(id); return send(id, data); };
+    await picker.scan();
+    expect(sent[0]).toBe(encodeMnSafeStop(STOP_REASON_HOST_LAPSE).id);
+  });
+
+  it('can send the stop of every head while none is selected', async () => {
+    const { picker, io } = makeBus([2, 5], { config: { stored: 1, running: 1 } });
+    await picker.scan();
+    const sent: number[] = [];
+    io.send = (id: number) => { sent.push(id); };
+    await picker.stopHeads();
+    const stop = encodeMnSafeStop(STOP_REASON_HOST_LAPSE);
+    expect(sent).toEqual([stop.id]);
+    expect(() => picker.gate(stop.id, stop.data)).not.toThrow();
   });
 });

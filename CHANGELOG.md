@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **STOP ALL ends the repetition before it sends the off frame:** the laser, a heater or the drill are not switched on again by the next tick, the "Active" boxes are unchecked, and the same holds for the repeated custom frame. It also releases the electromagnet and aborts a PID autotune.
+
+- **STOP ALL reaches every head without a selection:** with several heads it sends the safe stop of the multi-head extension, and a new search switches the selected head off before forgetting it.
+
+- **A frame the USB-CAN adapter refuses is not taken as sent:** the refusal (0x07) is shown, an off frame is sent again, and the page says when it could not switch something off.
+
 - **The pictures of the README are taken again:** they showed an earlier interface and version; they are the built Studio with a modelled board and made-up data.
 
 ## [0.6.0] - Strict hexadecimal bytes and no SPI transfer cut without a word

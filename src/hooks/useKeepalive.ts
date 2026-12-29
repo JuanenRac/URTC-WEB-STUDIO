@@ -22,8 +22,9 @@ export function useKeepalive(
   onFailure?: () => void,
   offFn?: () => void | Promise<void>
 ) {
-  const latest = useRef({ send: sendFn, onFailure, off: offFn });
-  latest.current = { send: sendFn, onFailure, off: offFn };
+  // A global switch-off unchecks the box like a failure does: the repetition is over and only the person starts it again.
+  const latest = useRef({ send: sendFn, onFailure, off: offFn, onCancelled: onFailure });
+  latest.current = { send: sendFn, onFailure, off: offFn, onCancelled: onFailure };
 
   useEffect(() => {
     if (!active) return;
