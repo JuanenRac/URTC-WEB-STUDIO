@@ -1,5 +1,7 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { registerSafeOff } from '../../lib/safeOff';
+import { confirmedOff } from '../../lib/adapterRefusals';
 import { useTranslation } from 'react-i18next';
 import { Section, Field, inputCls, btnCls, btnPrimaryCls, safeInt } from './shared';
 import { ToolCtx } from './ToolPanels';
@@ -350,6 +352,7 @@ const PidPanelBody: React.FC<{ ctx: ToolCtx }> = ({ ctx }) => {
   const [ki, setKi] = useState('0.2');
   const [kd, setKd] = useState('1.5');
   const [status, setStatus] = useState('');
+  const unregisterAbort = useRef<(() => void) | null>(null);
 
   const show = (data: number[] | undefined) => {
     const state = data ? decodePidState(data) : null;
@@ -368,6 +371,15 @@ const PidPanelBody: React.FC<{ ctx: ToolCtx }> = ({ ctx }) => {
   const store = async () => { if (await confirm('program_config')) await send(PID_ACTION_SET_GAINS, 'Store the PID gains'); };
   const autotune = async () => {
     if (await confirm('heater', { value: 1, message: t('testerextras.pid_autotune_confirm', 'The board will heat the tip around the current set-point of the soldering iron to find the gains, and store them. Set the set-point first (100 to 445 C) and stay beside the board.') })) {
+      // STOP ALL aborts it: the autotune heats on its own until it ends.
+      unregisterAbort.current ??= registerSafeOff(async () => {
+        const data = encodePidConfig(PID_ACTION_AUTOTUNE_ABORT, { kp: '0', ki: '0', kd: '0' });
+        if (!data) return false;
+        await confirmedOff(() => ctx.sendFrame(CAN_ID_PID_CONFIG, data, 'Abort the PID autotune'));
+        unregisterAbort.current?.();
+        unregisterAbort.current = null;
+        return true;
+      });
       await send(PID_ACTION_AUTOTUNE_START, 'Start the PID autotune');
     }
   };

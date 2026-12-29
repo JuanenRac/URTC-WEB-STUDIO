@@ -64,6 +64,7 @@ export function startHeartbeat(options: HeartbeatOptions): Heartbeat {
     send: async () => { await options.send(); },
     off: async () => { await options.off(); },
     onFailure: () => end('connection'),
+    onCancelled: () => end('stop'),
     onOffDone: offDone,
   }));
   timer = setTimeout(() => end('expired'), options.durationMs);

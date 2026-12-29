@@ -1,5 +1,5 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useKeepalive } from '../../hooks/useKeepalive';
 import { useConfirmAction } from '../../hooks/useConfirmAction';
@@ -7,6 +7,8 @@ import type { ActionKind } from '../../lib/dangerousActions';
 import { KEEPALIVE_INTERVAL_MS } from '../../lib/canIds';
 import type { UrtcPanelAction, UrtcPanelControl, UrtcPanelReading, UrtcPanelSection, UrtcToolPanel } from '../../lib/generated/urtcTools';
 import { isConfigWord } from '../../lib/toolLimits';
+import { registerSafeOff } from '../../lib/safeOff';
+import { confirmedOff } from '../../lib/adapterRefusals';
 import {
   PANEL_ENCODERS, askValue, clampControl, encodeAction, heatColor, initialValues, labelParams, panelControls, panelText, pullImage, readingShown,
   readingStep, resultText, type PanelValue, type PanelValues,
@@ -96,12 +98,30 @@ const KeepaliveAction: React.FC<{
 
 const LatchedAction: React.FC<{ ctx: ToolCtx; action: UrtcPanelAction; t: TFn }> = ({ ctx, action, t }) => {
   const [on, setOn] = useState(false);
+  // The entry of the global switch-off. It stays while the output is on, also when the panel is gone: the board has no watchdog for it.
+  const unregister = useRef<(() => void) | null>(null);
+  const send = (value: boolean) => ctx.sendFrame(action.canId, PANEL_ENCODERS[action.encoder as string](value), value ? action.description_on : action.description_off);
+  const release = () => { unregister.current?.(); unregister.current = null; };
+  const change = async (value: boolean) => {
+    setOn(value);
+    if (value) {
+      unregister.current ??= registerSafeOff(async () => {
+        await confirmedOff(() => send(false));
+        setOn(false);
+        release();
+      });
+    }
+    try {
+      await send(value);
+      if (!value) release();
+    } catch {
+      setOn(!value);   // nothing was sent: the box says what the board still has
+      if (value) release();
+    }
+  };
   return (
     <label className="flex items-center gap-2 text-sm text-slate-200 cursor-pointer">
-      <input
-        type="checkbox" checked={on} className="accent-purple-500 w-4 h-4"
-        onChange={(e) => { setOn(e.target.checked); ctx.sendFrame(action.canId, PANEL_ENCODERS[action.encoder as string](e.target.checked), e.target.checked ? action.description_on : action.description_off); }}
-      />
+      <input type="checkbox" checked={on} className="accent-purple-500 w-4 h-4" onChange={(e) => { void change(e.target.checked); }} />
       {panelText(t, action.label ?? { text: '' })}
     </label>
   );

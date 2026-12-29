@@ -9,7 +9,7 @@ describe("switching everything off", () => {
     const c = vi.fn(async () => {});
     const undo = [registerSafeOff(a), registerSafeOff(b), registerSafeOff(c)];
     expect(activeSafeOffCount()).toBe(3);
-    expect(await runAllSafeOff()).toBe(3);
+    expect(await runAllSafeOff()).toEqual({ total: 3, failed: 1 });
     expect(a).toHaveBeenCalledTimes(1);
     expect(b).toHaveBeenCalledTimes(1);
     expect(c).toHaveBeenCalledTimes(1);

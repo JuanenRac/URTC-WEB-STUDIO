@@ -7,6 +7,7 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { URTC_TOOL_PROFILES } from '../../lib/generated/urtcTools';
 import { confirmController } from '../../lib/confirmController';
+import { activeSafeOffCount, runAllSafeOff } from '../../lib/safeOff';
 import { panelOf } from '../../lib/toolPanelView';
 import { GeneratedToolPanel } from './GeneratedToolPanel';
 import type { ToolCtx } from './ToolPanels';
@@ -118,3 +119,31 @@ describe('a tool panel in a page', () => {
     expect(sent.length).toBe(0);
   });
 });
+
+describe('the latched output and the global switch-off', () => {
+  const draw13 = (ctx: ToolCtx) => draw(URTC_TOOL_PROFILES.findIndex((p) => p.shortName && panelOf(p.id)?.sections.some((s) => (s.actions ?? []).some((a) => a.type === 'latched'))), ctx);
+
+  it('releases it and clears the box, also after the panel is gone', async () => {
+    const { ctx, sent } = makeCtx();
+    const view = draw13(ctx);
+    const box = screen.getByRole('checkbox') as HTMLInputElement;
+    await act(async () => { fireEvent.click(box); });
+    expect(box.checked).toBe(true);
+    view.unmount();
+    await act(async () => { await runAllSafeOff(); });
+    expect(sent.length).toBe(2);
+    expect(sent[1][0]).toBe(sent[0][0]);
+    expect(sent[1][1]).not.toEqual(sent[0][1]);
+    expect(activeSafeOffCount()).toBe(0);
+  });
+
+  it('does not show it on when the command was not sent', async () => {
+    const { ctx } = makeCtx({ sendFrame: vi.fn(async () => { throw new Error('gone'); }) as never });
+    draw13(ctx);
+    const box = screen.getByRole('checkbox') as HTMLInputElement;
+    await act(async () => { fireEvent.click(box); });
+    expect(box.checked).toBe(false);
+    expect(activeSafeOffCount()).toBe(0);
+  });
+});
+

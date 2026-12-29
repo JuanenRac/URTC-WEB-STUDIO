@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { CanFrame } from '../types';
 import { CAN_ID_QUERY_VERSION, CAN_ID_VERSION_RESPONSE, CAN_ID_BOOTLOADER_VERSION_RESPONSE } from '../lib/flasher';
 import { parseSlcanLine, splitSlcanBuffer } from '../lib/slcan';
+import { REFUSAL_WATCH_MS, noteRefusals, watchRefusals } from '../lib/adapterRefusals';
 import { FrameRouter } from '../lib/frameRouter';
 import { AUTO_RATE, BusDetectIo, chosenRate, detectBusRate, openAtBusRate, passiveIdentifiers } from '../lib/busDetect';
 
@@ -28,6 +29,7 @@ export function useSerialCanBus(onFrameReceived: (frame: CanFrame) => void) {
   // sent. Cleared automatically the next time a send succeeds, or manually
   // via clearSendError (wired to the banner's dismiss button in App.tsx).
   const [sendError, setSendError] = useState<string | null>(null);
+  const lastRefusalRef = useRef(0);
   const clearSendError = useCallback(() => setSendError(null), []);
 
   // The check the tool head window sets while several heads are on the bus: it throws for a single-head frame that would go to a head that is
@@ -363,7 +365,8 @@ export function useSerialCanBus(onFrameReceived: (frame: CanFrame) => void) {
       setSendError(t('hooks.send_failed', 'CAN send failed ({{description}}): {{message}}', { description, message: e?.message || String(e) }));
       throw e;
     }
-    setSendError(null); // self-heals as soon as a send succeeds again (e.g. after a reconnect)
+    // Self-heals as soon as a send succeeds again (e.g. after a reconnect), but not right after the adapter refused one.
+    if (Date.now() - lastRefusalRef.current > 2000) setSendError(null);
 
     const now = new Date();
     const timestamp = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')}.${now.getMilliseconds().toString().padStart(3, '0')}`;
@@ -380,7 +383,17 @@ export function useSerialCanBus(onFrameReceived: (frame: CanFrame) => void) {
     });
   };
 
+  // A bell is the adapter saying it did not transmit a frame: it is shown, and off frames are repeated (see lib/adapterRefusals.ts).
+  const noteBells = (chunk: string) => {
+    const bells = chunk.split('\u0007').length - 1;
+    if (bells === 0) return;
+    noteRefusals(bells);
+    lastRefusalRef.current = Date.now();
+    setSendError(t('hooks.send_failed', 'CAN send failed ({{description}}): {{message}}', { description: 'USB-CAN', message: '0x07 (BEL) x' + bells }));
+  };
+
   const readLoop = async () => {
+    watchRefusals(REFUSAL_WATCH_MS);
     while (portRef.current && portRef.current.readable && keepReadingRef.current) {
       // Keep a local reference alongside readerRef.current: handlePortGone()
       // (called below, or concurrently from the native 'disconnect' listener
@@ -401,6 +414,7 @@ export function useSerialCanBus(onFrameReceived: (frame: CanFrame) => void) {
 
           if (value) {
             const chunk = decoder.decode(value, { stream: true });
+            noteBells(chunk);
             rxBufferRef.current += chunk;
             processBuffer();
           }

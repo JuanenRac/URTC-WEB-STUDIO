@@ -7,6 +7,8 @@ import { CAN_ID_MULTINODE_CONFIG_RESP } from '../lib/generated/urtcCanIds';
 import { NodePicker, Notice, PickerSnapshot, configRequest, readConfigAnswer } from '../lib/nodePicker';
 import { TOOL_PROFILES } from '../data/toolsData';
 import { confirmController } from '../lib/confirmController';
+import { registerSafeOff } from '../lib/safeOff';
+import { confirmedOff } from '../lib/adapterRefusals';
 
 const RELEASE_STORAGE_KEY = 'urtc-web-studio-heads-release-on-lapse';
 const TICK_MS = 500;
@@ -88,11 +90,13 @@ export function useNodePicker(bus: SerialCanBus) {
     });
     pickerRef.current = picker;
     bus.setSendGate((id, data) => picker.gate(id, data));
+    // STOP ALL, disconnecting and closing the page reach every head, selected or not.
+    const unregister = registerSafeOff(async () => { if (picker.mode === 'multi') await confirmedOff(() => picker.stopHeads()); });
     const unsubscribe = bus.subscribeAll((frame: CanFrame) => {
       if (frame.direction === 'Rx' && !frame.replayed && !frame.simulated) picker.onFrame(frame.id, frame.data);
     });
     refresh();
-    return () => { unsubscribe(); bus.setSendGate(null); if (pickerRef.current === picker) pickerRef.current = null; };
+    return () => { unregister(); unsubscribe(); bus.setSendGate(null); if (pickerRef.current === picker) pickerRef.current = null; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bus.isConnected]);
 
