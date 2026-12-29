@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { CanFrame } from '../types';
 import { CAN_ID_QUERY_VERSION, CAN_ID_VERSION_RESPONSE, CAN_ID_BOOTLOADER_VERSION_RESPONSE } from '../lib/flasher';
 import { parseSlcanLine, splitSlcanBuffer } from '../lib/slcan';
-import { REFUSAL_WATCH_MS, noteRefusals, watchRefusals } from '../lib/adapterRefusals';
+import { REFUSAL_WATCH_MS, noteBells, watchRefusals } from '../lib/adapterRefusals';
 import { FrameRouter } from '../lib/frameRouter';
 import { AUTO_RATE, BusDetectIo, chosenRate, detectBusRate, openAtBusRate, passiveIdentifiers } from '../lib/busDetect';
 
@@ -384,10 +384,9 @@ export function useSerialCanBus(onFrameReceived: (frame: CanFrame) => void) {
   };
 
   // A bell is the adapter saying it did not transmit a frame: it is shown, and off frames are repeated (see lib/adapterRefusals.ts).
-  const noteBells = (chunk: string) => {
-    const bells = chunk.split('\u0007').length - 1;
+  const showRefusals = (chunk: string) => {
+    const bells = noteBells(chunk);
     if (bells === 0) return;
-    noteRefusals(bells);
     lastRefusalRef.current = Date.now();
     setSendError(t('hooks.send_failed', 'CAN send failed ({{description}}): {{message}}', { description: 'USB-CAN', message: '0x07 (BEL) x' + bells }));
   };
@@ -414,7 +413,7 @@ export function useSerialCanBus(onFrameReceived: (frame: CanFrame) => void) {
 
           if (value) {
             const chunk = decoder.decode(value, { stream: true });
-            noteBells(chunk);
+            showRefusals(chunk);
             rxBufferRef.current += chunk;
             processBuffer();
           }

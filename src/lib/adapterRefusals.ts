@@ -5,8 +5,12 @@
 let refusals = 0;
 let watchMs = 0;
 
-/** Bells that arrived from the adapter. */
-export function noteRefusals(count: number): void { refusals += count; }
+/** Counts the bells of what arrived from the adapter, keeps the total and returns how many there were. */
+export function noteBells(chunk: string): number {
+  const bells = chunk.split('\u0007').length - 1;
+  refusals += bells;
+  return bells;
+}
 
 /** How long to wait for a bell after an off frame; 0 (nothing is being read) does not wait. */
 export function watchRefusals(ms: number): void { watchMs = ms; }
