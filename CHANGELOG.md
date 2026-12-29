@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The simulated rack switches a heater off whatever the sequence number of the order says:** an order of 0 that looked like a repeat or an old frame (a sender that restarted and counts again from the start) was acknowledged and dropped. It is applied now, the recorded sequence number stays,.
+
 - **STOP ALL ends the repetition before it sends the off frame:** the laser, a heater or the drill are not switched on again by the next tick, the "Active" boxes are unchecked, and the same holds for the repeated custom frame. It also releases the electromagnet and aborts a PID autotune.
 
 - **STOP ALL reaches every head without a selection:** with several heads it sends the safe stop of the multi-head extension, and a new search switches the selected head off before forgetting it.
