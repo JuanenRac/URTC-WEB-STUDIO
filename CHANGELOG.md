@@ -4,7 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.6.1] - STOP ALL reaches every head and port errors recover
+
 ### Fixed
+
+- **The README states the current number of tests (1990).**
 
 - **Unchecking the electromagnet is only taken as done when the adapter did not refuse the frame:** otherwise the box stays checked, and STOP ALL still switches it off.
 - **The stop-all button says that it also releases the electromagnet**, and what the electromagnet holds falls.
