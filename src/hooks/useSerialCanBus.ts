@@ -245,6 +245,11 @@ export function useSerialCanBus(onFrameReceived: (frame: CanFrame) => void) {
         throw new Error(t('hooks.no_bus_response', 'No URTC board was heard at any known CAN speed (the bus was only listened to; nothing was sent). Choose the speed of the bus in the selector and connect again, and check the wiring and the power.'));
       }
 
+      // the read loop may have given the port up while the speed was being looked for: never announce a connection to a port that is gone
+      if (portRef.current !== port) {
+        throw new Error(t('hooks.port_lost', 'The serial port was lost. Connect the adapter again.'));
+      }
+
       setConnected(true);
       setPortName(`USB-CAN Adapter (${detectedLabel})`);
     } catch (e: any) {

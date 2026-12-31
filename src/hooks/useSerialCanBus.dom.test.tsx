@@ -61,7 +61,7 @@ describe('the serial port', () => {
   it('stays connected after a passing read error, with a new reader, and says data was lost', async () => {
     const port = fakePort(1);
     install(port);
-    const hook = renderHook(() => useSerialCanBus());
+    const hook = renderHook(() => useSerialCanBus(() => {}));
     await act(async () => { await hook.result.current.connect(); });
     await settle();
     expect(hook.result.current.isConnected).toBe(true);
@@ -74,7 +74,7 @@ describe('the serial port', () => {
   it('is closed when it is lost for good, so that connecting again works', async () => {
     const port = fakePort(1, true);
     install(port);
-    const hook = renderHook(() => useSerialCanBus());
+    const hook = renderHook(() => useSerialCanBus(() => {}));
     await act(async () => { await hook.result.current.connect(); });
     await settle();
     expect(hook.result.current.isConnected).toBe(false);
@@ -87,7 +87,7 @@ describe('the serial port', () => {
   it('takes a second click while connecting as nothing: one connection stays', async () => {
     const port = fakePort(0);
     const serial = install(port);
-    const hook = renderHook(() => useSerialCanBus());
+    const hook = renderHook(() => useSerialCanBus(() => {}));
     await act(async () => {
       const first = hook.result.current.connect();
       const second = hook.result.current.connect();
