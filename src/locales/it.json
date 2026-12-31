@@ -38,7 +38,7 @@
     "bitrate_title": "Automatica ascolta soltanto il bus a ogni velocità; una velocità scelta qui viene aperta direttamente",
     "fault_badge": "GUASTO",
     "stop_all": "FERMA TUTTO",
-    "stop_all_title": "Spegne ogni attuatore mantenuto attivo da questa pagina. Un comando software, non un arresto di emergenza."
+    "stop_all_title": "Spegne ogni attuatore mantenuto attivo da questa pagina e rilascia l'elettromagnete (ciò che tiene cade). Un comando software, non un arresto di emergenza."
   },
   "sidebar": {
     "nav_control": "Matrice Utensili & Controllo",
@@ -732,6 +732,8 @@
     "connection_failed": "Connessione non riuscita: {{message}}",
     "no_bus_response": "Nessuna scheda URTC è stata sentita a nessuna velocità CAN nota (il bus è stato solo ascoltato; non è stato inviato nulla). Scegli la velocità del bus nel selettore, ricollegati e controlla il cablaggio e l'alimentazione.",
     "no_bus_response_manual": "Nessuna scheda URTC ha risposto a {{rate}}. Controlla che sia la velocità del bus, il cablaggio e l'alimentazione.",
+    "read_error": "Errore di lettura sulla porta seriale: alcuni dati dalla scheda sono andati persi.",
+    "port_lost": "La porta seriale è andata persa. Ricollega l'adattatore.",
     "send_failed": "Invio del frame CAN non riuscito ({{description}}): {{message}}",
     "writer_unavailable": "Il writer della porta seriale non è disponibile (porta disconnessa).",
     "invalid_frame": "Frame CAN non valido rifiutato: {{reason}}",

@@ -17,6 +17,7 @@ interface HeaderProps {
   onSetFirmwareVersion: (ver: string) => void;
   isConnected: boolean;
   onConnect: () => void;
+  connecting?: boolean;
   onDisconnect: () => void;
   /** Switches off every actuator the page keeps alive; shown while connected. */
   onStopAll?: () => void;
@@ -37,7 +38,7 @@ export const Header: React.FC<HeaderProps> = ({
   firmwareVersion,
   onSetFirmwareVersion,
   isConnected,
-  onConnect,
+  onConnect, connecting,
   onDisconnect,
   onStopAll,
   onOpenHeads,
@@ -204,7 +205,8 @@ export const Header: React.FC<HeaderProps> = ({
               )}
               <button
                 onClick={onConnect}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition-colors"
+                disabled={connecting}
+                className="disabled:opacity-50 disabled:cursor-wait flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition-colors"
                 title={t('header.connect_title', 'Connect USB CAN adapter via Web Serial')}
               >
                 <Usb className="w-3.5 h-3.5" />

@@ -140,6 +140,14 @@ describe("the rack simulator", () => {
     expect(rack.receive(encodeSetPreheat(3, 0, 220), 1122).action).toBe("set_target");
     expect(new SimulatedRack().commandMinIntervalMs).toBe(RACK_COMMAND_MIN_INTERVAL_MS);
   });
+  it("never holds back the order that switches a heater off, which does not spend the interval either", () => {
+    const rack = new SimulatedRack(null, 100);
+    rack.setSlot(0, 0, 5);
+    expect(rack.receive(encodeSetPreheat(1, 0, 200), 1000).action).toBe("set_target");
+    expect(rack.receive(encodeSetPreheat(2, 0, 0), 1010).action).toBe("set_target");
+    expect(rack.slots[0].targetC).toBe(0);
+    expect(rack.receive(encodeSetPreheat(3, 0, 210), 1100).action).toBe("set_target");
+  });
   it("writes and reads the reply of the rack, and refuses what is not one", () => {
     for (const [i, reason] of RACK_REPLY_REASONS.entries()) {
       const frame = encodeRackReply(9, 1, 3, reason);

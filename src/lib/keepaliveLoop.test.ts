@@ -31,8 +31,21 @@ describe("the repeated command of an actuator", () => {
     const stop = startKeepaliveLoop(150, () => ({ send: () => {}, off }));
     await runAllSafeOff(); // the page is closing
     stop(); // and the panel unmounts right after
+    await vi.advanceTimersByTimeAsync(2000); // nothing comes back on afterwards
     expect(off).toHaveBeenCalledTimes(1);
     expect(activeSafeOffCount()).toBe(0);
+  });
+
+  it("after a global switch-off nothing is sent again, however long it is waited", async () => {
+    const send = vi.fn();
+    const off = vi.fn();
+    const stop = startKeepaliveLoop(150, () => ({ send, off }));
+    await vi.advanceTimersByTimeAsync(300);
+    await runAllSafeOff();
+    const sent = send.mock.calls.length;
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(send).toHaveBeenCalledTimes(sent);
+    stop();
   });
 
   it("a global switch-off reaches a loop that was started from any panel", async () => {

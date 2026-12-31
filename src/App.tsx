@@ -984,6 +984,7 @@ export default function App() {
         onSetFirmwareVersion={handleSetFirmwareVersion}
         isConnected={serialCan.isConnected}
         onConnect={serialCan.connect}
+        connecting={serialCan.isConnecting}
         onDisconnect={handleDisconnect}
         onStopAll={() => { void handleStopAll(); }}
         onOpenHeads={() => setHeadsOpen(true)}

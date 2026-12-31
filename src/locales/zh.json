@@ -38,7 +38,7 @@
     "bitrate_title": "自动模式只在每个速度下监听总线；在此选择的速度会直接打开",
     "fault_badge": "故障",
     "stop_all": "全部停止",
-    "stop_all_title": "关闭此页面正在保持运行的所有执行器。这是软件命令，不是紧急停止。"
+    "stop_all_title": "关闭本页面正在保持工作的所有执行器，并释放电磁铁（所吸住的物体会掉落）。这是软件命令，不是紧急停止。"
   },
   "sidebar": {
     "nav_control": "工具矩阵与控制",
@@ -732,6 +732,8 @@
     "connection_failed": "连接失败：{{message}}",
     "no_bus_response": "在所有已知的 CAN 速度下都没有听到 URTC 板（只监听了总线，没有发送任何内容）。请在选择器中选择总线速度后重新连接，并检查接线和供电。",
     "no_bus_response_manual": "在 {{rate}} 下没有 URTC 板响应。请检查这是否是总线的速度，以及接线和供电。",
+    "read_error": "串口读取错误：来自电路板的部分数据已丢失。",
+    "port_lost": "串口已丢失。请重新连接适配器。",
     "send_failed": "CAN 发送失败（{{description}}）：{{message}}",
     "writer_unavailable": "串口写入器不可用（端口已断开连接）。",
     "invalid_frame": "已拒绝格式错误的 CAN 帧：{{reason}}",

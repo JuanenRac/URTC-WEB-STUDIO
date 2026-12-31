@@ -38,7 +38,7 @@
     "bitrate_title": "Automática só escuta o bus a cada velocidade; uma velocidade escolhida aqui é aberta diretamente",
     "fault_badge": "FALHA",
     "stop_all": "PARAR TUDO",
-    "stop_all_title": "Desliga todos os atuadores que esta página mantém ativos. Um comando de software, não uma paragem de emergência."
+    "stop_all_title": "Desliga todos os atuadores que esta página mantém ativos e solta o eletroíman (o que ele segura cai). É uma ordem de software, não uma paragem de emergência."
   },
   "sidebar": {
     "nav_control": "Matriz de Ferramentas e Controlo",
@@ -732,6 +732,8 @@
     "connection_failed": "Ligação falhada: {{message}}",
     "no_bus_response": "Não se ouviu nenhuma placa URTC a nenhuma velocidade CAN conhecida (o bus só foi escutado; não se enviou nada). Escolha a velocidade do bus no seletor, ligue outra vez e verifique a cablagem e a alimentação.",
     "no_bus_response_manual": "Nenhuma placa URTC respondeu a {{rate}}. Verifique se é a velocidade do bus, a cablagem e a alimentação.",
+    "read_error": "Erro de leitura na porta série: perderam-se dados da placa.",
+    "port_lost": "A porta série perdeu-se. Volte a ligar o adaptador.",
     "send_failed": "Falha ao enviar trama CAN ({{description}}): {{message}}",
     "writer_unavailable": "O escritor da porta série não está disponível (porta desligada).",
     "invalid_frame": "Trama CAN inválida rejeitada: {{reason}}",

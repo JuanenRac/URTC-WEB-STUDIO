@@ -191,12 +191,13 @@ export class SimulatedRack {
       }
     }
     // a command that would be applied is held back when the same tool had one accepted less than the interval ago (a flood): nothing changes, no acknowledgement,
-    // and its sequence is not spent; a refusal above (a safe state) and a retransmission are never held back
+    // and its sequence is not spent; a refusal above (a safe state), a retransmission and the order that switches a heater off are never held back
     const lastCommand = this.lastCommandMs.get(tool);
-    if (this.commandMinIntervalMs > 0 && lastCommand !== undefined && ((nowMs - lastCommand) >>> 0) < this.commandMinIntervalMs) {
+    const isOffOrder = target === 0; // it never waits and does not count against the interval
+    if (!isOffOrder && this.commandMinIntervalMs > 0 && lastCommand !== undefined && ((nowMs - lastCommand) >>> 0) < this.commandMinIntervalMs) {
       return told('nack', 'none', tool, null, 'throttled', 'held_rate');
     }
-    this.lastCommandMs.set(tool, nowMs);
+    if (!isOffOrder) this.lastCommandMs.set(tool, nowMs);
     this.lastSeq.set(tool, seq);
     const slot = this.find(tool);
     if (slot === null) return told('ack', 'none', tool, target, 'tool not racked: target not applied', 'applied');

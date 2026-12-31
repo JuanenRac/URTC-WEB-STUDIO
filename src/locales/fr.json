@@ -38,7 +38,7 @@
     "bitrate_title": "Automatique écoute seulement le bus à chaque vitesse ; une vitesse choisie ici est ouverte directement",
     "fault_badge": "DÉFAUT",
     "stop_all": "TOUT ARRÊTER",
-    "stop_all_title": "Éteint chaque actionneur maintenu actif depuis cette page. Une commande logicielle, pas un arrêt d'urgence."
+    "stop_all_title": "Éteint chaque actionneur maintenu actif depuis cette page et relâche l'électroaimant (ce qu'il tient tombe). Une commande logicielle, pas un arrêt d'urgence."
   },
   "sidebar": {
     "nav_control": "Matrice d'Outils & Contrôle",
@@ -732,6 +732,8 @@
     "connection_failed": "Échec de la connexion : {{message}}",
     "no_bus_response": "Aucune carte URTC n'a été entendue à aucune vitesse CAN connue (le bus a seulement été écouté ; rien n'a été envoyé). Choisissez la vitesse du bus dans le sélecteur, reconnectez-vous et vérifiez le câblage et l'alimentation.",
     "no_bus_response_manual": "Aucune carte URTC n'a répondu à {{rate}}. Vérifiez que c'est la vitesse du bus, ainsi que le câblage et l'alimentation.",
+    "read_error": "Erreur de lecture sur le port série : des données de la carte ont été perdues.",
+    "port_lost": "Le port série a été perdu. Reconnectez l'adaptateur.",
     "send_failed": "Échec de l'envoi de la trame CAN ({{description}}) : {{message}}",
     "writer_unavailable": "L'écrivain du port série n'est pas disponible (port déconnecté).",
     "invalid_frame": "Trame CAN non valide rejetée : {{reason}}",

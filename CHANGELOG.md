@@ -6,6 +6,12 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **Unchecking the electromagnet is only taken as done when the adapter did not refuse the frame:** otherwise the box stays checked, and STOP ALL still switches it off.
+- **The stop-all button says that it also releases the electromagnet**, and what the electromagnet holds falls.
+- **A passing read error no longer leaves the port unusable:** the port is read again and the screen says data was lost; a port that is really gone is closed, so that connecting again works without reloading. The receive buffer is larger.
+- **A second click on Connect Hardware does nothing while the first one is working:** it used to close the connection.
+- **The simulated rack never holds back the order that switches a heater off**, as the firmware does.
+
 - **The simulated rack switches a heater off whatever the sequence number of the order says:** an order of 0 that looked like a repeat or an old frame (a sender that restarted and counts again from the start) was acknowledged and dropped. It is applied now, the recorded sequence number stays,.
 
 - **STOP ALL ends the repetition before it sends the off frame:** the laser, a heater or the drill are not switched on again by the next tick, the "Active" boxes are unchecked, and the same holds for the repeated custom frame. It also releases the electromagnet and aborts a PID autotune.
