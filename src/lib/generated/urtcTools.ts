@@ -78,14 +78,16 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "maxVal": 445,
     "watchdogMs": 250,
     "pinsUsed": [
-      "PA0 (ADC1_IN1)",
-      "PB0 (TIM3_CH3 MOSFET)",
-      "PA4 (EXTI Limit/Endstop)"
+      "PA0 (T12 thermocouple ADC)",
+      "PA1 (heater MOSFET)",
+      "PB3 (STEP) - wire feeder",
+      "PB5 (DIR) - wire feeder",
+      "PB6 (driver enable) - wire feeder"
     ],
     "features": [
-      "PID Auto-Tune",
+      "Thermal PID Control",
       "ADC Thermocouple Reader",
-      "Sleep Mode Detection",
+      "Solder Wire Feeder",
       "Watchdog Safety Cutoff"
     ],
     "iconFrames": [
@@ -252,22 +254,20 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "id": 1,
     "name": "SMT Solder Paste Dispenser",
     "category": "Shipped (v0.0)",
-    "description": "Millimetric syringe feed control powered by TMC2209 stepper driver for high-precision SMT solder paste deposition on PCBs.",
+    "description": "Millimetric syringe feed control with a stepper driver for solder paste deposition on PCBs.",
     "heroMetricLabel": "DISPENSE RATE",
     "heroMetricUnit": "mm/s",
     "defaultSetpoint": 1.5,
     "minVal": 0.1,
     "maxVal": 10,
     "pinsUsed": [
-      "STEP/DIR/EN (TMC2209)",
-      "PB1 (Pressure Sense)",
-      "PA4 (Endstop)"
+      "PB3 (STEP)",
+      "PB5 (DIR)",
+      "PB6 (driver enable)"
     ],
     "features": [
-      "Micro-step Feed Control",
-      "Retract Pulse",
-      "Volumetric Calibration",
-      "Solder Syringe Pressure Shield"
+      "Stepper Feed Control",
+      "Direction Reversal"
     ],
     "iconFrames": [
       "PASTE_1",
@@ -366,21 +366,20 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "id": 2,
     "name": "Thermal Paste / Liquid Dispenser",
     "category": "Shipped (v0.0)",
-    "description": "Viscosity-adapted liquid dispenser for high-viscosity thermal pastes, conformal gels, and UV adhesives.",
+    "description": "Stepper-driven dispenser for high-viscosity thermal pastes, conformal gels and UV adhesives.",
     "heroMetricLabel": "FLOW RATE",
     "heroMetricUnit": "µL/s",
     "defaultSetpoint": 5,
     "minVal": 0.5,
     "maxVal": 50,
     "pinsUsed": [
-      "STEP/DIR/EN (TMC2209)",
-      "PA1 (Fluid Temp NTC)",
-      "PB5 (Valve Solenoid)"
+      "PB3 (STEP)",
+      "PB5 (DIR)",
+      "PB6 (driver enable)"
     ],
     "features": [
-      "Anti-Drip Retraction",
-      "Fluid Viscosity Profile",
-      "Pneumatic Assist"
+      "Stepper Feed Control",
+      "Direction Reversal"
     ],
     "iconFrames": [
       "LIQUID_1",
@@ -479,22 +478,20 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "id": 3,
     "name": "Smart Electric Screwdriver",
     "category": "Shipped (v0.0)",
-    "description": "Precision rotation and torque-limiting screwdriver for automatic M2-M4 electronics assembly.",
+    "description": "Screwdriver rotation through the stepper interface for electronics assembly. Torque limiting is planned: there is no torque sensing yet.",
     "heroMetricLabel": "TORQUE LIMIT",
     "heroMetricUnit": "N·cm",
     "defaultSetpoint": 12,
     "minVal": 1,
     "maxVal": 35,
     "pinsUsed": [
-      "PB8/PB9 (I2C1 Current Sense)",
-      "PB0 (PWM Motor)",
-      "PA4 (Bit Limit Switch)"
+      "PB3 (STEP)",
+      "PB5 (DIR)",
+      "PB6 (driver enable)"
     ],
     "features": [
-      "Dynamic Stall Detection",
-      "Screw Depth Sensing",
       "Reversible Drive",
-      "Torque Ramp Control"
+      "Stepper Rotation"
     ],
     "iconFrames": [
       "SCREW_1",
@@ -593,21 +590,19 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "id": 4,
     "name": "Vacuum / Pneumatic Gripper",
     "category": "Shipped (v0.0)",
-    "description": "High-speed vacuum pick-and-place head with real-time pressure feedback for IC and passive component handling.",
+    "description": "Vacuum pick-and-place head with pressure and part-detect readings for IC and passive component handling.",
     "heroMetricLabel": "VACUUM LEVEL",
     "heroMetricUnit": "kPa",
     "defaultSetpoint": -65,
     "minVal": -90,
     "maxVal": 0,
     "pinsUsed": [
-      "PB4 (Pump PWM)",
-      "PA1 (Pressure Sensor ADC)",
-      "PB5 (Blow-off Solenoid)"
+      "PB0 (pressure sensor ADC)",
+      "PB3 (digital part sensor)"
     ],
     "features": [
       "Part Detect Feedback",
-      "Quick Blow-Off Release",
-      "Vacuum Pump PWM Control"
+      "Pressure Reading (ADC)"
     ],
     "iconFrames": [
       "VACUUM_1",
@@ -670,16 +665,17 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "maxVal": 24000,
     "watchdogMs": 250,
     "pinsUsed": [
-      "PA8 (PWM Speed)",
-      "PA3 (FGIN Tachometer Input)",
-      "PA4 (FRIN Direction)",
-      "PB9 (DRILL_BRAKE)"
+      "PA8 (PWM speed)",
+      "PA3 (FGIN tachometer input)",
+      "PA4 (FRIN direction)",
+      "PB9 (brake)",
+      "PB3 (endstop)"
     ],
     "features": [
       "Dynamic Braking",
-      "Optical Tachometer Reading",
+      "Tachometer Reading",
       "Direction Switch",
-      "Dedicated Enable Line"
+      "Dedicated Brake Line"
     ],
     "iconFrames": [
       "DRILL_1",
@@ -803,20 +799,19 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "id": 6,
     "name": "Gimbal Gripper",
     "category": "Shipped (v0.0)",
-    "description": "High-sensitivity 3-phase BLDC gimbal motor gripper for delicate object compliance and soft-touch gripping.",
+    "description": "Gripper moved through the stepper interface for delicate objects.",
     "heroMetricLabel": "GRIP FORCE",
     "heroMetricUnit": "N",
     "defaultSetpoint": 3.5,
     "minVal": 0.2,
     "maxVal": 15,
     "pinsUsed": [
-      "PA8/PA9/PA10 (TIM1 3-Phase)",
-      "PA0 (Angle Sensor Encoder)"
+      "PB3 (STEP)",
+      "PB5 (DIR)",
+      "PB6 (driver enable)"
     ],
     "features": [
-      "FOC Compliance Control",
-      "Soft Touch Detection",
-      "Position/Torque Dual Mode"
+      "Stepper Drive"
     ],
     "iconFrames": [
       "GIMBAL_1",
@@ -915,21 +910,19 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "id": 7,
     "name": "NEMA Heavy-Duty Gripper",
     "category": "Shipped (v0.0)",
-    "description": "High-force mechanical jaw driven by TMC2209 stepper for heavy payload handling and rigid mechanical clamping.",
+    "description": "Mechanical jaw driven by a stepper motor for rigid clamping.",
     "heroMetricLabel": "CLAMP POSITION",
     "heroMetricUnit": "%",
     "defaultSetpoint": 80,
     "minVal": 0,
     "maxVal": 100,
     "pinsUsed": [
-      "STEP/DIR/EN (TMC2209)",
-      "PA4 (Homing Switch)",
-      "PA1 (Current Sense)"
+      "PB3 (STEP)",
+      "PB5 (DIR)",
+      "PB6 (driver enable)"
     ],
     "features": [
-      "StallGuard Load Detection",
-      "Variable Current Hold",
-      "Auto-Homing Sequence"
+      "Stepper Drive"
     ],
     "iconFrames": [
       "NEMA_1",
@@ -1028,21 +1021,20 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "id": 8,
     "name": "AOI Camera Inspection Ring",
     "category": "Shipped (v0.0)",
-    "description": "Automated Optical Inspection lighting controller with stroboscopic ring LED flash and camera shutter synchronization.",
+    "description": "Optical inspection lighting with stroboscopic or continuous ring LED flash.",
     "heroMetricLabel": "FLASH POWER",
     "heroMetricUnit": "%",
     "defaultSetpoint": 100,
     "minVal": 0,
     "maxVal": 100,
     "pinsUsed": [
-      "PB6 (WS2812B Ring Data)",
-      "PA4 (Cam Shutter Sync In)",
-      "PB7 (Strobe Trigger)"
+      "PB1 (LED ring data)",
+      "PB3 (endstop)"
     ],
     "features": [
-      "Stroboscopic Pulse (10µs)",
-      "RGB Color Matrix",
-      "Camera Trigger Out"
+      "Stroboscopic Pulse (1 to 500 ms)",
+      "RGB Ring Colour",
+      "Endstop Input"
     ],
     "iconFrames": [
       "AOI_1",
@@ -1147,7 +1139,7 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "id": 9,
     "name": "Engraving Laser Diode (10W)",
     "category": "Shipped (v0.0)",
-    "description": "High-power 10W optical laser engraver/cutter with hardware interlock loop and 250ms CAN heartbeat watchdog shutdown.",
+    "description": "10W laser engraver/cutter with an interlock output and a 250ms CAN heartbeat watchdog shutdown.",
     "heroMetricLabel": "LASER POWER",
     "heroMetricUnit": "%",
     "defaultSetpoint": 0,
@@ -1155,15 +1147,14 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "maxVal": 100,
     "watchdogMs": 250,
     "pinsUsed": [
-      "PA8 (PWM Laser Modulation)",
-      "PA4 (Safety Interlock Door)",
-      "PA1 (Diode Temp)"
+      "PA8 (PWM laser modulation)",
+      "PB6 (safety interlock output)",
+      "PB3 (endstop)"
     ],
     "features": [
-      "Hardware Watchdog Lockdown",
+      "Communication Watchdog Cutoff",
       "PWM Power Scale",
-      "Safety Interlock Loop",
-      "Air Assist Solenoid"
+      "Safety Interlock Output"
     ],
     "iconFrames": [
       "LASER_1",
@@ -1254,10 +1245,15 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "maxVal": 300,
     "watchdogMs": 250,
     "pinsUsed": [
-      "PA0 (NTC Thermistor)",
-      "PB0 (Heater MOSFET)",
-      "PA8 (25kHz Fan PWM)",
-      "PA11 (Fan Tach Input)"
+      "PB0 (hotend NTC ADC)",
+      "PA1 (heater MOSFET)",
+      "PA8 (layer fan PWM)",
+      "PA3 (layer fan tachometer)",
+      "PA5 (hotend fan PWM)",
+      "PA6 (hotend fan tachometer)",
+      "PB3 (STEP) - extruder",
+      "PB5 (DIR) - extruder",
+      "PB6 (driver enable) - extruder"
     ],
     "features": [
       "PID Nozzle Control",
@@ -1502,13 +1498,12 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "minVal": 0,
     "maxVal": 99999,
     "pinsUsed": [
-      "PA4 (EXTI High Priority Probe)",
-      "PB6 (Ring LED Status)"
+      "PB3 (probe input, EXTI3)"
     ],
     "features": [
-      "Sub-microsecond Trigger Latency",
-      "Hardware Debounce Filter",
-      "Surface Point Digitizer"
+      "Hardware Interrupt Input",
+      "Debounce Filter",
+      "Impact Counter"
     ],
     "iconFrames": [
       "PROBE_1",
@@ -1573,14 +1568,12 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "minVal": -180,
     "maxVal": 180,
     "pinsUsed": [
-      "STEP/DIR/EN (TMC2209)",
-      "PA4 (Homing Switch)",
-      "Expansion I2C (Vacuum)"
+      "PB3 (STEP)",
+      "PB5 (DIR)",
+      "PB6 (driver enable)"
     ],
     "features": [
-      "360° Continuous Rotation",
-      "Micro-degree Accuracy",
-      "Vacuum Link Integration"
+      "Rotary A-Axis Stepper"
     ],
     "iconFrames": [
       "PNP_1",
@@ -1679,20 +1672,18 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "id": 13,
     "name": "Heavy-Duty Electromagnet",
     "category": "Expansion (v0.1)",
-    "description": "PWM-driven electromagnetic pickup for ferromagnetic component handling and fast magnetic release.",
-    "heroMetricLabel": "COIL CURRENT",
+    "description": "On/off electromagnetic pickup for ferromagnetic parts.",
+    "heroMetricLabel": "COIL (ABOVE 0 = ON)",
     "heroMetricUnit": "%",
     "defaultSetpoint": 50,
     "minVal": 0,
     "maxVal": 100,
     "pinsUsed": [
-      "PB0 (High-Current MOSFET)",
-      "PA1 (Coil Temp Sense)"
+      "PA1 (coil MOSFET, on/off)"
     ],
     "features": [
-      "Reverse Demagnetization Pulse",
-      "Duty Cycle Power Saver",
-      "Thermal Protection"
+      "On/Off Coil Drive",
+      "Optional Release on Communication Loss"
     ],
     "iconFrames": [
       "MAG_1",
@@ -1736,20 +1727,19 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "id": 14,
     "name": "Spot Welder Head",
     "category": "Expansion (v0.1)",
-    "description": "Millisecond-precise dual pulse spot welder controller for battery pack nickel tab fabrication with contact sensing.",
+    "description": "Timed pulse spot welder for battery pack nickel strips, fired only on contact.",
     "heroMetricLabel": "PULSE TIME",
     "heroMetricUnit": "ms",
     "defaultSetpoint": 15,
     "minVal": 1,
     "maxVal": 100,
     "pinsUsed": [
-      "PB0 (Gate Driver Trigger)",
-      "PA4 (Contact Pressure Switch)"
+      "PA1 (weld pulse output)",
+      "PB3 (contact sensor)"
     ],
     "features": [
-      "Pre-weld Cleanup Pulse",
-      "Contact Safety Gating",
-      "Energy Monitor"
+      "Timed Weld Pulse",
+      "Contact Safety Gating"
     ],
     "iconFrames": [
       "WELD_1",
@@ -1808,20 +1798,17 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "id": 15,
     "name": "Conformal Coating Airbrush",
     "category": "Expansion (v0.1)",
-    "description": "Automated airbrush and spray valve for applying protective conformal acrylic/silicone coating to finished PCBs.",
+    "description": "Identification profile of a conformal coating airbrush: the spray valve is driven by the robot mainboard, not by this board.",
     "heroMetricLabel": "ATOMIZER AIR",
     "heroMetricUnit": "PSI",
     "defaultSetpoint": 25,
     "minVal": 5,
     "maxVal": 60,
     "pinsUsed": [
-      "PB4 (Air Pressure Valve)",
-      "PB5 (Fluid Needle Stepper)"
+      "No pin of this board (identification only)"
     ],
     "features": [
-      "Fan Pattern Adjustment",
-      "Solvent Purge Cycle",
-      "Anti-Clog Pulsing"
+      "Tool Identification Only"
     ],
     "iconFrames": [
       "AIR_1",
@@ -1837,21 +1824,19 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "id": 16,
     "name": "Large Vacuum Suction Array",
     "category": "Expansion (v0.1)",
-    "description": "Multi-cup suction array controller for unpopulated FR4 panel loader and large metal sheet handling.",
+    "description": "Multi-cup suction array head moved through the stepper interface for unpopulated FR4 panels.",
     "heroMetricLabel": "PANEL VACUUM",
     "heroMetricUnit": "kPa",
     "defaultSetpoint": -80,
     "minVal": -95,
     "maxVal": 0,
     "pinsUsed": [
-      "PB4 (Master Vacuum Valve)",
-      "PA1 (Array Pressure sensor)",
-      "Expansion GPIO"
+      "PB3 (STEP)",
+      "PB5 (DIR)",
+      "PB6 (driver enable)"
     ],
     "features": [
-      "4-Zone Selective Vacuum",
-      "Panel Seating Sensor",
-      "Emergency Blow-Off"
+      "Shared Stepper Motion"
     ],
     "iconFrames": [
       "VACARRAY_1",
@@ -1957,13 +1942,12 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "minVal": 0,
     "maxVal": 36,
     "pinsUsed": [
-      "Advanced Expansion I2C (ADS1115 16-bit ADC)",
-      "PA4 (Probe Contact)"
+      "PB3 (digital input)",
+      "Expansion I2C (ADS1115 16-bit ADC)"
     ],
     "features": [
-      "16-bit ADC Resolution",
-      "Resistance / Voltage Mode",
-      "Kelvin 4-Wire Measurement"
+      "16-bit ADC (expansion board)",
+      "Voltage Reading"
     ],
     "iconFrames": [
       "TESTER_1",
@@ -2066,7 +2050,7 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "id": 18,
     "name": "UV Curing Lamp Head",
     "category": "Expansion (v0.1)",
-    "description": "High-power 365nm/395nm UV LED arrays for rapid 2-second curing of optical adhesives and solder mask touchups.",
+    "description": "UV LED head for curing optical adhesives and solder mask touch-ups.",
     "heroMetricLabel": "UV INTENSITY",
     "heroMetricUnit": "%",
     "defaultSetpoint": 80,
@@ -2074,14 +2058,11 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "maxVal": 100,
     "watchdogMs": 250,
     "pinsUsed": [
-      "PB0 (UV Driver MOSFET)",
-      "PA1 (Heatsink NTC)",
-      "PA4 (Safety Shield Switch)"
+      "PA8 (PWM UV intensity)"
     ],
     "features": [
-      "Dual Wavelength Control",
-      "Exposure Timer",
-      "Over-Temp Thermal Throttle"
+      "PWM Intensity",
+      "Communication Watchdog Cutoff"
     ],
     "iconFrames": [
       "UV_1",
@@ -2149,14 +2130,13 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "maxVal": 445,
     "watchdogMs": 250,
     "pinsUsed": [
-      "PA0 (K-Type Thermocouple Amplifier)",
-      "PB0 (Heater PWM)",
-      "PA8 (Blower Fan PWM)"
+      "PA0 (thermocouple ADC)",
+      "PA1 (heater MOSFET)",
+      "PA8 (blower PWM)"
     ],
     "features": [
-      "Auto Cool-Down Standby",
-      "Airflow Rate Regulation",
-      "PID Temperature Hold"
+      "PID Temperature Hold",
+      "Airflow Rate Regulation"
     ],
     "iconFrames": [
       "HOTAIR_1",
@@ -2240,21 +2220,17 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "id": 20,
     "name": "Pneumatic Press-Fit Inserter",
     "category": "Expansion (v0.1)",
-    "description": "Linear press cylinder for seating heavy press-fit connectors, headers, and mechanical standoffs onto PCBs.",
+    "description": "Identification profile of a press-fit inserter: the cylinder is driven by the robot mainboard, not by this board.",
     "heroMetricLabel": "PRESS FORCE",
     "heroMetricUnit": "N",
     "defaultSetpoint": 250,
     "minVal": 10,
     "maxVal": 1000,
     "pinsUsed": [
-      "PB4 (Press Solenoid)",
-      "PA1 (Load Cell Strain Gauge)",
-      "PA4 (Bottom Limit)"
+      "No pin of this board (identification only)"
     ],
     "features": [
-      "Load Cell Force Profile",
-      "Depth Limit Stop",
-      "Double-Tap Seating"
+      "Tool Identification Only"
     ],
     "iconFrames": [
       "PRESS_1",
@@ -2270,20 +2246,22 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "id": 21,
     "name": "Wire Stripper & Crimper",
     "category": "Expansion (v0.1)",
-    "description": "High-torque crimping actuator driven via expansion TMC5160A stepper driver (10 A design aim) for automated wiring harness assembly.",
+    "description": "Crimping actuator driven by the expansion board TMC5160A stepper driver (10 A design aim) for wiring harness assembly.",
     "heroMetricLabel": "CRIMP CYCLE",
     "heroMetricUnit": "mm",
     "defaultSetpoint": 4.2,
     "minVal": 0.5,
     "maxVal": 8,
     "pinsUsed": [
-      "Expansion SPI (TMC5160A Driver, 10 A design aim)",
-      "Expansion DIAG0 (StallGuard)"
+      "PB12 (expansion STEP)",
+      "PB13 (expansion DIR)",
+      "PB14 (expansion enable)",
+      "PC15 (DIAG0)",
+      "Expansion SPI (TMC5160A, 10 A design aim)"
     ],
     "features": [
-      "TMC5160 High Current Mode (10 A design aim)",
-      "StallGuard Force Peak",
-      "Strip Length Control"
+      "Expansion Stepper Driver (10 A design aim)",
+      "DIAG0 Stall Input"
     ],
     "iconFrames": [
       "CRIMP_1",
@@ -2389,13 +2367,10 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "minVal": 15,
     "maxVal": 150,
     "pinsUsed": [
-      "Advanced Expansion Slave (STM32F303CB)",
-      "I2C2 MLX90640 Thermal Sensor"
+      "Expansion I2C (MLX90640, directly or through the slave chip)"
     ],
     "features": [
-      "32x24 IR Matrix Heatmap",
-      "Short Circuit Auto-Detect",
-      "Over-temperature Alarm"
+      "32x24 IR Matrix Heatmap"
     ],
     "iconFrames": [
       "THERM_1",
@@ -2509,20 +2484,17 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "id": 23,
     "name": "Solder Paste Jetting Valve",
     "category": "Expansion (v0.1)",
-    "description": "Piezoelectric droplet dispenser for jetting sub-milligram solder paste droplets onto 0201 passives and fine-pitch QFN pads.",
+    "description": "Solder paste jetting valve timed by the PWM of the expansion slave chip.",
     "heroMetricLabel": "JET FREQ",
     "heroMetricUnit": "Hz",
     "defaultSetpoint": 150,
     "minVal": 10,
     "maxVal": 500,
     "pinsUsed": [
-      "Advanced Expansion Slave TIM1 PWM (Sub-ms precision)",
-      "PB1 (Heated Nozzle)"
+      "Expansion I2C (PWM of the slave chip)"
     ],
     "features": [
-      "Sub-millisecond Local PWM",
-      "Viscosity Thermal Control",
-      "Droplet Count Profiler"
+      "Sub-millisecond Local PWM"
     ],
     "iconFrames": [
       "JET_1",
@@ -2642,20 +2614,17 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "id": 24,
     "name": "Ultrasonic Plastic Welder",
     "category": "Expansion (v0.1)",
-    "description": "28kHz high-frequency ultrasonic transducer driver for sealing plastic enclosures and staking mechanical pins.",
+    "description": "Timed pulse output for an external ultrasonic welding generator.",
     "heroMetricLabel": "WELD TIME",
     "heroMetricUnit": "ms",
     "defaultSetpoint": 400,
     "minVal": 50,
     "maxVal": 2000,
     "pinsUsed": [
-      "PB0 (Ultrasonic Generator Enable)",
-      "PA1 (Acoustic Amplitude ADC)"
+      "PA1 (weld pulse output)"
     ],
     "features": [
-      "Resonance Frequency Lock",
-      "Weld Energy Integration",
-      "Solidification Hold Time"
+      "Timed Weld Pulse"
     ],
     "iconFrames": [
       "SONIC_1",

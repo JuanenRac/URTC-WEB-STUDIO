@@ -41,6 +41,8 @@ export function useSerialCanBus(onFrameReceived: (frame: CanFrame) => void) {
   const readerRef = useRef<any>(null);
   const writerRef = useRef<any>(null);
   const keepReadingRef = useRef<boolean>(true);
+  const connectingRef = useRef<boolean>(false);
+  const [isConnecting, setConnecting] = useState(false);
   const rxBufferRef = useRef<string>('');
   // Routes received frames to whoever waits for an answer (see lib/frameRouter.ts).
   const routerRef = useRef(new FrameRouter<CanFrame>());
@@ -57,6 +59,7 @@ export function useSerialCanBus(onFrameReceived: (frame: CanFrame) => void) {
   // connection - cap it and drop the buffer if it's exceeded, matching the
   // bound already enforced on frameQueueRef below.
   const MAX_RX_BUFFER_CHARS = 4096;
+  const MAX_READ_ERRORS = 5; // read errors in a row, with nothing received between them, after which the port is given up
 
   // Per-ID subscribers (many tool panels can listen to the same telemetry ID
   // at once) plus catch-all sniffers (raw bus monitor). Non-consuming - unlike
@@ -202,7 +205,20 @@ export function useSerialCanBus(onFrameReceived: (frame: CanFrame) => void) {
     return detectBusRate(detectIo(), { identifiers: passiveIdentifiers(CAN_ID_VERSION_RESPONSE, CAN_ID_BOOTLOADER_VERSION_RESPONSE) });
   };
 
+  // one connection at a time: a second click while the speed of the bus is being looked for would fail on the open port and close the first one
   const connect = async () => {
+    if (connectingRef.current) return;
+    connectingRef.current = true;
+    setConnecting(true);
+    try {
+      await openAdapter();
+    } finally {
+      connectingRef.current = false;
+      setConnecting(false);
+    }
+  };
+
+  const openAdapter = async () => {
     if (!('serial' in navigator)) {
       alert(t('hooks.web_serial_unsupported', 'Web Serial API is not supported in this browser. Please use Chrome or Edge.'));
       return;
@@ -213,7 +229,8 @@ export function useSerialCanBus(onFrameReceived: (frame: CanFrame) => void) {
     try {
       // @ts-ignore
       const port = await navigator.serial.requestPort();
-      await port.open({ baudRate: 115200 });
+      // a large receive buffer: with the default 255 bytes a loaded bus overruns it whenever the tab is slow
+      await port.open({ baudRate: 115200, bufferSize: 16384 });
       portRef.current = port;
       setPortName('USB-CAN Adapter');
       // @ts-ignore
@@ -226,6 +243,11 @@ export function useSerialCanBus(onFrameReceived: (frame: CanFrame) => void) {
       const detectedLabel = await detectAndOpenBitrate();
       if (!detectedLabel) {
         throw new Error(t('hooks.no_bus_response', 'No URTC board was heard at any known CAN speed (the bus was only listened to; nothing was sent). Choose the speed of the bus in the selector and connect again, and check the wiring and the power.'));
+      }
+
+      // the read loop may have given the port up while the speed was being looked for: never announce a connection to a port that is gone
+      if (portRef.current !== port) {
+        throw new Error(t('hooks.port_lost', 'The serial port was lost. Connect the adapter again.'));
       }
 
       setConnected(true);
@@ -279,7 +301,9 @@ export function useSerialCanBus(onFrameReceived: (frame: CanFrame) => void) {
     // @ts-ignore
     navigator.serial.removeEventListener('disconnect', onNativeDisconnect);
     if (readerRef.current) {
-      await readerRef.current.cancel();
+      try {
+        await readerRef.current.cancel();
+      } catch (e) {}
     }
 
     if (writerRef.current) {
@@ -393,6 +417,7 @@ export function useSerialCanBus(onFrameReceived: (frame: CanFrame) => void) {
 
   const readLoop = async () => {
     watchRefusals(REFUSAL_WATCH_MS);
+    let readErrors = 0;
     while (portRef.current && portRef.current.readable && keepReadingRef.current) {
       // Keep a local reference alongside readerRef.current: handlePortGone()
       // (called below, or concurrently from the native 'disconnect' listener
@@ -402,7 +427,8 @@ export function useSerialCanBus(onFrameReceived: (frame: CanFrame) => void) {
       // single physical unplug during a read, since handlePortGone() had
       // already nulled it by the time `finally` ran. Reading through the
       // local `reader` const instead of the ref sidesteps that race.
-      const reader = portRef.current.readable.getReader();
+      const port = portRef.current;
+      const reader = port.readable.getReader();
       readerRef.current = reader;
       const decoder = new TextDecoder();
 
@@ -412,6 +438,7 @@ export function useSerialCanBus(onFrameReceived: (frame: CanFrame) => void) {
           if (done) break;
 
           if (value) {
+            readErrors = 0;
             const chunk = decoder.decode(value, { stream: true });
             showRefusals(chunk);
             rxBufferRef.current += chunk;
@@ -420,18 +447,22 @@ export function useSerialCanBus(onFrameReceived: (frame: CanFrame) => void) {
         }
       } catch (error) {
         console.error('Read error:', error);
-        // A throw here (rather than read() resolving {done: true}) means the
-        // port itself broke - the adapter was unplugged mid-read - not a
-        // user-requested disconnect() (which sets keepReadingRef false
-        // before ever touching the reader). Reset local state so the UI
-        // stops claiming "connected" to a port that's already gone; the
-        // navigator.serial 'disconnect' listener above covers the same
-        // case, but reacting here too doesn't depend on that event firing.
+        // A passing error (buffer overrun, framing) does not close the port: it offers a new stream, read on the next turn of the loop. Not when the
+        // person is disconnecting (keepReadingRef is false before the reader is touched).
         if (keepReadingRef.current) {
-          handlePortGone();
+          readErrors += 1;
+          setSendError(t('hooks.read_error', 'A read error on the serial port: some data from the board was lost.'));
         }
       } finally {
         try { reader.releaseLock(); } catch {}
+      }
+      if (keepReadingRef.current && portRef.current === port && (!port.readable || readErrors >= MAX_READ_ERRORS)) {
+        // the port is gone for good: release it, so that connecting again works without reloading the page
+        setSendError(t('hooks.port_lost', 'The serial port was lost. Connect the adapter again.'));
+        const writer = writerRef.current;
+        handlePortGone();
+        try { writer?.releaseLock(); } catch {}
+        try { await port.close(); } catch {}
       }
     }
   };
@@ -504,6 +535,7 @@ export function useSerialCanBus(onFrameReceived: (frame: CanFrame) => void) {
     injectReplayedFrame,
     setSendGate,
     sendError,
+    isConnecting,
     clearSendError
   };
 }

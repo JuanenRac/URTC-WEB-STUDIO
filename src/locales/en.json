@@ -38,7 +38,7 @@
     "bitrate_title": "Automatic only listens to the bus at each speed; a speed chosen here is opened directly",
     "fault_badge": "FAULT",
     "stop_all": "STOP ALL",
-    "stop_all_title": "Switch off every actuator that is being kept alive from this page. A software command, not an emergency stop."
+    "stop_all_title": "Switch off every actuator that is being kept alive from this page, and release the electromagnet (what it holds falls). A software command, not an emergency stop."
   },
   "sidebar": {
     "nav_control": "Tool Matrix & Control",
@@ -732,6 +732,8 @@
     "connection_failed": "Connection failed: {{message}}",
     "no_bus_response": "No URTC board was heard at any known CAN speed (the bus was only listened to; nothing was sent). Choose the speed of the bus in the selector, connect again and check the wiring and the power.",
     "no_bus_response_manual": "No response from a URTC board at {{rate}}. Check that this is the speed of the bus, the wiring and the power.",
+    "read_error": "A read error on the serial port: some data from the board was lost.",
+    "port_lost": "The serial port was lost. Connect the adapter again.",
     "send_failed": "CAN send failed ({{description}}): {{message}}",
     "writer_unavailable": "Serial port writer is not available (port disconnected).",
     "invalid_frame": "Refusing malformed CAN frame: {{reason}}",

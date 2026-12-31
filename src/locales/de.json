@@ -38,7 +38,7 @@
     "bitrate_title": "Automatisch hört den Bus nur bei jeder Geschwindigkeit ab; eine hier gewählte Geschwindigkeit wird direkt geöffnet",
     "fault_badge": "FEHLER",
     "stop_all": "ALLES STOPPEN",
-    "stop_all_title": "Schaltet jeden Aktor ab, der von dieser Seite aus am Leben gehalten wird. Ein Software-Befehl, kein Not-Halt."
+    "stop_all_title": "Schaltet jeden Aktor ab, der von dieser Seite aus am Leben gehalten wird, und löst den Elektromagneten (was er hält, fällt). Ein Software-Befehl, kein Not-Halt."
   },
   "sidebar": {
     "nav_control": "Werkzeugmatrix & Steuerung",
@@ -732,6 +732,8 @@
     "connection_failed": "Verbindung fehlgeschlagen: {{message}}",
     "no_bus_response": "Bei keiner bekannten CAN-Geschwindigkeit war eine URTC-Platine zu hören (der Bus wurde nur abgehört; es wurde nichts gesendet). Wählen Sie die Busgeschwindigkeit im Auswahlfeld, verbinden Sie erneut und prüfen Sie Verkabelung und Stromversorgung.",
     "no_bus_response_manual": "Keine URTC-Platine hat bei {{rate}} geantwortet. Prüfen Sie, ob das die Geschwindigkeit des Busses ist, sowie Verkabelung und Stromversorgung.",
+    "read_error": "Lesefehler am seriellen Port: Daten von der Platine sind verloren gegangen.",
+    "port_lost": "Der serielle Port ging verloren. Verbinden Sie den Adapter erneut.",
     "send_failed": "Senden des CAN-Frames fehlgeschlagen ({{description}}): {{message}}",
     "writer_unavailable": "Der Serial-Port-Writer ist nicht verfügbar (Port getrennt).",
     "invalid_frame": "Ungültiger CAN-Frame wird abgelehnt: {{reason}}",

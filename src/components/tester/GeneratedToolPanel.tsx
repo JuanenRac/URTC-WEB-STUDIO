@@ -112,8 +112,12 @@ const LatchedAction: React.FC<{ ctx: ToolCtx; action: UrtcPanelAction; t: TFn }>
       });
     }
     try {
-      await send(value);
-      if (!value) release();
+      // Switching off is only done when the adapter did not refuse the frame: until then the global switch-off still covers the output.
+      if (value) await send(true);
+      else {
+        await confirmedOff(() => send(false));
+        release();
+      }
     } catch {
       setOn(!value);   // nothing was sent: the box says what the board still has
       if (value) release();

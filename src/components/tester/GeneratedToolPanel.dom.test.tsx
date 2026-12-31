@@ -6,6 +6,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { URTC_TOOL_PROFILES } from '../../lib/generated/urtcTools';
+import { noteBells, watchRefusals } from '../../lib/adapterRefusals';
 import { confirmController } from '../../lib/confirmController';
 import { activeSafeOffCount, runAllSafeOff } from '../../lib/safeOff';
 import { panelOf } from '../../lib/toolPanelView';
@@ -111,8 +112,8 @@ describe('a tool panel in a page', () => {
   it('does not repeat a command that was not confirmed', async () => {
     const { ctx, sent } = makeCtx();
     draw(9, ctx);
-    const active = screen.getAllByRole('checkbox').find((c) => c.closest('label')?.textContent?.includes('Active')) as HTMLInputElement | undefined;
-    if (!active) return;
+    const active = screen.getAllByRole('checkbox').find((c) => c.closest('label')?.textContent?.includes('Active')) as HTMLInputElement;
+    expect(active).toBeDefined(); // without the box the test would check nothing
     await act(async () => { fireEvent.click(active); });
     await act(async () => { confirmController.answer(false); });
     expect(active.checked).toBe(false);
@@ -135,6 +136,23 @@ describe('the latched output and the global switch-off', () => {
     expect(sent[1][0]).toBe(sent[0][0]);
     expect(sent[1][1]).not.toEqual(sent[0][1]);
     expect(activeSafeOffCount()).toBe(0);
+  });
+
+  it('stays on, and covered by the global switch-off, when the adapter refuses the off frame', async () => {
+    watchRefusals(1);
+    let refuse = false;
+    const { ctx } = makeCtx({ sendFrame: vi.fn(async () => { if (refuse) noteBells('\u0007'); }) as never });
+    draw13(ctx);
+    const box = screen.getByRole('checkbox') as HTMLInputElement;
+    await act(async () => { fireEvent.click(box); });
+    refuse = true;
+    fireEvent.click(box);
+    await waitFor(() => expect(box.checked).toBe(true));
+    expect(activeSafeOffCount()).toBe(1);
+    refuse = false;
+    await act(async () => { await runAllSafeOff(); });
+    expect(activeSafeOffCount()).toBe(0);
+    watchRefusals(0);
   });
 
   it('does not show it on when the command was not sent', async () => {
