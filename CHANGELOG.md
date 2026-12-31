@@ -4,7 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.6.1] - STOP ALL reaches every head and port errors recover
+
 ### Fixed
+
+- **The README states the current number of tests (1990).**
 
 - **Unchecking the electromagnet is only taken as done when the adapter did not refuse the frame:** otherwise the box stays checked, and STOP ALL still switches it off.
 - **The stop-all button says that it also releases the electromagnet**, and what the electromagnet holds falls.
@@ -21,6 +25,8 @@ All notable changes to this project are documented here.
 - **A frame the USB-CAN adapter refuses is not taken as sent:** the refusal (0x07) is shown, an off frame is sent again, and the page says when it could not switch something off.
 
 - **The pictures of the README are taken again:** they showed an earlier interface and version; they are the built Studio with a modelled board and made-up data.
+
+- **README:** the number of tests is the current one (1975) in the badge, the project table and the testing section, in the eight languages.
 
 ## [0.6.0] - Strict hexadecimal bytes and no SPI transfer cut without a word
 
