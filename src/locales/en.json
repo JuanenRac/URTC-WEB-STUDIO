@@ -18,7 +18,8 @@
     "language_fr": "Français",
     "language_it": "Italiano",
     "language_zh": "Chinese",
-    "language_ja": "Japanese"
+    "language_ja": "Japanese",
+    "language_pt": "Português"
   },
   "header": {
     "title": "URTC Web Studio",
@@ -221,6 +222,8 @@
     "replay_badge": "REPLAY"
   },
   "flasher": {
+    "log_version_rule_accept": "The bootloader accepts an image without a patch number (stored in the board, counter {{counter}}).",
+    "log_version_rule_strict": "The bootloader reads an image without a patch number as patch 0.",
     "title": "URTC Flasher Studio (CAN OTA)",
     "subtitle": "Golden-Image A/B Backup Slot Architecture • Ed25519-Signed OTA Updates",
     "board_version_title": "Connected Board (queried live via CAN 0x7F8/0x7F9/0x7FA/0x7E9)",
@@ -978,6 +981,7 @@
     "msg_released": "The selection was released.",
     "msg_need_selection": "Several heads are on the bus: select one before sending commands.",
     "msg_scan_failed": "The search failed: {{text}}",
+    "msg_adapter_failed": "The adapter failed: {{text}}. No head is selected now.",
     "fail_not_announced": "That head never announced itself. Find heads again.",
     "fail_gone": "That head stopped answering.",
     "fail_conflict": "Another board uses the same address. Nothing was selected; give one of them another identity.",

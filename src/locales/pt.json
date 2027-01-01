@@ -18,7 +18,8 @@
     "language_fr": "Français",
     "language_it": "Italiano",
     "language_zh": "简体中文",
-    "language_ja": "日本語"
+    "language_ja": "日本語",
+    "language_pt": "Português"
   },
   "header": {
     "title": "URTC Web Studio",
@@ -221,6 +222,8 @@
     "replay_badge": "REPLAY"
   },
   "flasher": {
+    "log_version_rule_accept": "O bootloader aceita uma imagem sem número de correção (guardado na placa, contador {{counter}}).",
+    "log_version_rule_strict": "O bootloader lê uma imagem sem número de correção como correção 0.",
     "title": "URTC Flasher Studio (CAN OTA)",
     "subtitle": "Arquitetura de Cópia de Segurança A/B de Imagem Dourada • Atualizações OTA Assinadas com Ed25519",
     "board_version_title": "Placa Ligada (consultada em direto via CAN 0x7F8/0x7F9/0x7FA/0x7E9)",
@@ -978,6 +981,7 @@
     "msg_released": "A seleção foi libertada.",
     "msg_need_selection": "Há várias cabeças no barramento: selecione uma antes de enviar comandos.",
     "msg_scan_failed": "A procura falhou: {{text}}",
+    "msg_adapter_failed": "O adaptador falhou: {{text}}. Agora não há nenhuma cabeça selecionada.",
     "fail_not_announced": "Essa cabeça nunca se anunciou. Procure as cabeças de novo.",
     "fail_gone": "Essa cabeça deixou de responder.",
     "fail_conflict": "Outra placa usa o mesmo endereço. Não foi selecionado nada; dê outra identidade a uma delas.",

@@ -59,10 +59,10 @@ GPL-3.0-or-later - see LICENSE
 
 | Teil | Status | Was das Repository belegen kann |
 | --- | :---: | --- |
-| Software | 🟡 | Läuft am PC und gegen den Simulator; nie an einer echten Platine ausgeführt. |
-| Oberfläche | 🟡 | Das Fenster läuft und wird gegen eine simulierte Platine geprüft; nicht mit einem echten Adapter probiert. |
+| Software | 🟡 | Läuft am PC und gegen den Simulator; Verbindung und Messwerte, Werkzeugsteuerung und Firmware-Update mit echter Platine erprobt. |
+| Oberfläche | 🟡 | Das Fenster läuft; vom Maintainer mit echtem Adapter und echter Platine benutzt, nicht jedes Panel. |
 | Tests | 🟢 | Die Testsuite besteht bei jedem Push in der CI. |
-| Echte Hardware | 🟠 | Noch kein Lauf an einer echten Platine: der Bankversuch steht noch aus. |
+| Echte Hardware | 🟡 | An einer echten Platine erprobt: Verbindung und Messwerte, Werkzeugsteuerung und Firmware-Update. Spätere Änderungen sind nur durch Tests abgedeckt. |
 | Sprachen und Barrierefreiheit | 🟡 | Oberfläche und Hilfe gibt es in acht Sprachen; die Bedienung per Tastatur und Screenreader wurde nicht getestet |
 | Dokumentation | 🟡 | README in acht Sprachen und Referenzdokumente; die Übersetzungen wurden nicht von Muttersprachlern geprüft. |
 

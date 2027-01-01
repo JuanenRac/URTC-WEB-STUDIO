@@ -59,10 +59,10 @@ GPL-3.0-or-later - see LICENSE
 
 | Part | Status | What the repository can show |
 | --- | :---: | --- |
-| Software | 🟡 | Works on a PC and against the simulator; never run against a real board. |
-| Interface | 🟡 | The window runs and is checked against a simulated board; not tried with a real adapter. |
+| Software | 🟡 | Works on a PC and against the simulator; connection and readings, tool control and firmware update tried with a real board. |
+| Interface | 🟡 | The window runs; used with a real adapter and board by the maintainer, not every panel. |
 | Tests | 🟢 | The test suite passes in the CI on every push. |
-| Real hardware | 🟠 | No run on a real board yet: the bench test is still pending. |
+| Real hardware | 🟡 | Tried on a real board: connection and readings, tool control and firmware update. Later changes are covered by tests only. |
 | Languages and accessibility | 🟡 | The interface and its help are in eight languages; keyboard and screen-reader use has not been tested |
 | Documentation | 🟡 | README in eight languages and reference documents; the translations were not reviewed by native speakers. |
 
