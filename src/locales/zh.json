@@ -6,7 +6,10 @@
     "simulator_notice": "模拟器：此标签页仅模拟一块板卡，不会向总线发送任何内容。请连接 USB-CAN 适配器，在 Tester Studio 和 Flasher Studio 中操作真实的板卡。",
     "simulator_notice_connected": "模拟器：此标签页仅模拟一块板卡，不会向总线发送任何内容。这里显示的并非已连接板卡上报的内容；请使用 Tester Studio 和 Flasher Studio 操作真实的板卡。",
     "loading": "正在加载...",
-    "simulator_notice_real_send": "模拟器，真实总线：此标签页模拟一块开发板，只有标明发送到真实开发板的按钮才会向总线发出一帧，且只有在你确认该帧之后才会发送。"
+    "simulator_notice_real_send": "模拟器，真实总线：此标签页模拟一块开发板，只有标明发送到真实开发板的按钮才会向总线发出一帧，且只有在你确认该帧之后才会发送。",
+    "tab_error_title": "页面的这一部分无法显示",
+    "tab_error_text": "页面的其余部分和全部停止仍然可用。请重新加载页面后再试。",
+    "page_error_text": "页面已停止工作，无法发送任何内容。电路板会按自身的超时时间切断输出；如果仍有设备在运行，请使用物理急停，然后重新加载。"
   },
   "config": {
     "language_en": "English",
@@ -448,7 +451,13 @@
     "image_header_policy_hint": "选择如何处理内部没有头的镜像。存在的头总会被校验，错误的头总会被拒绝。",
     "image_header_policy_accept": "接受",
     "image_header_policy_warn": "接受并给出警告",
-    "image_header_policy_require": "要求必须有头"
+    "image_header_policy_require": "要求必须有头",
+    "err_version_mismatch": "电路板以应用程序身份应答，版本为 {{actual}}，而不是 {{expected}}：更新未安装。",
+    "status_outcome_unknown": "无法判断更新是否已安装。",
+    "log_outcome_unknown": "未收到最终确认。电路板以应用程序身份应答，版本为 {{version}}，但无法据此判断运行的是否为新镜像：如有疑问请重新烧录。",
+    "err_update_running": "已有更新或回读正在进行。",
+    "keep_visible": "传输期间请保持此标签页可见，并让计算机保持唤醒。关闭或重新加载页面时会要求确认。",
+    "confirm_disconnect_busy": "固件传输正在进行。断开连接会中止传输，正在更新的电路板将停留在更新模式，直到完成更新或断电重启。仍要断开吗？"
   },
   "thermal": {
     "title": "MLX90640 32x24 热成像红外相机阵列",
@@ -929,7 +938,10 @@
     "estop_timeout_result": "主控静默时间：当前生效 {{running}} 毫秒（0 = 未运行），已保存 {{stored}} 毫秒（0 = 默认）",
     "estop_timeout_invalid": "静默时间必须为 0 或介于 {{min}} 与 {{max}} 毫秒之间：未写入任何内容",
     "estop_timeout_mismatch": "工具头未保留所请求的静默时间（已保存 {{stored}} 毫秒）：其固件可能较旧，或已拒绝该值",
-    "estop_timeout_unsupported": "工具头未响应静默时间查询：其固件可能较旧"
+    "estop_timeout_unsupported": "工具头未响应静默时间查询：其固件可能较旧",
+    "features_write_confirm": "电路板的功能将被勾选项替换并保存。本次写入将关闭：{{off}}。",
+    "features_changed": "电路板报告的内容与之前读取的不一致（换了电路板或工具头？）。未写入任何内容：请检查勾选项后重新写入。",
+    "features_query_first": "用“查询”读取此电路板之后才能写入。"
   },
   "selfupdate": {
     "new_available": "正在提供更新版本的 Studio（{{served}}；当前页面为 {{built}}）。不会自动刷新：请在没有刷写或台架会话进行时再刷新。",

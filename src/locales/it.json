@@ -6,7 +6,10 @@
     "simulator_notice": "Simulatore: questa pagina modella una scheda e non invia nulla al bus. Collega un adattatore USB-CAN per lavorare con la scheda reale in Tester Studio e Flasher Studio.",
     "simulator_notice_connected": "Simulatore: questa pagina modella una scheda e non invia nulla al bus. Ciò che mostra non è ciò che segnala la scheda collegata; usa Tester Studio e Flasher Studio per la scheda reale.",
     "loading": "Caricamento...",
-    "simulator_notice_real_send": "Simulatore, bus reale: questa scheda modella una scheda, e solo il pulsante che indica l'invio alla scheda reale mette un frame sul bus, e solo dopo che hai confermato quel frame."
+    "simulator_notice_real_send": "Simulatore, bus reale: questa scheda modella una scheda, e solo il pulsante che indica l'invio alla scheda reale mette un frame sul bus, e solo dopo che hai confermato quel frame.",
+    "tab_error_title": "Non è stato possibile disegnare questa parte della pagina",
+    "tab_error_text": "Il resto della pagina e FERMA TUTTO continuano a funzionare. Ricarica la pagina per riprovare.",
+    "page_error_text": "La pagina ha smesso di funzionare e non può inviare nulla. La scheda spegne le uscite con il proprio timeout; usa l'arresto fisico se qualcosa è ancora acceso, poi ricarica."
   },
   "config": {
     "language_en": "English",
@@ -448,7 +451,13 @@
     "image_header_policy_hint": "Cosa fare con un'immagine priva di intestazione. Un'intestazione presente viene sempre verificata e una errata viene sempre rifiutata.",
     "image_header_policy_accept": "Accetta",
     "image_header_policy_warn": "Accetta con un avviso",
-    "image_header_policy_require": "Richiedi l'intestazione"
+    "image_header_policy_require": "Richiedi l'intestazione",
+    "err_version_mismatch": "La scheda risponde come applicazione con la versione {{actual}}, non {{expected}}: l'aggiornamento non è stato installato.",
+    "status_outcome_unknown": "Non è possibile sapere se l'aggiornamento è stato installato.",
+    "log_outcome_unknown": "Non è arrivata la conferma finale. La scheda risponde come applicazione con la versione {{version}}, il che non dice se è in esecuzione la nuova immagine: in caso di dubbio, ripeti la programmazione.",
+    "err_update_running": "È già in corso un aggiornamento o una rilettura.",
+    "keep_visible": "Tieni questa scheda visibile e il computer attivo durante il trasferimento. La chiusura o il ricaricamento della pagina chiede conferma.",
+    "confirm_disconnect_busy": "È in corso un trasferimento del firmware. La disconnessione lo interrompe e una scheda in aggiornamento resta in modalità aggiornamento finché non viene aggiornata o spenta e riaccesa. Disconnettere comunque?"
   },
   "thermal": {
     "title": "Termocamera Infrarossa MLX90640 32x24",
@@ -929,7 +938,10 @@
     "estop_timeout_result": "Silenzio del master: in vigore {{running}} ms (0 = non attivo), memorizzato {{stored}} ms (0 = predefinito)",
     "estop_timeout_invalid": "Il silenzio deve essere 0 o compreso tra {{min}} e {{max}} ms: non è stato scritto nulla",
     "estop_timeout_mismatch": "La testa non ha mantenuto il silenzio richiesto (memorizzato {{stored}} ms): il suo firmware potrebbe essere più vecchio o aver rifiutato il valore",
-    "estop_timeout_unsupported": "La testa non risponde alla richiesta del silenzio: il suo firmware potrebbe essere più vecchio"
+    "estop_timeout_unsupported": "La testa non risponde alla richiesta del silenzio: il suo firmware potrebbe essere più vecchio",
+    "features_write_confirm": "Le funzioni della scheda vengono sostituite da quelle spuntate e memorizzate. Disattivate da questa scrittura: {{off}}.",
+    "features_changed": "La scheda non riporta più quanto letto prima (un'altra scheda o testa?). Non è stato scritto nulla: controlla le caselle e scrivi di nuovo.",
+    "features_query_first": "Scrivi è disponibile dopo che Interroga ha letto questa scheda."
   },
   "selfupdate": {
     "new_available": "Viene servita una versione più recente dello Studio ({{served}}; questa pagina è la {{built}}). Niente si ricarica da solo: ricarica quando non c'è un flash o una sessione di banco in corso.",

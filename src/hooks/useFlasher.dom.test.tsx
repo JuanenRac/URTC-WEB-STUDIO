@@ -6,10 +6,10 @@ import '../i18n';
 import { useFlasher, type FlashOptions } from './useFlasher';
 import {
   CAN_ID_BOOTLOADER_SIGNATURE_CHUNK, CAN_ID_DATA, CAN_ID_END_UPDATE, CAN_ID_AUTHORIZE_DOWNGRADE, CAN_ID_ENTER_BOOTLOADER, CAN_ID_ERROR_COUNTERS_RESPONSE,
-  CAN_ID_HMAC_CHUNK, CAN_ID_PAGE_ACK, CAN_ID_QUERY_ERROR_COUNTERS, CAN_ID_QUERY_VERSION, CAN_ID_READBACK, CAN_ID_READBACK_PAGE_ACK,
+  CAN_ID_HMAC_CHUNK, CAN_ID_PAGE_ACK, CAN_ID_QUERY_ERROR_COUNTERS, CAN_ID_READBACK, CAN_ID_READBACK_PAGE_ACK,
   CAN_ID_SLAVE_DATA, CAN_ID_SLAVE_DIGEST_CHUNK, CAN_ID_SLAVE_END_UPDATE, CAN_ID_SLAVE_ENTER_BOOTLOADER, CAN_ID_SLAVE_PROGRESS,
   CAN_ID_SLAVE_RECORD_CHUNK, CAN_ID_SLAVE_START_UPDATE, CAN_ID_SLAVE_STATUS, CAN_ID_SLAVE_VERIFY_FAIL_REASON, CAN_ID_START_UPDATE,
-  CAN_ID_STATUS, CAN_ID_VERSION_RESPONSE, FLASH_PAGE_SIZE, APP_MAX_SIZE, SLAVE_APP_MAX_SIZE,
+  CAN_ID_STATUS, FLASH_PAGE_SIZE, APP_MAX_SIZE, SLAVE_APP_MAX_SIZE,
 } from '../lib/flasher';
 import { CAN_ID_ERASE_FRAM } from '../lib/canIds';
 import { queryMainVersion, querySlaveVersion, querySlaveApplicationVersion } from '../lib/boardVersion';
@@ -429,19 +429,22 @@ describe('flashMain: the end of the update', () => {
     expect(text(s.hook).log.some(l => /0x06/.test(l))).toBe(true);
   });
 
-  it('recovers from a lost confirmation when the board answers as the application', async () => {
-    const s = setup({ status: [[0x01], [0x03]], requests: { [CAN_ID_QUERY_VERSION]: () => frame(CAN_ID_VERSION_RESPONSE, [0x00, 1, 2]) } });
+  it('recovers from a lost confirmation when the application states the version sent', async () => {
+    vi.mocked(queryMainVersion)
+      .mockResolvedValueOnce({ ...bootloader(), hardwareId: 0 })
+      .mockResolvedValueOnce({ ...bootloader({ appMajor: 1, appMinor: 2 }), responder: 'application' });
+    const s = setup({ status: [[0x01], [0x03]] });
     expect(await attempt(() => s.hook.result.current.flashMain(image(), options()))).toBe('');
     expect(text(s.hook).mode).toBe('idle');
     expect(text(s.hook).progress).toBe(100);
-    expect(s.bus.request).toHaveBeenCalledWith(CAN_ID_QUERY_VERSION, [0x00], CAN_ID_VERSION_RESPONSE, 2000, expect.any(String));
   });
 
   it('fails when nothing confirms and the board does not answer as the application', async () => {
     const silent = setup({ status: [[0x01], [0x03]] });
     expect(await attempt(() => silent.hook.result.current.flashMain(image(), options()))).toMatch(/60s/);
-    const bootloaderAnswer = setup({ status: [[0x01], [0x03]], requests: { [CAN_ID_QUERY_VERSION]: () => frame(CAN_ID_VERSION_RESPONSE, [0x01]) } });
-    expect(await attempt(() => bootloaderAnswer.hook.result.current.flashMain(image(), options()))).toMatch(/60s/);
+    vi.mocked(queryMainVersion).mockResolvedValue(bootloader());
+    const stuck = setup({ status: [[0x01], [0x03]] });
+    expect(await attempt(() => stuck.hook.result.current.flashMain(image(), options()))).toMatch(/60s/);
   });
 });
 

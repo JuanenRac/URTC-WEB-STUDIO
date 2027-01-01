@@ -6,7 +6,10 @@
     "simulator_notice": "Simulator: Dieser Tab bildet eine Platine nach und sendet nichts auf den Bus. Verbinden Sie einen USB-CAN-Adapter, um in Tester Studio und Flasher Studio mit der echten Platine zu arbeiten.",
     "simulator_notice_connected": "Simulator: Dieser Tab bildet eine Platine nach und sendet nichts auf den Bus. Was er zeigt, ist nicht das, was die angeschlossene Platine meldet; nutzen Sie Tester Studio und Flasher Studio für die echte Platine.",
     "loading": "Wird geladen...",
-    "simulator_notice_real_send": "Simulator, echter Bus: Dieser Tab bildet eine Platine nach, und nur die Schaltfläche, die das Senden an die echte Platine nennt, legt einen Frame auf den Bus, und zwar erst nach Ihrer Bestätigung dieses Frames."
+    "simulator_notice_real_send": "Simulator, echter Bus: Dieser Tab bildet eine Platine nach, und nur die Schaltfläche, die das Senden an die echte Platine nennt, legt einen Frame auf den Bus, und zwar erst nach Ihrer Bestätigung dieses Frames.",
+    "tab_error_title": "Dieser Teil der Seite konnte nicht dargestellt werden",
+    "tab_error_text": "Der Rest der Seite und ALLE STOPPEN funktionieren weiter. Laden Sie die Seite neu, um es erneut zu versuchen.",
+    "page_error_text": "Die Seite funktioniert nicht mehr und kann nichts senden. Die Platine schaltet ihre Ausgänge nach eigener Zeitüberschreitung ab; benutzen Sie den physischen Not-Halt, falls noch etwas läuft, und laden Sie dann neu."
   },
   "config": {
     "language_en": "English",
@@ -448,7 +451,13 @@
     "image_header_policy_hint": "Was mit einem Image ohne Header geschehen soll. Ein vorhandener Header wird immer geprüft, ein fehlerhafter immer abgelehnt.",
     "image_header_policy_accept": "Akzeptieren",
     "image_header_policy_warn": "Mit Warnung akzeptieren",
-    "image_header_policy_require": "Header verlangen"
+    "image_header_policy_require": "Header verlangen",
+    "err_version_mismatch": "Die Platine antwortet als Anwendung mit Version {{actual}}, nicht {{expected}}: Das Update wurde nicht installiert.",
+    "status_outcome_unknown": "Es lässt sich nicht feststellen, ob das Update installiert wurde.",
+    "log_outcome_unknown": "Es kam keine abschließende Bestätigung. Die Platine antwortet als Anwendung mit Version {{version}}; daraus lässt sich nicht erkennen, ob das neue Image läuft: Im Zweifel erneut flashen.",
+    "err_update_running": "Ein Update oder ein Auslesen läuft bereits.",
+    "keep_visible": "Lassen Sie diesen Tab sichtbar und den Rechner wach, solange die Übertragung läuft. Schließen oder Neuladen der Seite fragt nach.",
+    "confirm_disconnect_busy": "Eine Firmware-Übertragung läuft. Trennen bricht sie ab, und eine Platine, die gerade aktualisiert wird, bleibt im Update-Modus, bis sie aktualisiert oder aus- und eingeschaltet wird. Trotzdem trennen?"
   },
   "thermal": {
     "title": "MLX90640-Wärmebildkamera 32x24",
@@ -929,7 +938,10 @@
     "estop_timeout_result": "Schweigen des Masters: wirksam {{running}} ms (0 = läuft nicht), gespeichert {{stored}} ms (0 = Standard)",
     "estop_timeout_invalid": "Das Schweigen muss 0 sein oder zwischen {{min}} und {{max}} ms liegen: es wurde nichts geschrieben",
     "estop_timeout_mismatch": "Der Kopf hat das gewünschte Schweigen nicht übernommen (gespeichert {{stored}} ms): Seine Firmware ist möglicherweise älter oder hat den Wert abgelehnt",
-    "estop_timeout_unsupported": "Der Kopf beantwortet die Abfrage des Schweigens nicht: Seine Firmware ist möglicherweise älter"
+    "estop_timeout_unsupported": "Der Kopf beantwortet die Abfrage des Schweigens nicht: Seine Firmware ist möglicherweise älter",
+    "features_write_confirm": "Die Funktionen der Platine werden durch die angekreuzten ersetzt und dort gespeichert. Durch dieses Schreiben ausgeschaltet: {{off}}.",
+    "features_changed": "Die Platine meldet nicht mehr, was zuvor gelesen wurde (andere Platine oder anderer Kopf?). Es wurde nichts geschrieben: Kontrollkästchen prüfen und erneut schreiben.",
+    "features_query_first": "Schreiben ist verfügbar, nachdem Abfragen diese Platine gelesen hat."
   },
   "selfupdate": {
     "new_available": "Eine neuere Version des Studios wird ausgeliefert ({{served}}; diese Seite ist {{built}}). Nichts lädt von selbst neu: Laden Sie neu, wenn kein Flashvorgang und keine Bench-Sitzung läuft.",

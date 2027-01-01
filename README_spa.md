@@ -25,7 +25,7 @@ GPL-3.0-or-later - see LICENSE
 
 <p align="center">
   <img src="https://img.shields.io/badge/Licencia-GPL%203.0-blue.svg" alt="GPL 3.0 or later">
-  <img src="https://img.shields.io/badge/Tests-1990-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-2027-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Framework-React-61DAFB.svg" alt="React">
   <img src="https://img.shields.io/badge/API-Web%20Serial-green.svg" alt="Web Serial">
   <img src="https://img.shields.io/badge/Tool-Vite-646CFF.svg" alt="Vite">
@@ -33,11 +33,11 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Aviso de honestidad: lo que realmente funciona hoy:** `npm test` (Vitest) cubre la lógica pura: el análisis SLCAN, la correspondencia petición/respuesta, las comprobaciones de imagen de firmware y de manifiesto, los límites de las herramientas, las confirmaciones, las reglas que separan el simulador del bus real, la exportación de trazas y los ocho idiomas de la interfaz. Las pantallas y el propio transporte Web Serial no tienen tests unitarios (las comprobaciones de extremo a extremo del final de este párrafo los manejan frente a una placa modelada), y nada de esto se ha ejecutado contra una placa URTC real en este entorno (aquí no hay un adaptador USB-CAN con el que probarlo): Flasher Studio, Tester Studio y el Analizador de Protocolo CAN Bus son código real verificado solo con esos tests, la comprobación de tipos (`npm run lint`) y la revisión del código. Control/OLED/Specs-BOM/Thermal IR Inspection son pestañas de sandbox declaradas abiertamente como tales, sin tráfico CAN de ningún tipo. Consulta `CHANGELOG.md` para ver exactamente qué se ha entregado hasta ahora. `npm run test:e2e` además abre la página compilada en un navegador real (Playwright) frente a una placa modelada: así se comprueban la copia sin red, el historial de los contadores térmicos y la sesión guardada.
+**Aviso de honestidad: lo que realmente funciona hoy:** `npm test` (Vitest) cubre la lógica pura: el análisis SLCAN, la correspondencia petición/respuesta, las comprobaciones de imagen de firmware y de manifiesto, los límites de las herramientas, las confirmaciones, las reglas que separan el simulador del bus real, la exportación de trazas y los ocho idiomas de la interfaz. Las pantallas y el transporte Web Serial se prueban contra una placa modelada. El responsable del proyecto ha usado la página con una placa real por un adaptador USB-CAN para la conexión y las lecturas, el control de herramientas y la grabación de firmware; esa prueba no cubre todos los paneles ni los cambios posteriores, que solo cubren estos tests, la comprobación de tipos (`npm run lint`) y la revisión del código. OLED/Specs-BOM/Thermal IR Inspection son pestañas de sandbox declaradas abiertamente como tales, sin tráfico CAN de ningún tipo; Control también lo es hasta que se activa el envío real, y entonces manda órdenes a la placa real. Consulta `CHANGELOG.md` para ver exactamente qué se ha entregado hasta ahora. `npm run test:e2e` además abre la página compilada en un navegador real (Playwright) frente a una placa modelada: así se comprueban la copia sin red, el historial de los contadores térmicos y la sesión guardada.
 
 ---
 
-> **Estado de seguridad física y de ciberseguridad:** este ecosistema no es un sistema de seguridad certificado y todavía no existe ninguna placa URTC poblada. El bootloader de la placa principal verifica un registro Ed25519 de la imagen (`<imagen>.imgsig`) contra una tabla de claves públicas y no guarda ningún secreto, y el bootloader del esclavo de expansión comprueba un SHA-256 simple e instala solo una imagen que la placa principal confirma; la tabla de la compilación oficial contiene las claves públicas de firma de imágenes de las versiones, y una compilación de banco confía en una clave pública de desarrollo, así que cualquiera puede producir una imagen que un bootloader así acepte; no se ha transmitido nada a una placa real. Lee la [línea base de seguridad](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/SECURITY_BASELINE.md) y el [modelo de amenazas](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/THREAT_MODEL.md) antes de fiarte de cualquier afirmación de este repositorio sobre la seguridad de una persona.
+> **Estado de seguridad física y de ciberseguridad:** este ecosistema no es un sistema de seguridad certificado. El bootloader de la placa principal verifica un registro Ed25519 de la imagen (`<imagen>.imgsig`) contra una tabla de claves públicas y no guarda ningún secreto, y el bootloader del esclavo de expansión comprueba un SHA-256 simple e instala solo una imagen que la placa principal confirma; la tabla de la compilación oficial contiene las claves públicas de firma de imágenes de las versiones, y una compilación de banco confía en una clave pública de desarrollo, así que cualquiera puede producir una imagen que un bootloader así acepte; una prueba con una placa real no es una validación de seguridad. Lee la [línea base de seguridad](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/SECURITY_BASELINE.md) y el [modelo de amenazas](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/THREAT_MODEL.md) antes de fiarte de cualquier afirmación de este repositorio sobre la seguridad de una persona.
 
 ## 📋 De un vistazo
 
@@ -45,10 +45,10 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versión | `0.6.1` |
 | Madurez | Funcional |
-| Tests | 1990 (`npm test`) |
+| Tests | 2027 (`npm test`) |
 | Tecnología | Web Serial API / TypeScript |
 | Destino | Un navegador web en el PC del usuario |
-| En hardware real | Solo simulado: probado con emuladores, dobles de prueba o simuladores; no consta ninguna ejecución en hardware real para esta versión |
+| En hardware real | Probado en una placa real por el responsable: conexión y lecturas, control de herramientas y grabación de firmware; los cambios posteriores solo tienen tests |
 
 **Ir a:** [Resumen](#-resumen) · [Arquitectura](#-arquitectura) · [Funciones](#-funciones) · [Seguridad](#-seguridad-y-protección) · [Interfaces](#-interfaces) · [Inicio rápido](#-inicio-rápido) · [Pruebas](#-pruebas) · [Estructura](#-estructura-del-repositorio) · [Relacionados](#-proyectos-relacionados)
 
@@ -71,7 +71,7 @@ GPL-3.0-or-later - see LICENSE
 ## 🎯 Resumen
 
 Un compañero basado en navegador para el **Universal Robot Tool Controller (URTC)** -
-una app de una sola página en React/Vite que está pensada para hablar con hardware URTC real (nunca se ha ejecutado con ninguno) a través de
+una app de una sola página en React/Vite que está pensada para hablar con hardware URTC real a través de
 un adaptador USB-CAN mediante la [Web Serial API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API),
 usando el mismo formato de tramas SLCAN y el mismo protocolo CAN que las dos herramientas
 compañeras de escritorio, [URTC Flasher](https://github.com/JuanenRac/URTC-FLASHER) y
@@ -86,7 +86,7 @@ Esta app tiene dos tipos de pestañas:
 - **Pestañas reales, dependientes de hardware** - Flasher Studio, Tester Studio, y el
   CAN Bus Protocol Analyzer. Estas solo hacen algo una vez que has conectado un
   adaptador USB-CAN real (botón de la cabecera arriba a la derecha); cada comando que
-  envían y cada lectura que muestran proviene del bus CAN (este camino nunca se ha ejecutado con un adaptador ni una placa reales). Esto incluye la
+  envían y cada lectura que muestran proviene del bus CAN (el responsable ha usado este camino con un adaptador y una placa reales). Esto incluye la
   **lectura real de la cámara térmica** - el panel «Thermal Inspection» de Tester
   Studio (`0x250`/`0x251`/`0x254`/`0x255`) consulta el array IR MLX90640 real del
   cabezal de herramienta por CAN.
@@ -350,7 +350,7 @@ Cada archivo de una release oficial tiene una firma de release (`<archivo>.sig`,
   `candlelight`/`slcan`, o cualquier adaptador que hable el protocolo serie SLCAN
   `lawicel` estándar) - la misma clase de adaptador que soportan ambas herramientas de
   escritorio a través de su propio transporte Serial.
-- El bus configurado a **1 Mbit/s** (500 kbit/s para placas antiguas). Al conectar, la app prueba por turnos 1000, 500, 250, 125 kbit/s y el resto de velocidades estándar, y se queda con la primera en la que una placa responde a una consulta de versión; todavía no se puede elegir la velocidad a mano ni escuchar sin que una placa responda.
+- El bus configurado a **1 Mbit/s** (500 kbit/s para placas antiguas). Al conectar, la página solo escucha, sin enviar nada, por turnos a 1000, 500, 250, 125 kbit/s y el resto de velocidades estándar, y se queda con la primera en la que oye un cabezal; la velocidad también se puede elegir a mano en la cabecera.
 - **Un bus que mezcla velocidades** se reconoce por sus síntomas, no por una velocidad que los cabezales declaren (un cabezal a otra velocidad no se oye): la página juzga las tramas de salud (`0x1B8`) que llegan de verdad y muestra un aviso cuando los cabezales que se oyen informan de contadores de error o de un bus-off, o cuando en el bus hay un cabezal nombrado como hecho para 500 kbit/s. Los umbrales se guardan en este navegador con la clave `urtc-web-studio-bus-health` como un objeto JSON igual a la sección `bus_health` de las demás herramientas (`tec_warn`, `rec_warn`, `bus_off_warn`, enteros de 1 a 255, y `legacy_heads`); lo que no se pueda leer da los valores por defecto (96, 96, 1). El juicio es la copia en TypeScript del módulo Python de URTC-COMMON y se mantiene con los mismos casos. Probado con tramas; nada ha corrido en un bus real.
 - Un navegador con soporte de Web Serial - **Chrome o Edge**. Firefox y Safari no
   implementan Web Serial y no podrán conectar en absoluto.
@@ -428,7 +428,7 @@ Qué versiones de los programas de URTC funcionan juntas, y qué versión del pr
 
 ## 🧪 Pruebas
 
-`npm test` (Vitest) ejecuta 1990 pruebas de la lógica pura: análisis de SLCAN, emparejamiento de peticiones y respuestas, comprobaciones de imágenes de firmware y manifiestos, firmas de release, límites de herramienta, confirmaciones, las reglas que separan el simulador del bus real, exportación y reproducción de trazas, el selector de nodos, el simulador del rack, el registro de sesión guardado, la copia sin conexión, la sincronización del firmware y los ocho idiomas de la interfaz. `npm run lint` comprueba los tipos del código y `npm run test:e2e` ejecuta 25 comprobaciones de extremo a extremo en un Chromium real contra un adaptador y una placa modelados (`npm run test:coverage` añade un mínimo de cobertura). Las pantallas y el transporte Web Serial no tienen pruebas unitarias propias; las comprobaciones de extremo a extremo los manejan. Nada de esto se ha ejecutado contra un adaptador o una placa reales.
+`npm test` (Vitest) ejecuta 2027 pruebas de la lógica pura: análisis de SLCAN, emparejamiento de peticiones y respuestas, comprobaciones de imágenes de firmware y manifiestos, firmas de release, límites de herramienta, confirmaciones, las reglas que separan el simulador del bus real, exportación y reproducción de trazas, el selector de nodos, el simulador del rack, el registro de sesión guardado, la copia sin conexión, la sincronización del firmware y los ocho idiomas de la interfaz. `npm run lint` comprueba los tipos del código y `npm run test:e2e` ejecuta 25 comprobaciones de extremo a extremo en un Chromium real contra un adaptador y una placa modelados (`npm run test:coverage` añade un mínimo de cobertura). Las pantallas y el transporte Web Serial no tienen pruebas unitarias propias; las comprobaciones de extremo a extremo los manejan. Nada de esto se ha ejecutado contra un adaptador o una placa reales.
 
 ## 🏗️ Compilación y publicación
 
@@ -482,8 +482,6 @@ La lista anotada de cada archivo de código, una línea por archivo, está en [d
 
 ## 🗺️ Hoja de ruta y límites conocidos
 
-- Un modo solo escucha y elegir la velocidad a mano: no se puede entrar en un bus en el que ninguna placa responde.
-- La lectura de la imagen térmica no comprueba antes que el sensor esté listo ni reintenta un bloque perdido.
 - Descargar un archivo de firmware directamente de la release de GitHub dentro del navegador: GitHub sirve los archivos de una release desde un host sin cabeceras CORS, así que la descarga puede estar bloqueada (la imagen incluida, o un archivo elegido del disco con su `.manifest.json`, siempre funcionan).
 
 ## 🌍 Idiomas

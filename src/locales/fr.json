@@ -6,7 +6,10 @@
     "simulator_notice": "Simulateur : cet onglet modélise une carte et n'envoie rien sur le bus. Branchez un adaptateur USB-CAN pour travailler avec la vraie carte dans Tester Studio et Flasher Studio.",
     "simulator_notice_connected": "Simulateur : cet onglet modélise une carte et n'envoie rien sur le bus. Ce qu'il affiche n'est pas ce que la carte connectée signale ; utilisez Tester Studio et Flasher Studio pour la vraie carte.",
     "loading": "Chargement...",
-    "simulator_notice_real_send": "Simulateur, bus réel : cet onglet modélise une carte, et seul le bouton qui indique envoyer à la vraie carte met une trame sur le bus, et seulement après que vous avez confirmé cette trame."
+    "simulator_notice_real_send": "Simulateur, bus réel : cet onglet modélise une carte, et seul le bouton qui indique envoyer à la vraie carte met une trame sur le bus, et seulement après que vous avez confirmé cette trame.",
+    "tab_error_title": "Cette partie de la page n'a pas pu être affichée",
+    "tab_error_text": "Le reste de la page et TOUT ARRÊTER continuent de fonctionner. Rechargez la page pour réessayer.",
+    "page_error_text": "La page ne fonctionne plus et ne peut plus rien envoyer. La carte coupe ses sorties après son propre délai ; utilisez l'arrêt physique si quelque chose reste allumé, puis rechargez."
   },
   "config": {
     "language_en": "English",
@@ -448,7 +451,13 @@
     "image_header_policy_hint": "Que faire d'une image sans en-tête. Un en-tête présent est toujours vérifié et un en-tête incorrect toujours refusé.",
     "image_header_policy_accept": "Accepter",
     "image_header_policy_warn": "Accepter avec un avertissement",
-    "image_header_policy_require": "Exiger un en-tête"
+    "image_header_policy_require": "Exiger un en-tête",
+    "err_version_mismatch": "La carte répond en tant qu'application avec la version {{actual}}, et non {{expected}} : la mise à jour n'a pas été installée.",
+    "status_outcome_unknown": "Impossible de savoir si la mise à jour a été installée.",
+    "log_outcome_unknown": "Aucune confirmation finale n'a été reçue. La carte répond en tant qu'application avec la version {{version}}, ce qui ne dit pas si la nouvelle image est celle qui tourne : en cas de doute, flashez à nouveau.",
+    "err_update_running": "Une mise à jour ou une relecture est déjà en cours.",
+    "keep_visible": "Gardez cet onglet visible et l'ordinateur éveillé pendant le transfert. Fermer ou recharger la page demande une confirmation.",
+    "confirm_disconnect_busy": "Un transfert de firmware est en cours. La déconnexion l'arrête, et une carte en cours de mise à jour reste en mode mise à jour jusqu'à ce qu'elle soit mise à jour ou éteinte puis rallumée. Déconnecter quand même ?"
   },
   "thermal": {
     "title": "Caméra Thermique Infrarouge MLX90640 32x24",
@@ -929,7 +938,10 @@
     "estop_timeout_result": "Silence du maître : en vigueur {{running}} ms (0 = inactif), enregistré {{stored}} ms (0 = par défaut)",
     "estop_timeout_invalid": "Le silence doit valoir 0 ou se situer entre {{min}} et {{max}} ms : rien n'a été écrit",
     "estop_timeout_mismatch": "La tête n'a pas conservé le silence demandé (enregistré {{stored}} ms) : son firmware est peut-être plus ancien ou a refusé la valeur",
-    "estop_timeout_unsupported": "La tête ne répond pas à la demande du silence : son firmware est peut-être plus ancien"
+    "estop_timeout_unsupported": "La tête ne répond pas à la demande du silence : son firmware est peut-être plus ancien",
+    "features_write_confirm": "Les fonctions de la carte sont remplacées par les fonctions cochées et y sont enregistrées. Désactivées par cette écriture : {{off}}.",
+    "features_changed": "La carte ne signale plus ce qui avait été lu (autre carte ou autre tête ?). Rien n'a été écrit : vérifiez les cases et écrivez à nouveau.",
+    "features_query_first": "Écrire est disponible après qu'Interroger a lu cette carte."
   },
   "selfupdate": {
     "new_available": "Une version plus récente du Studio est servie ({{served}} ; cette page est la {{built}}). Rien ne se recharge tout seul : rechargez quand aucun flashage ni session de banc n'est en cours.",

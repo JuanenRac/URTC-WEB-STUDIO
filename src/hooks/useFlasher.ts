@@ -1,12 +1,12 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
-import { useRef, useState, useCallback } from 'react';
+import { useRef, useState, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlasherState } from '../types';
 import { SerialCanBus } from './useSerialCanBus';
 import {
   CAN_ID_ENTER_BOOTLOADER, CAN_ID_START_UPDATE, CAN_ID_HMAC_CHUNK, CAN_ID_DATA,
-  CAN_ID_PAGE_ACK, CAN_ID_END_UPDATE, CAN_ID_STATUS, CAN_ID_QUERY_VERSION,
-  CAN_ID_VERSION_RESPONSE, CAN_ID_QUERY_ERROR_COUNTERS, CAN_ID_ERROR_COUNTERS_RESPONSE,
+  CAN_ID_PAGE_ACK, CAN_ID_END_UPDATE, CAN_ID_STATUS,
+  CAN_ID_QUERY_ERROR_COUNTERS, CAN_ID_ERROR_COUNTERS_RESPONSE,
   CAN_ID_AUTHORIZE_DOWNGRADE, CAN_ID_READBACK, CAN_ID_READBACK_PAGE_ACK,
   CAN_ID_SLAVE_ENTER_BOOTLOADER, CAN_ID_SLAVE_START_UPDATE, CAN_ID_SLAVE_DIGEST_CHUNK, CAN_ID_SLAVE_RECORD_CHUNK, CAN_ID_BOOTLOADER_SIGNATURE_CHUNK,
   CAN_ID_SLAVE_DATA, CAN_ID_SLAVE_END_UPDATE, CAN_ID_SLAVE_STATUS, CAN_ID_SLAVE_PROGRESS,
@@ -21,7 +21,8 @@ import { dataChunkData, endUpdateData, hmacChunkData, recordChunkData, RECORD_CH
 import { imageKeyId, precheckOutcome } from '../lib/signingKeyCheck';
 import { compareWithRotation, minutesLeft, queryKeyRotation } from '../lib/keyRotation';
 import { queryVersionRule, versionRuleQueryEnabled } from '../lib/versionRule';
-import { queryMainVersion, querySlaveVersion, querySlaveApplicationVersion, BoardVersionInfo, SlaveVersionInfo, SlaveAppVersionInfo } from '../lib/boardVersion';
+import { queryMainVersion, querySlaveVersion, querySlaveApplicationVersion, installedVersion, BoardVersionInfo, SlaveVersionInfo, SlaveAppVersionInfo } from '../lib/boardVersion';
+import { judgeSilentUpdate } from '../lib/silentUpdate';
 import { CAN_ID_ERASE_FRAM, CAN_ID_FRAM_STATE_RESP, ERASE_FRAM_MAGIC, VERIFY_FAIL_CODES } from '../lib/canIds';
 
 export interface FlashOptions {
@@ -65,6 +66,35 @@ export function useFlasher(serialCan: SerialCanBus) {
   const [flasherState, setFlasherState] = useState<FlasherState>(initialState);
   const [errorCounters, setErrorCounters] = useState<{ tec: number; rec: number } | null>(null);
   const stopRequestedRef = useRef(false);
+  // One transfer at a time: two sequences would mix their frames on the bus. `reserve` takes the place for the preparation of an
+  // update (download, checks, questions), so that a second start is refused from the first click on.
+  const runningRef = useRef(false);
+  const reservedRef = useRef(false);
+
+  const reserve = useCallback((): boolean => {
+    if (reservedRef.current || runningRef.current) return false;
+    reservedRef.current = true;
+    stopRequestedRef.current = false;
+    return true;
+  }, []);
+  const release = useCallback(() => { reservedRef.current = false; }, []);
+
+  const alone = async <T,>(work: () => Promise<T>): Promise<T> => {
+    if (runningRef.current) throw new FlashError(t('flasher.err_update_running', 'An update or a readback is already running.'));
+    runningRef.current = true;
+    // a cancel pressed while the update was being prepared still counts
+    if (!reservedRef.current) stopRequestedRef.current = false;
+    try {
+      return await work();
+    } finally {
+      runningRef.current = false;
+    }
+  };
+
+  // The counters belong to the board that answered them.
+  useEffect(() => {
+    if (!serialCan.isConnected) setErrorCounters(null);
+  }, [serialCan.isConnected]);
 
   const appendLog = useCallback((line: string) => {
     setFlasherState(prev => ({ ...prev, log: [...prev.log, line] }));
@@ -135,8 +165,7 @@ export function useFlasher(serialCan: SerialCanBus) {
   };
 
   // ---- Main board CAN-OTA (0x7F0-0x7F7, 0x7FD) ----
-  const flashMain = useCallback(async (data: Uint8Array, opts: FlashOptions) => {
-    stopRequestedRef.current = false;
+  const flashMain = useCallback((data: Uint8Array, opts: FlashOptions) => alone(async () => {
     checkSecureContext();
     if (data.length === 0) throw new FlashError(t('flasher.err_empty_file', 'Firmware file is empty'));
     if (data.length > APP_MAX_SIZE) throw new FlashError(t('flasher.err_exceeds_app_slot', 'Firmware exceeds the {{max}} byte application slot', { max: APP_MAX_SIZE }));
@@ -150,6 +179,7 @@ export function useFlasher(serialCan: SerialCanBus) {
     // A bootloader that verifies the record has no use for an HMAC; an image with neither a record nor an HMAC cannot be sent.
     if (signature.length !== 32 && !(signature.length === 0 && record !== null)) throw new FlashError('HMAC-SHA256 signature must be 32 bytes');
 
+    checkCancelled();
     setFlasherState(prev => ({
       ...prev, mode: 'erasing', progress: 0,
       statusText: t('flasher.status_resetting_mcu', '1/5: Resetting MCU into CAN bootloader...'),
@@ -260,6 +290,16 @@ export function useFlasher(serialCan: SerialCanBus) {
       }
       checkCancelled();
     }
+
+    let previous: ReturnType<typeof installedVersion> | 'none' | null = null;
+    try {
+      const info = await queryMainVersion(serialCan);
+      if (info?.hardwareId === 0) previous = 'none';
+      else if (info?.hardwareId === THIS_HARDWARE_ID) previous = installedVersion(info);
+    } catch {
+      previous = null;
+    }
+    checkCancelled();
 
     serialCan.flushFrames(CAN_ID_STATUS); // only statuses sent after START_UPDATE count
     await serialCan.sendFrame(CAN_ID_START_UPDATE, startUpdateData(data.length, THIS_HARDWARE_ID), 'START_UPDATE (size + HardwareID)');
@@ -401,17 +441,26 @@ export function useFlasher(serialCan: SerialCanBus) {
     // No terminal status within the window - the reset transient can eat the
     // final confirmation frame even on a fully successful flash. Re-query.
     appendLog(t('flasher.log_requery', 'No terminal status received - re-querying version to check for a silent success...'));
-    const versionResp = await serialCan.request(CAN_ID_QUERY_VERSION, [0x00], CAN_ID_VERSION_RESPONSE, 2000, 'Re-query version after timeout');
-    if (versionResp && versionResp.data[0] === 0x00) {
-      setFlasherState(prev => ({ ...prev, mode: 'idle', progress: 100, statusText: t('flasher.status_likely_succeeded', 'Update likely succeeded (board answers as application).'), log: [...prev.log, t('flasher.log_recovered', 'Recovered from a lost confirmation frame.')] }));
+    const after = await queryMainVersion(serialCan);
+    if (!after || after.responder !== 'application') {
+      throw new FlashError(t('flasher.err_incomplete_no_answer', 'Update did not complete within 60s and the board is not answering as application'));
+    }
+    // the application answers even when the image was refused: only its version tells which one is running
+    const image = { major: opts.reportMajor, minor: opts.reportMinor, patch: opts.reportPatch };
+    const actual = installedVersion(after);
+    const outcome = judgeSilentUpdate(previous, image, actual);
+    if (outcome === 'not_installed') {
+      throw new FlashError(t('flasher.err_version_mismatch', 'The board answers as application with version {{actual}}, not {{expected}}: the update was not installed.', { actual: formatVersion(actual), expected: formatVersion(image) }));
+    }
+    if (outcome === 'unknown') {
+      setFlasherState(prev => ({ ...prev, mode: 'idle', progress: 95, statusText: t('flasher.status_outcome_unknown', 'Cannot tell whether the update was installed.'), log: [...prev.log, t('flasher.log_outcome_unknown', 'No final confirmation was received. The board answers as application with version {{version}}, which does not tell whether the new image is the one running: flash again if in doubt.', { version: formatVersion(actual) })] }));
       return;
     }
-    throw new FlashError(t('flasher.err_incomplete_no_answer', 'Update did not complete within 60s and the board is not answering as application'));
-  }, [serialCan, appendLog]);
+    setFlasherState(prev => ({ ...prev, mode: 'idle', progress: 100, statusText: t('flasher.status_likely_succeeded', 'Update likely succeeded (board answers as application).'), log: [...prev.log, t('flasher.log_recovered', 'Recovered from a lost confirmation frame.')] }));
+  }), [serialCan, appendLog]);
 
   // ---- Expansion slave OTA, relayed through the main board's I2C bridge (0x210-0x219) ----
-  const flashSlave = useCallback(async (data: Uint8Array, opts: { triggerBootloader: boolean; reportMajor: number; reportMinor: number; reportPatch?: number; record: Uint8Array }) => {
-    stopRequestedRef.current = false;
+  const flashSlave = useCallback((data: Uint8Array, opts: { triggerBootloader: boolean; reportMajor: number; reportMinor: number; reportPatch?: number; record: Uint8Array }) => alone(async () => {
     checkSecureContext();
     if (data.length === 0) throw new FlashError(t('flasher.err_empty_file', 'Firmware file is empty'));
     if (data.length > SLAVE_APP_MAX_SIZE) throw new FlashError(t('flasher.err_exceeds_slave_slot', 'Firmware exceeds the {{max}} byte slave application slot', { max: SLAVE_APP_MAX_SIZE }));
@@ -422,6 +471,7 @@ export function useFlasher(serialCan: SerialCanBus) {
     const record = opts.record;
     if (record.length !== RECORD_SIZE) throw new FlashError('The signature record must be 76 bytes');
     const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data.slice().buffer as ArrayBuffer));
+    checkCancelled();
 
     setFlasherState(prev => ({ ...prev, mode: 'erasing', progress: 0, statusText: t('flasher.status_entering_slave_bootloader', '1/5: Entering slave bootloader (relayed via I2C)...'), log: [t('flasher.log_computing_crc', 'Computing the CRC32 of the selected image...')] }));
 
@@ -520,11 +570,10 @@ export function useFlasher(serialCan: SerialCanBus) {
     }
     if (finalStatus === 0xFF) throw new FlashError(t('flasher.err_slave_generic', 'Slave bootloader reported a generic error'));
     throw new FlashError(t('flasher.err_slave_incomplete', 'Slave update did not complete within 60s'));
-  }, [serialCan, appendLog]);
+  }), [serialCan, appendLog]);
 
   // ---- Backup / readback the main slot's current contents over CAN (0x7FE/0x7FF) ----
-  const readBack = useCallback(async (onProgress?: (pct: number) => void): Promise<Uint8Array> => {
-    stopRequestedRef.current = false;
+  const readBack = useCallback((onProgress?: (pct: number) => void): Promise<Uint8Array> => alone(async () => {
     const sizeFrame = await serialCan.request(CAN_ID_READBACK, [], CAN_ID_READBACK, 5000, 'Start flash readback');
     if (!sizeFrame || sizeFrame.dlc !== 4) throw new FlashError(t('flasher.err_readback_no_size', 'No readback size reply - bootloader may not implement 0x7FE, or nothing valid is installed'));
     const totalSize = unpackUInt32BE(sizeFrame.data);
@@ -553,7 +602,7 @@ export function useFlasher(serialCan: SerialCanBus) {
     }
 
     return buffer;
-  }, [serialCan]);
+  }), [serialCan]);
 
-  return { flasherState, setFlasherState, appendLog, cancel, queryVersion, queryExpansionVersion, queryExpansionApplication, queryErrorCounters, errorCounters, flashMain, flashSlave, readBack };
+  return { flasherState, setFlasherState, appendLog, cancel, reserve, release, queryVersion, queryExpansionVersion, queryExpansionApplication, queryErrorCounters, errorCounters, flashMain, flashSlave, readBack };
 }

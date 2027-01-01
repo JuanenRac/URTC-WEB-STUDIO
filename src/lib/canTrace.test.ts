@@ -2,7 +2,8 @@
 import { describe, expect, it } from "vitest";
 import vectors from "./canConformance.vectors.json";
 import { LAYOUTS, RACK_ID_REPLY, dlcAllows } from "./generated/urtcCanIds";
-import { RACK_REPLY_REASONS, encodeRackReply } from "./rackSim";
+import { RACK_CMD_ACK, RACK_CMD_NACK, RACK_REPLY_REASONS, encodeRackFrame, encodeRackReply, parseRackReply } from "./rackSim";
+import { RACK_REPLY_ACKNOWLEDGEMENTS, RACK_REPLY_REASONS as SPEC_REASONS } from "./generated/urtcCanIds";
 import { toAscTrace, toTrcTrace } from "./traceExport";
 import {
   DEFAULT_TRACE_SETTINGS, MAX_LINE_CHARS, MAX_LISTED_PROBLEMS, MAX_TRACE_BYTES, MAX_TRACE_ROWS, TRACE_CSV_COLUMNS,
@@ -89,8 +90,16 @@ describe("reading the frames with the layouts of the specification", () => {
         expect(out.summary).toContain(`reason=${reason}`);
       }
     });
+    it("reads every reason of the specification, none as malformed", () => {
+      for (const [code, reason] of Object.entries(SPEC_REASONS)) {
+        const out = decodeTraceFrame(0x261, [1, 10, Number(code)], 3, "Rx");
+        expect(out.result, reason).not.toBe("malformed");
+        expect(out.summary).toContain(`reason=${reason}`);
+        expect(parseRackReply(encodeRackFrame(3, RACK_REPLY_ACKNOWLEDGEMENTS.includes(Number(code)) ? RACK_CMD_ACK : RACK_CMD_NACK, [1, 10, Number(code)]))?.reason).toBe(reason);
+      }
+    });
     it("is malformed when it does not have three bytes or carries a code that does not exist", () => {
-      expect(decodeTraceFrame(0x261, [1, 10, 9], 3, "Rx").result).toBe("malformed");
+      expect(decodeTraceFrame(0x261, [1, 10, Object.keys(SPEC_REASONS).length], 3, "Rx").result).toBe("malformed");
       expect(decodeTraceFrame(0x261, [1, 10, 255], 3, "Rx").result).toBe("malformed");
       expect(decodeTraceFrame(0x261, [1, 10], 2, "Rx")).toMatchObject({ result: "malformed", anomalies: ["short_dlc"] });
       expect(decodeTraceFrame(0x261, [1, 10, 0, 0], 4, "Rx")).toMatchObject({ result: "malformed", anomalies: ["bad_length"] });

@@ -25,7 +25,7 @@ GPL-3.0-or-later - see LICENSE
 
 <p align="center">
   <img src="https://img.shields.io/badge/Licenza-GPL%203.0-blue.svg" alt="GPL 3.0 or later">
-  <img src="https://img.shields.io/badge/Tests-1990-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-2027-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Framework-React-61DAFB.svg" alt="React">
   <img src="https://img.shields.io/badge/API-Web%20Serial-green.svg" alt="Web Serial">
   <img src="https://img.shields.io/badge/Tool-Vite-646CFF.svg" alt="Vite">
@@ -33,11 +33,11 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Verifica di onestà - cosa funziona davvero oggi:** `npm test` (Vitest) copre la logica pura: l'analisi SLCAN, l'abbinamento richiesta/risposta, i controlli di immagine firmware e manifest, i limiti degli utensili, le conferme, le regole che separano il simulatore dal bus reale, l'esportazione delle tracce e le otto lingue dell'interfaccia. Le schermate e il trasporto Web Serial in sé non hanno test unitari (i controlli end-to-end alla fine di questo paragrafo li pilotano davanti a una scheda modellata), e nulla di tutto ciò è stato eseguito contro una scheda URTC reale in questo ambiente (qui non c'è un adattatore USB-CAN con cui provarlo): Flasher Studio, Tester Studio e l'Analizzatore di Protocollo CAN Bus sono codice reale verificato solo da questi test, dal controllo dei tipi (`npm run lint`) e dalla revisione del codice. Control/OLED/Specs-BOM/Thermal IR Inspection sono schede sandbox dichiarate apertamente come tali, senza alcun traffico CAN. Vedi `CHANGELOG.md` per sapere esattamente cosa è stato rilasciato finora. `npm run test:e2e` apre inoltre la pagina compilata in un browser reale (Playwright) davanti a una scheda modellata: così si verificano la copia offline, lo storico dei contatori termici e la sessione salvata.
+**Verifica di onestà - cosa funziona davvero oggi:** `npm test` (Vitest) copre la logica pura: l'analisi SLCAN, l'abbinamento richiesta/risposta, i controlli di immagine firmware e manifest, i limiti degli utensili, le conferme, le regole che separano il simulatore dal bus reale, l'esportazione delle tracce e le otto lingue dell'interfaccia. Le schermate e il trasporto Web Serial sono provati davanti a una scheda modellata. Il manutentore ha usato la pagina con una scheda reale tramite un adattatore USB-CAN per la connessione e le letture, il controllo degli utensili e l'aggiornamento del firmware; questa prova non copre tutti i pannelli né le modifiche successive, coperte solo da questi test, dal controllo dei tipi (`npm run lint`) e dalla revisione del codice. OLED/Specs-BOM/Thermal IR Inspection sono schede sandbox dichiarate apertamente come tali, senza alcun traffico CAN; anche Control lo è finché non si attiva l'invio reale, e allora comanda la scheda reale. Vedi `CHANGELOG.md` per sapere esattamente cosa è stato rilasciato finora. `npm run test:e2e` apre inoltre la pagina compilata in un browser reale (Playwright) davanti a una scheda modellata: così si verificano la copia offline, lo storico dei contatori termici e la sessione salvata.
 
 ---
 
-> **Stato di sicurezza (safety e security):** questo ecosistema non è un sistema di sicurezza certificato e non esiste ancora alcuna scheda URTC assemblata. Il bootloader della scheda principale verifica un record Ed25519 dell'immagine (`<immagine>.imgsig`) rispetto a una tabella di chiavi pubbliche e non custodisce alcun segreto, e quello dello slave di espansione controlla un semplice SHA-256 e installa solo un'immagine che la scheda principale conferma; la tabella della build ufficiale contiene le chiavi pubbliche di firma delle immagini delle release, e una build di banco si fida di una chiave pubblica di sviluppo, quindi chiunque può produrre un'immagine che un bootloader del genere accetta; nulla è stato trasmesso a una scheda reale. Leggi la [base di sicurezza](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/SECURITY_BASELINE.md) e il [modello delle minacce](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/THREAT_MODEL.md) prima di fidarti di qualsiasi affermazione qui per la sicurezza di una persona.
+> **Stato di sicurezza (safety e security):** questo ecosistema non è un sistema di sicurezza certificato. Il bootloader della scheda principale verifica un record Ed25519 dell'immagine (`<immagine>.imgsig`) rispetto a una tabella di chiavi pubbliche e non custodisce alcun segreto, e quello dello slave di espansione controlla un semplice SHA-256 e installa solo un'immagine che la scheda principale conferma; la tabella della build ufficiale contiene le chiavi pubbliche di firma delle immagini delle release, e una build di banco si fida di una chiave pubblica di sviluppo, quindi chiunque può produrre un'immagine che un bootloader del genere accetta; una prova con una scheda reale non è una validazione di sicurezza. Leggi la [base di sicurezza](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/SECURITY_BASELINE.md) e il [modello delle minacce](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/THREAT_MODEL.md) prima di fidarti di qualsiasi affermazione qui per la sicurezza di una persona.
 
 ## 📋 In breve
 
@@ -45,10 +45,10 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versione | `0.6.1` |
 | Maturità | Funzionale |
-| Test | 1990 (`npm test`) |
+| Test | 2027 (`npm test`) |
 | Tecnologia | Web Serial API / TypeScript |
 | Destinazione | Un browser web sul PC dell'utente |
-| Su hardware reale | Solo simulato: provato con emulatori, test double o simulatori; per questa versione non risulta alcuna esecuzione su hardware reale |
+| Su hardware reale | Provato su una scheda reale dal manutentore: connessione e letture, controllo degli utensili e aggiornamento del firmware; le modifiche successive sono coperte solo dai test |
 
 **Vai a:** [Panoramica](#-panoramica) · [Architettura](#-architettura) · [Funzionalità](#-funzionalità) · [Sicurezza](#-sicurezza-e-protezione) · [Interfacce](#-interfacce) · [Avvio rapido](#-avvio-rapido) · [Test](#-test) · [Struttura](#-struttura-del-repository) · [Correlati](#-progetti-correlati)
 
@@ -71,7 +71,7 @@ GPL-3.0-or-later - see LICENSE
 ## 🎯 Panoramica
 
 Uno strumento complementare basato su browser per l'**Universal Robot Tool Controller (URTC)** - una
-app a pagina singola React/Vite che è pensata per parlare con hardware URTC reale (non è mai stata eseguita con nessuno) tramite un
+app a pagina singola React/Vite che è pensata per parlare con hardware URTC reale tramite un
 adattatore USB-CAN con la [Web Serial API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API),
 usando lo stesso framing SLCAN e lo stesso protocollo CAN dei due strumenti complementari
 per desktop, [URTC Flasher](https://github.com/JuanenRac/URTC-FLASHER) e
@@ -86,7 +86,7 @@ Questa app ha due tipi di schede:
 - **Schede reali, guidate dall'hardware** - Flasher Studio, Tester Studio, e il CAN
   Bus Protocol Analyzer. Queste fanno qualcosa solo dopo che hai collegato un
   adattatore USB-CAN reale (pulsante nell'intestazione in alto a destra); ogni
-  comando che inviano e ogni lettura che mostrano proviene dal bus CAN (questo percorso non è mai stato eseguito con un adattatore o una scheda reali). Questo
+  comando che inviano e ogni lettura che mostrano proviene dal bus CAN (il manutentore ha usato questo percorso con un adattatore e una scheda reali). Questo
   include la **lettura reale della termocamera** - il pannello "Thermal Inspection"
   di Tester Studio (`0x250`/`0x251`/`0x254`/`0x255`) interroga l'array IR MLX90640
   reale della testa utensile via CAN.
@@ -353,7 +353,7 @@ Ogni file di una release ufficiale ha una firma di release (`<file>.sig`, Ed2551
   `candlelight`/`slcan`, o qualsiasi adattatore che parli il protocollo seriale
   SLCAN `lawicel` standard) - la stessa classe di adattatore supportata da entrambi
   gli strumenti desktop tramite il proprio trasporto Serial.
-- Il bus impostato a **1 Mbit/s** (500 kbit/s per le schede vecchie). Alla connessione l'app prova a turno 1000, 500, 250, 125 kbit/s e le altre velocità standard e mantiene la prima a cui una scheda risponde a una richiesta di versione; non è ancora possibile scegliere la velocità a mano né ascoltare senza che una scheda risponda.
+- Il bus impostato a **1 Mbit/s** (500 kbit/s per le schede vecchie). Alla connessione la pagina si limita ad ascoltare, senza inviare nulla, a turno a 1000, 500, 250, 125 kbit/s e alle altre velocità standard e mantiene la prima a cui sente una testa; la velocità si può anche scegliere a mano nell'intestazione.
 - **Un bus che mescola le velocità** si riconosce dai suoi sintomi, non da una velocità che le teste dichiarino (una testa a un'altra velocità non si sente): la pagina giudica i frame di salute (`0x1B8`) che arrivano davvero e mostra un avviso quando le teste ascoltate segnalano contatori di errore o un bus-off, o quando sul bus c'è una testa indicata come fatta per 500 kbit/s. Le soglie sono conservate in questo browser con la chiave `urtc-web-studio-bus-health` come oggetto JSON simile alla sezione `bus_health` degli altri strumenti (`tec_warn`, `rec_warn`, `bus_off_warn`, interi da 1 a 255, e `legacy_heads`); ciò che è illeggibile dà i valori predefiniti (96, 96, 1). Il giudizio è la copia TypeScript del modulo Python di URTC-COMMON ed è tenuto agli stessi casi. Provato con frame; nulla è stato eseguito su un bus reale.
 - Un browser con supporto Web Serial - **Chrome o Edge**. Firefox e Safari non
   implementano Web Serial e non potranno connettersi affatto.
@@ -431,7 +431,7 @@ Quali versioni dei programmi URTC funzionano insieme, e quale versione del proto
 
 ## 🧪 Test
 
-`npm test` (Vitest) esegue 1990 test della logica pura: parsing SLCAN, abbinamento di richieste e risposte, controlli di immagini firmware e manifesti, firme di release, limiti degli utensili, conferme, le regole che separano il simulatore dal bus reale, esportazione e riproduzione di tracce, il selettore dei nodi, il simulatore del rack, la registrazione di sessione salvata, la copia offline, la sincronizzazione del firmware e le otto lingue dell'interfaccia. `npm run lint` controlla i tipi del codice e `npm run test:e2e` esegue 25 controlli end-to-end in un vero Chromium contro un adattatore e una scheda modellati (`npm run test:coverage` aggiunge una soglia di copertura). Le schermate e il trasporto Web Serial non hanno test unitari propri; i controlli end-to-end li pilotano. Niente di tutto questo è girato contro un vero adattatore o una vera scheda.
+`npm test` (Vitest) esegue 2027 test della logica pura: parsing SLCAN, abbinamento di richieste e risposte, controlli di immagini firmware e manifesti, firme di release, limiti degli utensili, conferme, le regole che separano il simulatore dal bus reale, esportazione e riproduzione di tracce, il selettore dei nodi, il simulatore del rack, la registrazione di sessione salvata, la copia offline, la sincronizzazione del firmware e le otto lingue dell'interfaccia. `npm run lint` controlla i tipi del codice e `npm run test:e2e` esegue 25 controlli end-to-end in un vero Chromium contro un adattatore e una scheda modellati (`npm run test:coverage` aggiunge una soglia di copertura). Le schermate e il trasporto Web Serial non hanno test unitari propri; i controlli end-to-end li pilotano. Niente di tutto questo è girato contro un vero adattatore o una vera scheda.
 
 ## 🏗️ Compilazione e rilascio
 
@@ -485,8 +485,6 @@ L'elenco annotato di ogni file sorgente, una riga per file, è in [docs/SOURCE_M
 
 ## 🗺️ Roadmap e limiti noti
 
-- Una modalità di solo ascolto e la scelta manuale della velocità: non ci si può agganciare a un bus su cui nessuna scheda risponde.
-- La lettura dell'immagine termica non controlla prima che il sensore sia pronto e non ritenta un blocco perso.
 - Scaricare un file firmware direttamente dalla release GitHub nel browser: GitHub serve i file di una release da un host senza intestazioni CORS, quindi il download può essere bloccato (l'immagine inclusa, o un file scelto dal disco con il suo `.manifest.json`, funzionano sempre).
 
 ## 🌍 Lingue

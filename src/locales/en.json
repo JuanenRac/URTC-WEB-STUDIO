@@ -6,7 +6,10 @@
     "simulator_notice": "Simulator: this tab models a board and sends nothing to the bus. Connect a USB-CAN adapter to work with the real board in Tester Studio and Flasher Studio.",
     "simulator_notice_connected": "Simulator: this tab models a board and sends nothing to the bus. What it shows is not what the connected board reports; use Tester Studio and Flasher Studio for the real board.",
     "loading": "Loading...",
-    "simulator_notice_real_send": "Simulator, real bus: this tab models a board, and only the button that says it sends to the real board puts one frame on the bus, and only after you confirm that frame."
+    "simulator_notice_real_send": "Simulator, real bus: this tab models a board, and only the button that says it sends to the real board puts one frame on the bus, and only after you confirm that frame.",
+    "tab_error_title": "This part of the page could not be drawn",
+    "tab_error_text": "The rest of the page, and STOP ALL, keep working. Reload the page to try again.",
+    "page_error_text": "The page stopped working and nothing can be sent from it. The board cuts its outputs by its own timeout; use the physical stop if something is still on, then reload."
   },
   "config": {
     "language_en": "English",
@@ -448,7 +451,13 @@
     "image_header_policy_hint": "What to do with an image that has no header inside it. A header that is there is always checked, and a bad one is always refused.",
     "image_header_policy_accept": "Accept",
     "image_header_policy_warn": "Accept with a warning",
-    "image_header_policy_require": "Require a header"
+    "image_header_policy_require": "Require a header",
+    "err_version_mismatch": "The board answers as application with version {{actual}}, not {{expected}}: the update was not installed.",
+    "status_outcome_unknown": "Cannot tell whether the update was installed.",
+    "log_outcome_unknown": "No final confirmation was received. The board answers as application with version {{version}}, which does not tell whether the new image is the one running: flash again if in doubt.",
+    "err_update_running": "An update or a readback is already running.",
+    "keep_visible": "Keep this tab visible and the computer awake while the transfer runs. Closing or reloading the page asks for confirmation.",
+    "confirm_disconnect_busy": "A firmware transfer is running. Disconnecting stops it, and a board that is being updated stays in update mode until it is updated or powered off and on. Disconnect anyway?"
   },
   "thermal": {
     "title": "MLX90640 32x24 Thermal Infrared Camera Array",
@@ -929,7 +938,10 @@
     "estop_timeout_result": "Silence of the master: in force {{running}} ms (0 = not running), stored {{stored}} ms (0 = default)",
     "estop_timeout_invalid": "The silence must be 0 or between {{min}} and {{max}} ms: nothing was written",
     "estop_timeout_mismatch": "The head did not keep the silence that was asked for (stored {{stored}} ms): its firmware may be older or have refused the value",
-    "estop_timeout_unsupported": "The head does not answer the silence query: its firmware may be older"
+    "estop_timeout_unsupported": "The head does not answer the silence query: its firmware may be older",
+    "features_write_confirm": "The functions of the board are replaced by the ticked ones and stored in it. Switched off by this write: {{off}}.",
+    "features_changed": "The board no longer reports what was read before (another board or head?). Nothing was written: check the boxes and write again.",
+    "features_query_first": "Write is available after Query has read this board."
   },
   "selfupdate": {
     "new_available": "A newer version of the Studio is being served ({{served}}; this page is {{built}}). Nothing reloads by itself: reload when no flash or bench session is running.",

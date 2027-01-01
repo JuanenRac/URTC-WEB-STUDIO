@@ -6,7 +6,10 @@
     "simulator_notice": "Simulador: esta pestaña modela una placa y no envía nada al bus. Conecta un adaptador USB-CAN para trabajar con la placa real en Tester Studio y Flasher Studio.",
     "simulator_notice_connected": "Simulador: esta pestaña modela una placa y no envía nada al bus. Lo que muestra no es lo que informa la placa conectada; usa Tester Studio y Flasher Studio para la placa real.",
     "loading": "Cargando...",
-    "simulator_notice_real_send": "Simulador, bus real: esta pestaña modela una placa, y solo el botón que dice que envía a la placa real pone una trama en el bus, y solo después de que confirmes esa trama."
+    "simulator_notice_real_send": "Simulador, bus real: esta pestaña modela una placa, y solo el botón que dice que envía a la placa real pone una trama en el bus, y solo después de que confirmes esa trama.",
+    "tab_error_title": "No se ha podido dibujar esta parte de la página",
+    "tab_error_text": "El resto de la página y PARAR TODO siguen funcionando. Recarga la página para volver a intentarlo.",
+    "page_error_text": "La página ha dejado de funcionar y no puede enviar nada. La placa corta sus salidas por su propio tiempo límite; usa la parada física si algo sigue encendido y recarga después."
   },
   "config": {
     "language_en": "English",
@@ -448,7 +451,13 @@
     "image_header_policy_hint": "Qué hacer con una imagen que no lleva cabecera dentro. Una cabecera presente siempre se comprueba y una incorrecta siempre se rechaza.",
     "image_header_policy_accept": "Aceptar",
     "image_header_policy_warn": "Aceptar con un aviso",
-    "image_header_policy_require": "Exigir cabecera"
+    "image_header_policy_require": "Exigir cabecera",
+    "err_version_mismatch": "La placa responde como aplicación con la versión {{actual}}, no {{expected}}: la actualización no se ha instalado.",
+    "status_outcome_unknown": "No se puede saber si la actualización se ha instalado.",
+    "log_outcome_unknown": "No ha llegado la confirmación final. La placa responde como aplicación con la versión {{version}}, y eso no permite saber si está funcionando la imagen nueva: si dudas, vuelve a grabar.",
+    "err_update_running": "Ya hay una actualización o una lectura en marcha.",
+    "keep_visible": "Mantén esta pestaña visible y el equipo despierto mientras dura la transferencia. Cerrar o recargar la página pide confirmación.",
+    "confirm_disconnect_busy": "Hay una transferencia de firmware en marcha. Desconectar la detiene, y una placa que se está actualizando se queda en modo actualización hasta que se actualice o se apague y encienda. ¿Desconectar igualmente?"
   },
   "thermal": {
     "title": "Cámara Térmica Infrarroja MLX90640 de 32x24",
@@ -929,7 +938,10 @@
     "estop_timeout_result": "Silencio del maestro: en vigor {{running}} ms (0 = no activo), guardado {{stored}} ms (0 = por defecto)",
     "estop_timeout_invalid": "El silencio debe ser 0 o estar entre {{min}} y {{max}} ms: no se escribió nada",
     "estop_timeout_mismatch": "La cabeza no guardó el silencio pedido (guardado {{stored}} ms): su firmware puede ser antiguo o haber rechazado el valor",
-    "estop_timeout_unsupported": "La cabeza no responde a la consulta del silencio: su firmware puede ser antiguo"
+    "estop_timeout_unsupported": "La cabeza no responde a la consulta del silencio: su firmware puede ser antiguo",
+    "features_write_confirm": "Las funciones de la placa se sustituyen por las marcadas y se guardan en ella. Esta escritura apaga: {{off}}.",
+    "features_changed": "La placa ya no informa lo que se leyó antes (¿otra placa o cabezal?). No se ha escrito nada: revisa las casillas y vuelve a escribir.",
+    "features_query_first": "Escribir está disponible después de que Consultar haya leído esta placa."
   },
   "selfupdate": {
     "new_available": "Se está sirviendo una versión más nueva del Studio ({{served}}; esta página es la {{built}}). Nada se recarga solo: recarga cuando no haya una grabación ni una sesión de banco en curso.",
