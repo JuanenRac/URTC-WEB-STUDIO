@@ -134,3 +134,11 @@ describe('a record with values of the wrong type', () => {
     expect(evidenceCsv(entries)).toContain('toString');
   });
 });
+
+describe('a cell of the evidence CSV', () => {
+  it('cannot be read as a formula by a spreadsheet', () => {
+    const record = { ...FLASH, subject: { ...FLASH.subject, name: '=1+1' } };
+    const [, line] = evidenceCsv([{ record, file: 'x.json', line: 0, time: FLASH.timestamp_utc, valid: true, signature: 'unsigned' } as never]).split('\n');
+    expect(line).toContain(",'=1+1,");
+  });
+});

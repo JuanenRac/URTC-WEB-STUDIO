@@ -8,6 +8,11 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **Tester panels are covered by the coverage floor again:** they have their own tests and are no longer left out of the measurement.
+- The evidence CSV protects a cell that a spreadsheet would read as a formula.
+- A command that could not be sent to the board now says so instead of leaving the earlier success message.
+- The flashing steps say the signature was sent, not accepted, until the board answers; the help of the critical error names Clear error.
+- The README states the current number of tests and the Node.js version needed; the security and support files say which versions get fixes.
 - **An update whose final confirmation is lost is no longer taken as installed because the board answers:** the version the application states is compared with the one sent. Another version is reported as not installed, and when it cannot tell (that version was already there) the page says so.
 - **A second start while an update or a readback is being prepared or running is refused,** so two transfers never mix their frames on the bus. A cancel pressed during the preparation counts.
 - **Write of the optional functions of a board is only offered after Query has read that board:** it reads again before writing, names what it switches off and asks for confirmation. Before, it could switch every protection off without being asked.

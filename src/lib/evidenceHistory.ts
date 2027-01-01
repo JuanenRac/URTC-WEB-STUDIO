@@ -7,6 +7,7 @@
  * valid, with what is wrong, and never trusted. Nothing here touches the network or changes a file.
  */
 
+import { csvCell } from './canTrace';
 import { checkSignature } from './recordSigning';
 
 export const EVIDENCE_FORMAT = 'urtc-evidence/1';
@@ -193,14 +194,9 @@ export function evidenceRow(entry: EvidenceEntry) {
   };
 }
 
-const csvCell = (value: string | number | boolean) => {
-  const text = String(value);
-  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-};
-
 export function evidenceCsv(entries: EvidenceEntry[]): string {
   const columns = ['time', 'kind', 'outcome', 'tool', 'subject', 'versionBefore', 'versionAfter', 'artifacts', 'valid', 'file'] as const;
-  return [columns.join(','), ...entries.map(e => { const row = evidenceRow(e); return columns.map(c => csvCell(row[c])).join(','); })].join('\n') + '\n';
+  return [columns.join(','), ...entries.map(e => { const row = evidenceRow(e); return columns.map(c => { const v = row[c]; return csvCell(typeof v === 'boolean' ? String(v) : v); }).join(','); })].join('\n') + '\n';
 }
 
 export type SignatureView = { state: EvidenceEntry['signature'] | 'trusted' | 'unknown_key'; alias: string };
