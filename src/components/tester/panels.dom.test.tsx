@@ -665,3 +665,28 @@ describe('the less common answers of the board', () => {
     expect((screen.getByTestId('estop-timeout-write') as HTMLButtonElement).disabled).toBe(true);
   });
 });
+
+describe('what the browser or the rack will not keep', () => {
+  it('says when the list of trusted keys could not be saved', async () => {
+    const full = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('quota'); });
+    const { container } = render(<EvidenceHistoryPanel />);
+    await type(container.querySelector('textarea')!, 'x');
+    await shows(/would not keep the list/);
+    full.mockRestore();
+  });
+
+  it('drops a head to the safe state when its pre-heat outlives the limit', async () => {
+    render(<RackBenchPanel />);
+    const [, tool, , target, advance, interval] = screen.getAllByRole('spinbutton');
+    await type(tool, '10');
+    await type(interval, '0');
+    await press('Rack the head');
+    await type(target, '200');
+    await press('Send pre-heat');
+    await type(advance, '3600000');
+    await press('Advance time (ms)');
+    await press('Advance time (ms)');
+    await press('Send pre-heat');
+    await shows(/no serial/);
+  });
+});
