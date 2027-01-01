@@ -1242,7 +1242,7 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "heroMetricUnit": "°C",
     "defaultSetpoint": 215,
     "minVal": 20,
-    "maxVal": 300,
+    "maxVal": 310,
     "watchdogMs": 250,
     "pinsUsed": [
       "PB0 (hotend NTC ADC)",
@@ -1282,11 +1282,11 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
               "id": "temp",
               "type": "number",
               "label": {
-                "key": "testertool.setpoint_0_300",
-                "default": "Setpoint (0-300 C)"
+                "key": "testertool.setpoint_0_310",
+                "default": "Setpoint (0-310 C)"
               },
               "min": 0,
-              "max": 300,
+              "max": 310,
               "default": 200
             },
             {

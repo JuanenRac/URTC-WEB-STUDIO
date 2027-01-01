@@ -464,6 +464,7 @@ export default function App() {
       else if (outcome === 'cancelled') setRealSendMessage(t('toolcatalog.real_send_cancelled', 'Cancelled. Nothing was sent.'));
     } catch (error) {
       console.error(error);
+      setRealSendMessage(t('toolcatalog.real_send_failed', 'Not sent: the transmission to the board failed.'));
     }
   };
 

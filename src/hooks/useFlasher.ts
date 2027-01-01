@@ -333,7 +333,7 @@ export function useFlasher(serialCan: SerialCanBus) {
       }
     }
 
-    setFlasherState(prev => ({ ...prev, progress: 15, statusText: t('flasher.status_signature_accepted', '2/5: Signature accepted. Transferring pages...') }));
+    setFlasherState(prev => ({ ...prev, progress: 15, statusText: t('flasher.status_signature_accepted', '2/5: Signature sent. Transferring pages...') }));
 
     let offset = 0;
     let pageIndex = 0;
@@ -513,7 +513,7 @@ export function useFlasher(serialCan: SerialCanBus) {
       await new Promise(r => setTimeout(r, 10));
     }
 
-    setFlasherState(prev => ({ ...prev, progress: 15, statusText: t('flasher.status_slave_transferring', '2/5: Signature accepted. Transferring data (no page-ACK on this path)...') }));
+    setFlasherState(prev => ({ ...prev, progress: 15, statusText: t('flasher.status_slave_transferring', '2/5: Signature sent. Transferring data (no page-ACK on this path)...') }));
 
     let offset = 0;
     let sinceLastPoll = 0;

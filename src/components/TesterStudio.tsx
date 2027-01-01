@@ -121,7 +121,7 @@ export const TesterStudio: React.FC<TesterStudioProps> = ({
           </div>
           <div className="flex items-center gap-3">
             {boardStatus.systemError && (
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-950/80 text-red-400 border border-red-800/80 font-semibold text-xs animate-pulse" title={t('tester.critical_error_hint', 'The error stays until the board is reset. There is no reset command over CAN: switch the board off and on.')}>
+              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-950/80 text-red-400 border border-red-800/80 font-semibold text-xs animate-pulse" title={t('tester.critical_error_hint', 'The error stays until it is cleared. Remove the cause and use Clear error (Board features panel) if the firmware has it; otherwise switch the board off and on.')}>
                 <AlertTriangle className="w-4 h-4" /> {t('tester.critical_error', 'CRITICAL ERROR DECLARED')}
                 {boardStatus.thermalFault !== null && (
                   <span className="font-normal">
