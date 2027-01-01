@@ -644,7 +644,7 @@
   },
   "testertool": {
     "soldering_heater_title": "Heizung (0x130 / Telemetrie 0x135)",
-    "setpoint_0_300": "Sollwert (0-300 C)",
+    "setpoint_0_310": "Sollwert (0-310 C)",
     "live_label": "Live:",
     "wire_feeder_title": "Drahtvorschub (Bewegung 0x120, Position 0x131/0x132)",
     "direction_label": "Richtung",

@@ -644,7 +644,7 @@
   },
   "testertool": {
     "soldering_heater_title": "Calentador (0x130 / telemetría 0x135)",
-    "setpoint_0_300": "Setpoint (0-300 C)",
+    "setpoint_0_310": "Setpoint (0-310 C)",
     "live_label": "En vivo:",
     "wire_feeder_title": "Alimentador de Estaño (movimiento 0x120, posición 0x131/0x132)",
     "direction_label": "Dirección",

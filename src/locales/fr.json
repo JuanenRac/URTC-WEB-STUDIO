@@ -644,7 +644,7 @@
   },
   "testertool": {
     "soldering_heater_title": "Élément chauffant (0x130 / télémétrie 0x135)",
-    "setpoint_0_300": "Consigne (0-300 C)",
+    "setpoint_0_310": "Consigne (0-310 C)",
     "live_label": "En direct :",
     "wire_feeder_title": "Alimentateur de Fil (mouvement 0x120, position 0x131/0x132)",
     "direction_label": "Direction",

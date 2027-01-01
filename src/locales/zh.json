@@ -644,7 +644,7 @@
   },
   "testertool": {
     "soldering_heater_title": "加热器（0x130 / 遥测 0x135）",
-    "setpoint_0_300": "设定值（0-300 °C）",
+    "setpoint_0_310": "设定值（0-310 °C）",
     "live_label": "实时：",
     "wire_feeder_title": "送丝器（0x120 运动，0x131/0x132 位置）",
     "direction_label": "方向",
