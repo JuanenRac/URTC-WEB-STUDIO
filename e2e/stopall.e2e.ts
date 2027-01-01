@@ -14,8 +14,10 @@ async function runTheDrill(page: Page): Promise<string> {
   await connectBoard(page);
   await openTab(page, 'tester');
   const before = (await sent(page)).length;
-  await page.getByRole('checkbox', { name: /Active/ }).check();
+  // the box is ticked only once the question is answered
+  await page.getByRole('checkbox', { name: /Active/ }).click();
   await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByRole('checkbox', { name: /Active/ })).toBeChecked();
   await expect.poll(async () => (await sent(page)).length, { timeout: 5_000 }).toBeGreaterThan(before + 3);
   const lines = await sent(page);
   return lines[lines.length - 1].slice(0, 4); // 't' and the identifier of the repeated command
