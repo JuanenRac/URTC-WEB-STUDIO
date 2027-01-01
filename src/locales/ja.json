@@ -18,7 +18,8 @@
     "language_fr": "Français",
     "language_it": "Italiano",
     "language_zh": "简体中文",
-    "language_ja": "日本語"
+    "language_ja": "日本語",
+    "language_pt": "Português"
   },
   "header": {
     "title": "URTC Web Studio",
@@ -221,6 +222,8 @@
     "replay_badge": "REPLAY"
   },
   "flasher": {
+    "log_version_rule_accept": "ブートローダーはパッチ番号のないイメージを受け付けます（ボードに保存、カウンター {{counter}}）。",
+    "log_version_rule_strict": "ブートローダーはパッチ番号のないイメージをパッチ 0 として読みます。",
     "title": "URTC Flasher Studio（CAN OTA）",
     "subtitle": "ゴールデンイメージ A/B バックアップスロットアーキテクチャ • Ed25519 署名付き OTA 更新",
     "board_version_title": "接続中のボード（CAN 0x7F8/0x7F9/0x7FA 経由でリアルタイム照会）",
@@ -978,6 +981,7 @@
     "msg_released": "選択を解除しました。",
     "msg_need_selection": "バス上に複数のヘッドがあります。コマンドを送る前に1つ選択してください。",
     "msg_scan_failed": "検索に失敗しました：{{text}}",
+    "msg_adapter_failed": "アダプターでエラーが発生しました：{{text}}。現在、どのヘッドも選択されていません。",
     "fail_not_announced": "そのヘッドは一度も名乗り出ていません。もう一度ヘッドを探してください。",
     "fail_gone": "そのヘッドが応答しなくなりました。",
     "fail_conflict": "別のボードが同じアドレスを使っています。何も選択されませんでした。どちらかに別の識別を割り当ててください。",

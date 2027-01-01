@@ -18,7 +18,8 @@
     "language_fr": "Français",
     "language_it": "Italiano",
     "language_zh": "简体中文",
-    "language_ja": "日本語"
+    "language_ja": "日本語",
+    "language_pt": "Português"
   },
   "header": {
     "title": "URTC Web Studio",
@@ -221,6 +222,8 @@
     "replay_badge": "REPLAY"
   },
   "flasher": {
+    "log_version_rule_accept": "Le bootloader accepte une image sans numéro de correctif (enregistré dans la carte, compteur {{counter}}).",
+    "log_version_rule_strict": "Le bootloader lit une image sans numéro de correctif comme correctif 0.",
     "title": "URTC Flasher Studio (CAN OTA)",
     "subtitle": "Architecture de sauvegarde A/B Golden-Image • Mises à jour OTA signées Ed25519",
     "board_version_title": "Carte connectée (interrogée en direct via CAN 0x7F8/0x7F9/0x7FA/0x7E9)",
@@ -978,6 +981,7 @@
     "msg_released": "La sélection a été relâchée.",
     "msg_need_selection": "Plusieurs têtes sont sur le bus : sélectionnez-en une avant d'envoyer des commandes.",
     "msg_scan_failed": "La recherche a échoué : {{text}}",
+    "msg_adapter_failed": "L'adaptateur a échoué : {{text}}. Aucune tête n'est sélectionnée.",
     "fail_not_announced": "Cette tête ne s'est jamais annoncée. Cherchez de nouveau les têtes.",
     "fail_gone": "Cette tête a cessé de répondre.",
     "fail_conflict": "Une autre carte utilise la même adresse. Rien n'a été sélectionné ; donnez une autre identité à l'une d'elles.",

@@ -18,7 +18,8 @@
     "language_fr": "Français",
     "language_it": "Italiano",
     "language_zh": "简体中文",
-    "language_ja": "日本語"
+    "language_ja": "日本語",
+    "language_pt": "Português"
   },
   "header": {
     "title": "URTC Web Studio",
@@ -221,6 +222,8 @@
     "replay_badge": "REPLAY"
   },
   "flasher": {
+    "log_version_rule_accept": "引导程序接受没有补丁号的固件（保存在电路板中，计数器 {{counter}}）。",
+    "log_version_rule_strict": "引导程序将没有补丁号的固件视为补丁 0。",
     "title": "URTC Flasher Studio（CAN OTA）",
     "subtitle": "黄金镜像 A/B 备份槽架构 • Ed25519 签名 OTA 更新",
     "board_version_title": "已连接板卡（通过 CAN 0x7F8/0x7F9/0x7FA 实时查询）",
@@ -978,6 +981,7 @@
     "msg_released": "选择已释放。",
     "msg_need_selection": "总线上有多个工具头：发送命令前请先选择一个。",
     "msg_scan_failed": "查找失败：{{text}}",
+    "msg_adapter_failed": "适配器出错：{{text}}。当前没有选中任何工具头。",
     "fail_not_announced": "该工具头从未通报过自己。请重新查找工具头。",
     "fail_gone": "该工具头已停止应答。",
     "fail_conflict": "另一块板使用了相同的地址。未选择任何内容；请给其中一块另一个标识。",

@@ -18,7 +18,8 @@
     "language_fr": "Français",
     "language_it": "Italiano",
     "language_zh": "简体中文",
-    "language_ja": "日本語"
+    "language_ja": "日本語",
+    "language_pt": "Português"
   },
   "header": {
     "title": "URTC Web Studio",
@@ -221,6 +222,8 @@
     "replay_badge": "REPLAY"
   },
   "flasher": {
+    "log_version_rule_accept": "El bootloader acepta una imagen sin número de parche (guardado en la placa, contador {{counter}}).",
+    "log_version_rule_strict": "El bootloader lee una imagen sin número de parche como parche 0.",
     "title": "URTC Flasher Studio (CAN OTA)",
     "subtitle": "Arquitectura de Copia de Respaldo A/B de Imagen Dorada • Actualizaciones OTA Firmadas con Ed25519",
     "board_version_title": "Placa Conectada (consultada en vivo vía CAN 0x7F8/0x7F9/0x7FA/0x7E9)",
@@ -978,6 +981,7 @@
     "msg_released": "Se soltó la selección.",
     "msg_need_selection": "Hay varios cabezales en el bus: selecciona uno antes de enviar comandos.",
     "msg_scan_failed": "La búsqueda falló: {{text}}",
+    "msg_adapter_failed": "El adaptador falló: {{text}}. Ahora no hay ningún cabezal seleccionado.",
     "fail_not_announced": "Ese cabezal nunca se anunció. Busca los cabezales de nuevo.",
     "fail_gone": "Ese cabezal dejó de responder.",
     "fail_conflict": "Otra placa usa la misma dirección. No se seleccionó nada; dale otra identidad a una de ellas.",

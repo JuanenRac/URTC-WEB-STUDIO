@@ -657,7 +657,7 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "id": 5,
     "name": "Drill / PCB Spindle (BL4260)",
     "category": "Shipped (v0.0)",
-    "description": "High-RPM BLDC spindle with closed-loop tachometer feedback, dynamic electric braking, and direction control.",
+    "description": "High-RPM BLDC spindle with tachometer reading, dynamic electric braking and direction control. The speed order is motor power: the RPM figure is an estimate, not regulated.",
     "heroMetricLabel": "SPINDLE SPEED",
     "heroMetricUnit": "RPM",
     "defaultSetpoint": 12000,
@@ -1148,7 +1148,7 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "watchdogMs": 250,
     "pinsUsed": [
       "PA8 (PWM laser modulation)",
-      "PB6 (safety interlock output)",
+      "PB9 (safety interlock output)",
       "PB3 (endstop)"
     ],
     "features": [
@@ -1732,7 +1732,7 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "heroMetricUnit": "ms",
     "defaultSetpoint": 15,
     "minVal": 1,
-    "maxVal": 100,
+    "maxVal": 2000,
     "pinsUsed": [
       "PA1 (weld pulse output)",
       "PB3 (contact sensor)"
@@ -2489,7 +2489,7 @@ export const URTC_TOOL_PROFILES: UrtcToolProfile[] = [
     "heroMetricUnit": "Hz",
     "defaultSetpoint": 150,
     "minVal": 10,
-    "maxVal": 500,
+    "maxVal": 255,
     "pinsUsed": [
       "Expansion I2C (PWM of the slave chip)"
     ],

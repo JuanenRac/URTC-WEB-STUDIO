@@ -18,7 +18,8 @@
     "language_fr": "Français",
     "language_it": "Italiano",
     "language_zh": "简体中文",
-    "language_ja": "日本語"
+    "language_ja": "日本語",
+    "language_pt": "Português"
   },
   "header": {
     "title": "URTC Web Studio",
@@ -221,6 +222,8 @@
     "replay_badge": "REPLAY"
   },
   "flasher": {
+    "log_version_rule_accept": "Il bootloader accetta un'immagine senza numero di patch (salvato nella scheda, contatore {{counter}}).",
+    "log_version_rule_strict": "Il bootloader legge un'immagine senza numero di patch come patch 0.",
     "title": "URTC Flasher Studio (CAN OTA)",
     "subtitle": "Architettura di backup A/B Golden-Image • Aggiornamenti OTA firmati Ed25519",
     "board_version_title": "Scheda Connessa (interrogata in tempo reale via CAN 0x7F8/0x7F9/0x7FA/0x7E9)",
@@ -978,6 +981,7 @@
     "msg_released": "La selezione è stata rilasciata.",
     "msg_need_selection": "Ci sono più teste sul bus: selezionane una prima di inviare comandi.",
     "msg_scan_failed": "La ricerca non è riuscita: {{text}}",
+    "msg_adapter_failed": "L'adattatore ha avuto un errore: {{text}}. Ora nessuna testa è selezionata.",
     "fail_not_announced": "Quella testa non si è mai annunciata. Cerca di nuovo le teste.",
     "fail_gone": "Quella testa ha smesso di rispondere.",
     "fail_conflict": "Un'altra scheda usa lo stesso indirizzo. Non è stato selezionato nulla; assegna un'altra identità a una delle due.",

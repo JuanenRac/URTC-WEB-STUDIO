@@ -59,10 +59,10 @@ GPL-3.0-or-later - see LICENSE
 
 | Partie | État | Ce que le dépôt peut démontrer |
 | --- | :---: | --- |
-| Logiciel | 🟡 | Fonctionne sur un PC et face au simulateur ; jamais utilisé avec une vraie carte. |
-| Interface | 🟡 | La fenêtre fonctionne et est vérifiée face à une carte simulée ; non essayée avec un vrai adaptateur. |
+| Logiciel | 🟡 | Fonctionne sur un PC et face au simulateur ; connexion et lectures, contrôle des outils et mise à jour essayés avec une vraie carte. |
+| Interface | 🟡 | La fenêtre fonctionne ; utilisée avec un vrai adaptateur et une vraie carte par le mainteneur, pas tous les panneaux. |
 | Tests | 🟢 | La suite de tests passe dans la CI à chaque push. |
-| Matériel réel | 🟠 | Pas encore d'essai sur une vraie carte : l'essai au banc reste à faire. |
+| Matériel réel | 🟡 | Essayé sur une vraie carte : connexion et lectures, contrôle des outils et mise à jour du firmware. Les changements ultérieurs ne sont couverts que par des tests. |
 | Langues et accessibilité | 🟡 | L'interface et son aide sont en huit langues ; l'usage au clavier et avec un lecteur d'écran n'a pas été testé |
 | Documentation | 🟡 | README en huit langues et documents de référence ; les traductions n'ont pas été relues par des locuteurs natifs. |
 

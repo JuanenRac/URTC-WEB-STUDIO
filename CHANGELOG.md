@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- - The shared code and texts copied from URTC-COMMON are up to date with its latest changes.
+
 ### Fixed
 
 - **An update whose final confirmation is lost is no longer taken as installed because the board answers:** the version the application states is compared with the one sent. Another version is reported as not installed, and when it cannot tell (that version was already there) the page says so.

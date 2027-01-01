@@ -59,10 +59,10 @@ GPL-3.0-or-later - see LICENSE
 
 | Parte | Estado | O que o repositório consegue demonstrar |
 | --- | :---: | --- |
-| Software | 🟡 | Funciona num PC e contra o simulador; nunca foi usado com uma placa real. |
-| Interface | 🟡 | A janela funciona e é verificada contra uma placa simulada; não foi experimentada com um adaptador real. |
+| Software | 🟡 | Funciona num PC e contra o simulador; ligação e leituras, controlo de ferramentas e atualização experimentados com uma placa real. |
+| Interface | 🟡 | A janela funciona; usada pelo responsável com um adaptador e uma placa reais, não todos os painéis. |
 | Testes | 🟢 | A bateria de testes passa na CI em cada envio. |
-| Hardware real | 🟠 | Ainda não correu numa placa real: o ensaio de bancada continua pendente. |
+| Hardware real | 🟡 | Experimentado numa placa real: ligação e leituras, controlo de ferramentas e atualização de firmware. As alterações posteriores só têm testes. |
 | Idiomas e acessibilidade | 🟡 | A interface e a sua ajuda estão em oito idiomas; a utilização com teclado e leitor de ecrã não foi testada |
 | Documentação | 🟡 | README em oito línguas e documentos de referência; as traduções não foram revistas por falantes nativos. |
 
