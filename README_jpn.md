@@ -25,7 +25,7 @@ GPL-3.0-or-later - see LICENSE
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
-  <img src="https://img.shields.io/badge/Tests-2027-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-1990-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Framework-React-61DAFB.svg" alt="React">
   <img src="https://img.shields.io/badge/API-Web%20Serial-green.svg" alt="Web Serial">
   <img src="https://img.shields.io/badge/Tool-Vite-646CFF.svg" alt="Vite">
@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | バージョン | `0.6.1` |
 | 成熟度 | 機能する |
-| テスト | 2027 (`npm test`) |
+| テスト | 1990 (`npm test`) |
 | 技術 | Web Serial API / TypeScript |
 | 対象 | 利用者の PC 上の Web ブラウザー |
 | 実機での確認 | メンテナーが実際のボードで試用：接続と読み取り、ツール制御、ファームウェア更新。その後の変更はテストのみで確認 |
@@ -429,7 +429,7 @@ npm run preview
 
 ## 🧪 テスト
 
-`npm test`（Vitest）は純粋なロジックの 2027 件を実行します：SLCAN の解析、要求と応答の対応付け、ファームウェアイメージとマニフェストの検査、リリース署名、ツールの上限、確認、シミュレーターを実バスから分けるルール、トレースのエクスポートと再生、ノードピッカー、ラックシミュレーター、保存されたセッション記録、オフラインコピー、ファームウェアの同期、8 つの画面言語です。`npm run lint` はソースの型を検査し、`npm run test:e2e` は実際の Chromium でモデル化したアダプターとボードに対して 25 件のエンドツーエンド検査を実行します（`npm run test:coverage` はカバレッジ下限を加えます）。画面と Web Serial のトランスポートには独自のユニットテストがなく、エンドツーエンド検査がそれらを動かします。実際のアダプターやボードでは一度も動かしていません。
+`npm test`（Vitest）は純粋なロジックの 1990 件を実行します：SLCAN の解析、要求と応答の対応付け、ファームウェアイメージとマニフェストの検査、リリース署名、ツールの上限、確認、シミュレーターを実バスから分けるルール、トレースのエクスポートと再生、ノードピッカー、ラックシミュレーター、保存されたセッション記録、オフラインコピー、ファームウェアの同期、8 つの画面言語です。`npm run lint` はソースの型を検査し、`npm run test:e2e` は実際の Chromium でモデル化したアダプターとボードに対して 25 件のエンドツーエンド検査を実行します（`npm run test:coverage` はカバレッジ下限を加えます）。画面と Web Serial のトランスポートには独自のユニットテストがなく、エンドツーエンド検査がそれらを動かします。実際のアダプターやボードでは一度も動かしていません。
 
 ## 🏗️ ビルドとリリース
 

@@ -22,8 +22,6 @@ All notable changes to this project are documented here.
 
 - **The documents say what the code does:** how the speed is found and chosen, what the Control tab can send, what the build scripts do and when GitHub Pages runs.
 - **The README and the manifest state what has been tried with a real board:** connection and readings, tool control and firmware update. Later changes are covered by tests only.
-- **The README states the current number of tests (2027).**
-
 ### Tests
 
 - **Transfers run against a model of the bootloaders** that rebuilds the image and refuses a wrong identifier, size, CRC, order, signature or version, in the unit tests and in the browser tests.
