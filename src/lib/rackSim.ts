@@ -1,6 +1,8 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // Simulator of the tool rack (URTC-SMART-RACK) for the studio: no board needed. Same rules as urtc_common.rack_sim and as the C code
 // of the rack; the shared vectors check all three. Frame version 2: every multi-byte value is big-endian, like the bus.
+import { RACK_REPLY_ACKNOWLEDGEMENTS, RACK_REPLY_REASONS as SPEC_REPLY_REASONS } from './generated/urtcCanIds';
+
 export const RACK_SOF = 0xA5;
 export const RACK_VERSION = 2;
 export const RACK_MAX_PAYLOAD = 16;
@@ -68,10 +70,10 @@ export const RACK_CMD_ACK = 0x81;
 export const RACK_CMD_NACK = 0x82;
 export const RACK_REPLY_PAYLOAD_LEN = 3;
 export const RACK_REPLY_TOOL_NONE = 0xFF;
-/** The reason the rack tells the sender, in the order of the codes of the firmware (the first two are acknowledgements, the rest refusals). */
-export const RACK_REPLY_REASONS = ['applied', 'repeat', 'wrong_length', 'tool_absent', 'temp_out_of_range', 'tool_invalid', 'not_heatable', 'held_rate', 'unknown_command'] as const;
-export type RackReplyReason = typeof RACK_REPLY_REASONS[number];
-const isAcknowledgement = (reason: RackReplyReason) => reason === 'applied' || reason === 'repeat';
+export type RackReplyReason = 'applied' | 'repeat' | 'wrong_length' | 'tool_absent' | 'temp_out_of_range' | 'tool_invalid' | 'not_heatable' | 'held_rate' | 'unknown_command' | 'preheat_limit';
+/** The reason the rack tells the sender, by the code of the specification (the generated table: there is no second copy of it). */
+export const RACK_REPLY_REASONS = Object.entries(SPEC_REPLY_REASONS).sort(([a], [b]) => Number(a) - Number(b)).map(([, name]) => name as RackReplyReason);
+const isAcknowledgement = (reason: RackReplyReason) => RACK_REPLY_ACKNOWLEDGEMENTS.includes(RACK_REPLY_REASONS.indexOf(reason));
 const REASON_OF_STATUS: Record<Exclude<RackCommandStatus, 'ok'>, RackReplyReason> = {
   wrong_payload_len: 'wrong_length', tool_id_absent: 'tool_absent', temp_out_of_range: 'temp_out_of_range', tool_id_invalid: 'tool_invalid', tool_not_heatable: 'not_heatable',
 };

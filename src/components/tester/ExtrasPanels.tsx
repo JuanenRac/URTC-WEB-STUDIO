@@ -11,7 +11,7 @@ import { ESTOP_TIMEOUT_MAX_MS, ESTOP_TIMEOUT_MIN_MS, FEATURES_QUERY_ESTOP_IN_FOR
 import { CLEAR_RESULT_KEYS, ERROR_REASON_KEYS, clearErrorCommand, clearErrorNeedsConfirmation, parseClearErrorAnswer } from '../../lib/clearError';
 import { EVIDENCE_KINDS, EVIDENCE_OUTCOMES, EvidenceEntry, evidenceCsv, evidenceRow, parseEvidenceFile, selectEvidence, signatureView, summarizeEvidence } from '../../lib/evidenceHistory';
 import { TRUST_FILE_MAX_BYTES, exportTrustFile, formatTrustStore, importTrustFile, loadTrustText, mergeTrustStore, parseTrustStore, saveTrustText } from '../../lib/trustStore';
-import { CAN_ID_SET_FEATURES, CAN_ID_FEATURES_RESP, CAN_ID_PID_CONFIG, CAN_ID_PID_STATE_RESP, CAN_ID_CLEAR_ERROR, CAN_ID_ACTIVE_TOOL_RESP } from '../../lib/canIds';
+import { CAN_ID_SET_FEATURES, CAN_ID_FEATURES_RESP, CAN_ID_PID_CONFIG, CAN_ID_PID_STATE_RESP, CAN_ID_CLEAR_ERROR, CAN_ID_ACTIVE_TOOL_RESP, CAN_ID_MLX_VARIANT_RESP, MLX_SENSOR_VARIANTS } from '../../lib/canIds';
 import { PID_ACTION_AUTOTUNE_ABORT, PID_ACTION_AUTOTUNE_START, PID_ACTION_QUERY, PID_ACTION_SET_GAINS, PID_STATE_KEYS, decodePidState, encodePidConfig } from '../../lib/pid';
 import {
   BLACK_BOX_CHUNK_COUNT, BLACK_BOX_CHUNK_ID, BLACK_BOX_FRAMES_PER_CHUNK, BLACK_BOX_QUERY_ID, BlackBoxRecord,
@@ -246,6 +246,12 @@ const FeaturesPanelBody: React.FC<{ ctx: ToolCtx }> = ({ ctx }) => {
   const [storedExt, setStoredExt] = useState(0);   // what the board keeps: a switch that is already on is not asked about again
   const [supportedExt, setSupportedExt] = useState(0);   // 0 until a head says it has a second byte: an older head is written with the five-byte form
   const [status, setStatus] = useState('');
+  // What the board said it keeps, from the query of the board that is connected now; null until it has been read.
+  const [read, setRead] = useState<{ stored: number; storedExt: number } | null>(null);
+  useEffect(() => {
+    if (ctx.isConnected) return;
+    setRead(null); setMask(0); setMaskExt(0); setStoredExt(0); setSupportedExt(0); setStatus('');
+  }, [ctx.isConnected]);
   const names = (m: number, ext = 0) => [
     ...FEATURE_BITS.filter(([bit]) => m & bit).map(([, key]) => t(`testerextras.${key}`)),
     ...FEATURE_EXT_BITS.filter(([bit]) => ext & bit).map(([, key]) => t(`testerextras.${key}`)),
@@ -253,7 +259,8 @@ const FeaturesPanelBody: React.FC<{ ctx: ToolCtx }> = ({ ctx }) => {
 
   const show = (data: number[] | undefined) => {
     const answer = parseFeaturesAnswer(data);
-    if (!answer || !data) { setStatus(t('testerextras.features_no_answer', 'No answer (firmware without these functions)')); return; }
+    if (!answer || !data) { setRead(null); setStatus(t('testerextras.features_no_answer', 'No answer (firmware without these functions)')); return; }
+    setRead({ stored: answer.stored, storedExt: answer.storedExt });
     setMask(data[0] & 0xFF);
     setMaskExt(answer.storedExt);
     setStoredExt(answer.storedExt);
@@ -264,12 +271,23 @@ const FeaturesPanelBody: React.FC<{ ctx: ToolCtx }> = ({ ctx }) => {
   };
   const query = async () => { const r = await ctx.request(CAN_ID_FEATURES_RESP, FEATURES_QUERY_EXTENDED, CAN_ID_FEATURES_RESP, 1000, 'Query optional functions'); show(r?.data); };
   const write = async () => {
-    if (!(await confirm('program_config'))) return;
+    if (!read) return;
+    // asked again before writing: the write replaces the whole map, and another board or head may be there now
+    const now = (await ctx.request(CAN_ID_FEATURES_RESP, FEATURES_QUERY_EXTENDED, CAN_ID_FEATURES_RESP, 1000, 'Query optional functions'))?.data;
+    const current = parseFeaturesAnswer(now);
+    if (!current || current.stored !== read.stored || current.storedExt !== read.storedExt) {
+      show(now);
+      setStatus(t('testerextras.features_changed', 'The board no longer reports what was read before (another board or head?). Nothing was written: check the boxes and write again.'));
+      return;
+    }
+    const written = (mask & 32) !== 0 ? mask : mask & ~64;
+    const off = names(read.stored & ~written, read.storedExt & ~maskExt);
+    if (!(await confirm('program_config', { message: t('testerextras.features_write_confirm', 'The functions of the board are replaced by the ticked ones and stored in it. Switched off by this write: {{off}}.', { off }) }))) return;
     // the end of a slave update with a tool active is a safety relaxation: switching it ON gets a window of its own, and the decision is written to the frame log
     const relaxes = supportedExt !== 0 && (maskExt & supportedExt & FEATURE_EXT_ALLOW_UPDATE_ACTIVE_ACTUATOR) !== 0 && (storedExt & FEATURE_EXT_ALLOW_UPDATE_ACTIVE_ACTUATOR) === 0;
     if (relaxes && !(await confirm('update_active_actuator'))) return;
     // the release policy of the electromagnet belongs to the communication watchdog: without it the bit would do nothing
-    const r = await ctx.request(CAN_ID_SET_FEATURES, featuresWriteFor((mask & 32) !== 0 ? mask : mask & ~64, maskExt, supportedExt), CAN_ID_FEATURES_RESP, 1000,
+    const r = await ctx.request(CAN_ID_SET_FEATURES, featuresWriteFor(written, maskExt, supportedExt), CAN_ID_FEATURES_RESP, 1000,
       relaxes ? 'Write optional functions (CONFIRMED: the end of a slave update is accepted while a tool is active)' : 'Write optional functions');
     show(r?.data);
   };
@@ -326,7 +344,7 @@ const FeaturesPanelBody: React.FC<{ ctx: ToolCtx }> = ({ ctx }) => {
       </div>
       <div className="flex gap-3 mb-3">
         <button className={btnCls} onClick={query} disabled={!ctx.isConnected}>{t('testerextras.features_query', 'Query')}</button>
-        <button className={btnPrimaryCls} onClick={write} disabled={!ctx.isConnected}>{t('testerextras.features_write', 'Write')}</button>
+        <button className={btnPrimaryCls} onClick={write} disabled={!ctx.isConnected || !read} title={read ? undefined : t('testerextras.features_query_first', 'Write is available after Query has read this board.')} data-testid="features-write">{t('testerextras.features_write', 'Write')}</button>
         <button className={btnCls} onClick={clearError} disabled={!ctx.isConnected}>{t('testerextras.clear_error_button', 'Clear error')}</button>
       </div>
       {status && <div className="text-xs text-slate-300 font-mono">{status}</div>}
@@ -431,6 +449,7 @@ const RackBenchPanelBody: React.FC = () => {
       temp_out_of_range: t('testerextras.rack_reply_temp_out_of_range', 'refused: temperature above the limit'), tool_invalid: t('testerextras.rack_reply_tool_invalid', 'refused: not a valid tool number'),
       not_heatable: t('testerextras.rack_reply_not_heatable', 'refused: this tool has no heater'), held_rate: t('testerextras.rack_reply_held_rate', 'held: too soon after the previous command, send it again later'),
       unknown_command: t('testerextras.rack_reply_unknown_command', 'refused: the rack does not know this command'),
+      preheat_limit: t('testerextras.rack_reply_preheat_limit', 'refused: the pre-heat limit of this slot was reached, send 0 or swap the tool'),
     };
     const said = parsed ? ` - ${words[parsed.reason]}` : '';
     return `${reply.kind.toUpperCase()}${reply.action !== 'none' ? ` ${reply.action}` : ''}${reply.detail ? ` (${reply.detail})` : ''}${said}`;
@@ -472,6 +491,7 @@ const RackBenchPanelBody: React.FC = () => {
 };
 
 // ---- Thermal view (tool 22, 0x250 to 0x255) ----
+const MLX90641_VARIANT = MLX_SENSOR_VARIANTS.findIndex((name) => name.startsWith('MLX90641'));
 const ThermalViewPanelBody: React.FC<{ ctx: ToolCtx }> = ({ ctx }) => {
   const { t } = useTranslation();
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -497,15 +517,18 @@ const ThermalViewPanelBody: React.FC<{ ctx: ToolCtx }> = ({ ctx }) => {
   const readBoard = async () => {
     if (!ctx.isConnected) return;
     try {
+      // the sensor the head carries: the 16x12 one has 12 chunks, the others 48; a firmware that does not answer has the 32x24 one
+      const code = (await ctx.request(CAN_ID_MLX_VARIANT_RESP, [], CAN_ID_MLX_VARIANT_RESP, 500, 'Query MLX sensor variant'))?.data[0];
+      const variant = code === MLX90641_VARIANT ? '90641' : '90640';
       await ctx.sendFrame(THERMAL_TRIGGER_ID, [], 'Thermal trigger');
       await waitThermalReady(async () => (await ctx.request(THERMAL_STATUS_ID, [], THERMAL_STATUS_ID, 200, 'Thermal status'))?.data ?? null);
       const chunks = new Map<number, number[]>();
-      for (let i = 0; i < thermalChunkCount('90640'); i++) {
+      for (let i = 0; i < thermalChunkCount(variant); i++) {
         const frames = await retryUntil(3, () => collectFrames(ctx, THERMAL_CALIBRATED_REQUEST_ID, [i], THERMAL_CALIBRATED_CHUNK_ID, THERMAL_FRAMES_PER_CHUNK, 500, 'Thermal chunk'));
         if (!frames) throw new Error(`chunk ${i} was not answered with four frames after three requests`);
         chunks.set(i, frames.flat());
       }
-      setFrame(assembleThermal(chunks)); setSimulated(false); setMessage('');
+      setFrame(assembleThermal(chunks, variant)); setSimulated(false); setMessage('');
     } catch (e) {
       setMessage(t('testerextras.thermal_failed', 'The thermal image could not be read: {{reason}}', { reason: e instanceof ThermalStatusError ? (e.reason === 'capture_error' ? t('testerextras.thermal_head_error', 'the head reports a capture error') : t('testerextras.thermal_head_not_ready', 'the head did not become ready')) : e instanceof Error ? e.message : String(e) }));
     }

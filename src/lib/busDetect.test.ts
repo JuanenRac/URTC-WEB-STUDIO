@@ -86,7 +86,18 @@ describe('the search for the speed of a bus', () => {
   });
 
   it('listens for the identifiers that only the heads of the family send', () => {
-    expect(IDS).toEqual([0x1b8, 0x1bb, 0x1b1, 0x1b2]);
+    expect(IDS).toEqual([0x1b8, 0x1bb, 0x7f6, 0x7f5, 0x1b1, 0x1b2]);
+  });
+
+  it('finds a head that is in its bootloader and only sends its heartbeat', async () => {
+    let speed = '';
+    const io: BusDetectIo = {
+      async send(command) { if (command.startsWith('S')) speed = command.slice(1); },
+      async settle() {}, clearReceived() {},
+      // the board is at 500 kbit/s and 0x7F6 is all it says
+      listen: async (identifiers) => speed === '6' && identifiers.includes(0x7f6),
+    };
+    expect(await detectBusRate(io, { identifiers: IDS })).toBe('500 kbit/s');
   });
 });
 

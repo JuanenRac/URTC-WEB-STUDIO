@@ -34,6 +34,8 @@ interface FlasherStudioProps {
   onReadback: () => void;
   onCancel: () => void;
   flasherState: FlasherState;
+  /** An update is being prepared (download, checks, questions): nothing else may start. */
+  preparing?: boolean;
   isConnected: boolean;
   boardVersion: BoardVersionInfo | null;
   onQueryVersion: () => void;
@@ -73,6 +75,7 @@ export const FlasherStudio: React.FC<FlasherStudioProps> = ({
   onReadback,
   onCancel,
   flasherState,
+  preparing,
   isConnected,
   boardVersion,
   onQueryVersion,
@@ -198,7 +201,17 @@ export const FlasherStudio: React.FC<FlasherStudioProps> = ({
     : (boardVersion && boardVersion.hardwareId === THIS_HARDWARE_ID ? installedVersion(boardVersion) : null);
   const versionOrder = imageVersion && installedForTarget ? compareVersions(installedForTarget, imageVersion) : null;
 
-  const busy = flasherState.mode !== 'idle';
+  const busy = preparing === true || flasherState.mode !== 'idle';
+
+  // What was read from a board is forgotten with it.
+  useEffect(() => {
+    if (isConnected) return;
+    setExpansionType(null);
+    setMlxVariant(null);
+    setPeripheralInfo(null);
+    setFreeToolConfig(null);
+    setSlaveQueried(false);
+  }, [isConnected]);
   const isBootloaderMode = boardVersion?.responder === 'bootloader';
 
   return (
@@ -549,6 +562,12 @@ export const FlasherStudio: React.FC<FlasherStudioProps> = ({
                     </button>
                   )}
                 </div>
+
+                {busy && (
+                  <div className="text-[11px] text-amber-400/80 flex items-center gap-1.5" data-testid="keep-visible">
+                    <AlertOctagon className="w-3.5 h-3.5 shrink-0" /> {t('flasher.keep_visible', 'Keep this tab visible and the computer awake while the transfer runs. Closing or reloading the page asks for confirmation.')}
+                  </div>
+                )}
 
                 {flashTarget === 'main' && (
                   <button

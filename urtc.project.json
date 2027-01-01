@@ -12,11 +12,11 @@
   ],
   "deployment_target": "user-pc",
   "maturity": "functional",
-  "evidence": "simulator",
+  "evidence": "bench",
   "family": "URTC Tool Platform",
   "parent": "URTC",
   "build": "npm install && npm run build.",
-  "notes": "Browser-based alternative to URTC-TESTER via the Web Serial API (the Web Serial path has never been run against a USB-CAN adapter), extensive version history (jumper sync, OLED reset fixes, ...).",
+  "notes": "Browser-based alternative to URTC-TESTER via the Web Serial API (connection and readings, tool control and firmware update were tried with a real board; the changes made since that trial and the panels it did not cover have not been used on a board), extensive version history (jumper sync, OLED reset fixes, ...).",
   "native_version": {
     "file": "package.json",
     "pattern": "\"version\":\\s*\"(\\d+)\\.(\\d+)\\.(\\d+)\""

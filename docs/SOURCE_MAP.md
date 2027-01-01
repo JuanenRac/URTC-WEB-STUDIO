@@ -35,6 +35,7 @@ Every file of the repository with a line on what it does: the annotated tree tha
 │   │   ├── TraceReplayPanel.tsx     Loads a .trc/.asc trace and plays it into the log
 │   │   ├── NodePickerDialog.tsx     The tool heads window: find the heads, select one, release it
 │   │   ├── ConfirmDialog.tsx        The confirmation before an action that acts on the board
+│   │   ├── ErrorBoundary.tsx        A tab that cannot be drawn takes down only itself, not STOP ALL
 │   │   ├── FlasherStudio.tsx        Real tab: CAN-OTA UI (main + expansion slave) and
 │   │   │                            the SWD/JTAG capability explainer
 │   │   ├── TesterStudio.tsx         Real tab: per-tool live control/telemetry, built
@@ -55,6 +56,7 @@ Every file of the repository with a line on what it does: the annotated tree tha
 │   │   ├── useSerialCanBus.ts       Web Serial + SLCAN transport - connect/disconnect,
 │   │   │                            frame TX/RX, per-ID waitForFrame with a bounded
 │   │   │                            rx buffer and a 500-frame queue cap
+│   │   ├── useFlashGuard.ts         While a transfer runs: asks before leaving, keeps the screen awake
 │   │   ├── useFlasher.ts            CAN-OTA state machine (main board + expansion
 │   │   │                            slave), mirrors flasher_protocol.py
 │   │   ├── useTraceReplay.ts        Plays a recorded trace into the log and the panels
@@ -72,6 +74,7 @@ Every file of the repository with a line on what it does: the annotated tree tha
 │   │   ├── canTrace.ts              The trace viewer: reads .trc/.asc/candump/JSON traces, names every frame with the specification layouts, marks refusals and odd frames, filters, sorts, CSV/JSON
 │   │   ├── traceWindow.ts           The rows of the virtual table of the trace viewer in view, and where the keyboard moves
 │   │   ├── boardVersion.ts          Version queries: 0x7F9/0x7FA/0x7E9, the key identifier 0x7ED and the slave's 0x217/0x218
+│   │   ├── silentUpdate.ts          What a version answer says when the final status of an update was lost
 │   │   ├── githubRelease.ts         Images of the newest GitHub release and their download
 │   │   ├── firmwareImage.ts         Image checks, manifest target and version (with patch)
 │   │   ├── firmwareSignature.ts     Picks the signature to send: the published one,

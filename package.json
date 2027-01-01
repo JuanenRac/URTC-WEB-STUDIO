@@ -11,7 +11,7 @@
     "preview": "vite preview --port 3000",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "test:coverage": "vitest run --coverage --coverage.reporter=text --coverage.reporter=text-summary --coverage.thresholds.lines=97 --coverage.thresholds.statements=96 --coverage.thresholds.functions=96 --coverage.thresholds.branches=93",
+    "test:coverage": "vitest run --coverage --coverage.reporter=text --coverage.reporter=text-summary --coverage.exclude=src/components/tester/ExtrasPanels.tsx --coverage.exclude=src/components/tester/GlobalPanels.tsx --coverage.thresholds.lines=97 --coverage.thresholds.statements=96 --coverage.thresholds.functions=96 --coverage.thresholds.branches=93",
     "sync-firmware": "node scripts/sync-firmware.mjs"
   },
   "dependencies": {

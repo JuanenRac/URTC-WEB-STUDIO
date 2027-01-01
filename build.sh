@@ -43,12 +43,17 @@ printf '%s\n' "* v${HYDRA_UMC_VERSION_BEFORE:-unknown} -> v${HYDRA_UMC_VERSION_A
 printf '%s\n' '* Raise the version explicitly with bump.py before a release build.'
 printf '%s\n' '*******************************************************************************'
 printf '\n'
-npm ci
+failed() {
+    printf '\n%s\n' "BUILD FAILED: see the error above. Nothing in dist/site/ can be taken as built."
+    if [ -t 0 ] && [ "${URTC_CI:-}" != "1" ] && [ -z "${CI:-}" ]; then read -r -p "Press Enter to close this window..." _ || true; fi
+    exit 1
+}
+npm ci || failed
 
 echo "========================================"
 echo " Compiling URTC Web Studio (Prod Mode) "
 echo "========================================"
-npm run build
+npm run build || failed
 echo ""
 echo "Build complete! The static output is in dist/site/ - preview it locally with:"
 echo "npm run preview"

@@ -33,11 +33,11 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Honesty check - what actually runs today:** `npm test` (Vitest) covers the pure logic: SLCAN parsing, request/answer matching, firmware image and manifest checks, tool limits, confirmations, the rules that keep the simulator apart from the real bus, trace export and the eight interface languages. The screens and the Web Serial transport itself have no unit tests (the end-to-end checks at the end of this paragraph drive them against a modelled board), and none of this has been run against a real URTC board in this environment (no USB-CAN adapter here to test with): Flasher Studio, Tester Studio and the CAN Bus Protocol Analyzer are real code verified only by those tests, type-checking (`npm run lint`) and code review. Control/OLED/Specs-BOM/Thermal IR Inspection are openly labeled sandbox tabs with zero CAN traffic. See `CHANGELOG.md` for exactly what has shipped so far. `npm run test:e2e` also opens the built page in a real browser (Playwright) against a modelled board: the offline copy, the history of the thermal counters and the saved session are checked that way.
+**Honesty check - what actually runs today:** `npm test` (Vitest) covers the pure logic: SLCAN parsing, request/answer matching, firmware image and manifest checks, tool limits, confirmations, the rules that keep the simulator apart from the real bus, trace export and the eight interface languages. The screens and the Web Serial transport are tested against a modelled board. The maintainer has used the page with a real board over a USB-CAN adapter for connection and readings, tool control and the firmware update; that trial does not cover every panel nor the changes made after it, which are covered only by these tests, type-checking (`npm run lint`) and code review. OLED/Specs-BOM/Thermal IR Inspection are openly labeled sandbox tabs with zero CAN traffic; Control is a sandbox too until real send is switched on, and then it commands the real board. See `CHANGELOG.md` for exactly what has shipped so far. `npm run test:e2e` also opens the built page in a real browser (Playwright) against a modelled board: the offline copy, the history of the thermal counters and the saved session are checked that way.
 
 ---
 
-> **Safety and security status:** this ecosystem is not a certified safety system, and no populated URTC board exists yet. The main-board bootloader verifies an Ed25519 record of the image (`<image>.imgsig`) against a table of public keys and holds no secret, and the expansion-slave bootloader checks a plain SHA-256 and installs only an image that the main board confirms; the table of the official build holds the public release image-signing keys, and a bench build trusts a public development key, so anyone can produce an image such a bootloader accepts; nothing has been transmitted to a real board. Read the [security baseline](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/SECURITY_BASELINE.md) and the [threat model](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/THREAT_MODEL.md) before relying on any statement here for the safety of a person.
+> **Safety and security status:** this ecosystem is not a certified safety system. The main-board bootloader verifies an Ed25519 record of the image (`<image>.imgsig`) against a table of public keys and holds no secret, and the expansion-slave bootloader checks a plain SHA-256 and installs only an image that the main board confirms; the table of the official build holds the public release image-signing keys, and a bench build trusts a public development key, so anyone can produce an image such a bootloader accepts; a trial with a real board is not a safety validation. Read the [security baseline](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/SECURITY_BASELINE.md) and the [threat model](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/THREAT_MODEL.md) before relying on any statement here for the safety of a person.
 
 ## 📋 At a glance
 
@@ -48,7 +48,7 @@ GPL-3.0-or-later - see LICENSE
 | Tests | 1990 (`npm test`) |
 | Stack | Web Serial API / TypeScript |
 | Target | A web browser on the user's PC |
-| On real hardware | Simulated only: tested against emulators, fakes or simulators; no run on real hardware is recorded for this version |
+| On real hardware | Tried on a real board by the maintainer: connection and readings, tool control and firmware update; later changes are covered by tests only |
 
 **Jump to:** [Overview](#-overview) · [Architecture](#-architecture) · [Features](#-features) · [Security](#-security--safety) · [Interfaces](#-interfaces) · [Quick start](#-quick-start) · [Testing](#-testing) · [Structure](#-repository-structure) · [Related](#-related-projects)
 
@@ -71,7 +71,7 @@ GPL-3.0-or-later - see LICENSE
 ## 🎯 Overview
 
 A browser-based companion to the **Universal Robot Tool Controller (URTC)** -
-a React/Vite single-page app that is meant to talk to real URTC hardware (it has never been run against any) over a USB-CAN
+a React/Vite single-page app that is meant to talk to real URTC hardware over a USB-CAN
 adapter via the [Web Serial API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API),
 using the same SLCAN framing and CAN protocol as the two desktop companion
 tools, [URTC Flasher](https://github.com/JuanenRac/URTC-FLASHER) and
@@ -86,7 +86,7 @@ This app has two kinds of tabs:
 - **Real, hardware-driven tabs** - Flasher Studio, Tester Studio, and the CAN
   Bus Protocol Analyzer. These only do anything once you've connected a real
   USB-CAN adapter (top-right header button); every command they send and
-  every reading they show comes from the CAN bus (this path has never been run against a real adapter or board). This includes the
+  every reading they show comes from the CAN bus (the maintainer has used this path with a real adapter and board). This includes the
   real **thermal camera reading** - Tester Studio's "Thermal Inspection"
   panel (`0x250`/`0x251`/`0x254`/`0x255`) queries the tool head's actual
   MLX90640 IR array over CAN.
@@ -345,7 +345,7 @@ Each file of an official release has a release signature (`<file>.sig`, Ed25519)
   `candlelight`/`slcan`, or any adapter that speaks the standard `lawicel`
   SLCAN serial protocol) - the same adapter class both desktop tools support
   via their own Serial transport.
-- The bus set to **1 Mbit/s** (500 kbit/s for early boards). On connect the app tries 1000, 500, 250, 125 kbit/s and the other standard rates in turn and keeps the first one at which a board answers a version query; there is no way yet to choose the rate by hand or to listen without a board answering.
+- The bus set to **1 Mbit/s** (500 kbit/s for early boards). On connect the page only listens, sending nothing, at 1000, 500, 250, 125 kbit/s and the other standard rates in turn and keeps the first one at which it hears a head; a rate can also be chosen by hand in the header.
 - **A bus that mixes speeds** is recognised by its symptoms, not by a speed the heads state (a head at another speed cannot be heard): the page judges the health frames (`0x1B8`) that really arrive and shows a warning when the heads that are heard report error counters or a bus-off, or when a head named as built for 500 kbit/s is on the bus. The thresholds are kept in this browser under the key `urtc-web-studio-bus-health` as a JSON object like the `bus_health` section of the other tools (`tec_warn`, `rec_warn`, `bus_off_warn`, whole numbers from 1 to 255, and `legacy_heads`); anything unreadable gives the defaults (96, 96, 1). The judgement is the TypeScript copy of the Python module of URTC-COMMON and is held to the same cases. Tested with frames; nothing has run on a real bus.
 - A browser with Web Serial support - **Chrome or Edge**. Firefox and Safari
   don't implement Web Serial and won't be able to connect at all.
@@ -476,8 +476,6 @@ The annotated list of every source file, one line each, is in [docs/SOURCE_MAP.m
 
 ## 🗺️ Roadmap & Known limits
 
-- A listen-only mode and choosing the bitrate by hand: a bus on which no board answers cannot be joined.
-- Reading the thermal image does not check that the sensor is ready first and does not retry a lost chunk.
 - Downloading a firmware file straight from the GitHub release inside the browser: GitHub serves release files from a host without CORS headers, so the download may be blocked (the bundled image, or a file picked from disk with its `.manifest.json`, always work).
 
 ## 🌍 Languages

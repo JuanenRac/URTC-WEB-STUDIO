@@ -4,6 +4,30 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **An update whose final confirmation is lost is no longer taken as installed because the board answers:** the version the application states is compared with the one sent. Another version is reported as not installed, and when it cannot tell (that version was already there) the page says so.
+- **A second start while an update or a readback is being prepared or running is refused,** so two transfers never mix their frames on the bus. A cancel pressed during the preparation counts.
+- **Write of the optional functions of a board is only offered after Query has read that board:** it reads again before writing, names what it switches off and asks for confirmation. Before, it could switch every protection off without being asked.
+- **Disconnecting forgets the versions, the sensor variant and the error counters of the board,** so nothing of one board is shown or used for the next.
+- **Leaving the page or disconnecting during a transfer asks first,** and the screen is kept awake while it runs.
+- **STOP ALL ends a repeated command also when the page is hidden,** like the switch-off of the page does.
+- **Automatic speed search hears a board that is waiting in its bootloader.**
+- **The simulated rack names the pre-heat limit** as the reason of its refusal.
+- **The thermal view reads the sensor the head carries,** also the 16 by 12 one.
+- **A part of the page that cannot be drawn takes down only itself:** the header and STOP ALL stay, and a failure of the whole page switches off what was running.
+- **`build.bat` and `build.sh` end with an error when the install or the build fails,** instead of saying the build is complete.
+
+### Changed
+
+- **The documents say what the code does:** how the speed is found and chosen, what the Control tab can send, what the build scripts do and when GitHub Pages runs.
+- **The README and the manifest state what has been tried with a real board:** connection and readings, tool control and firmware update. Later changes are covered by tests only.
+
+### Tests
+
+- **Transfers run against a model of the bootloaders** that rebuilds the image and refuses a wrong identifier, size, CRC, order, signature or version, in the unit tests and in the browser tests.
+- **Browser tests** of STOP ALL, of an adapter that refuses a frame, of an update with its signature record, accepted and altered, and of a lost final status.
+
 ## [0.6.1] - STOP ALL reaches every head and port errors recover
 
 ### Fixed

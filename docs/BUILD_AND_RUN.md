@@ -8,20 +8,18 @@ GPL-3.0-or-later - see LICENSE
 
 Use `build-test.bat` or `build-test.sh` for the non-mutating TypeScript and
 test validation path. Use `dev.bat` or `dev.sh` for a local development server.
-`build.bat` and `build.sh` are the release workflows. Their first step
-increments the version in `package.json` and the manifest and, if the CHANGELOG
-has no entry for that version, adds a bare one; only then do they run
-`npm ci` and `npm run build`. The version is therefore incremented even if the
-build that follows fails.
+`build.bat` and `build.sh` build the static site: they read the version (they
+never change it; `python bump.py` raises it, before a release build), then run
+`npm ci` and `npm run build`, and end with an error when either of them fails.
 
 Do not put OTA signing material in browser configuration. `.env.example` is a
 template only; deployment secrets stay outside Git.
 
-## GitHub Pages (switched off until the owner turns it on)
+## GitHub Pages (optional: on while the repository variable is true)
 
 `.github/workflows/pages.yml` builds the static site and deploys it with `actions/upload-pages-artifact` and `actions/deploy-pages`. The build reads the project base path from `URTC_BASE_PATH` (`vite.config.ts`; the workflow takes it from `actions/configure-pages`, for example `/URTC-WEB-STUDIO/`). Bundled firmware is fetched relative to `import.meta.env.BASE_URL`, so the page works under that path.
 
-**The workflow is off.** Both jobs have `if: vars.URTC_PAGES_ENABLED == 'true'`, so with the repository variable unset (or any other value) a push or a manual run shows both jobs as skipped and nothing is built or published. To turn it on, after the first signed official release of URTC exists:
+**The workflow is optional.** Both jobs have `if: vars.URTC_PAGES_ENABLED == 'true'`, so with the repository variable unset (or any other value) a push or a manual run shows both jobs as skipped and nothing is built or published. The variable is set since the first signed official release of URTC. To turn it on in another copy of the repository, once such a release exists:
 
 1. Settings > Secrets and variables > Actions > Variables: add `URTC_PAGES_ENABLED` with the value `true`.
 2. Settings > Pages: Source "GitHub Actions" (once). Until then the run reports a notice and ends without deploying.

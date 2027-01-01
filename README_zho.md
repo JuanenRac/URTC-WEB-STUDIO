@@ -33,11 +33,11 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**诚实性检查 - 今天真正能运行的部分：** `npm test`（Vitest）覆盖纯逻辑：SLCAN 解析、请求与应答的匹配、固件镜像和清单检查、工具限值、确认对话框、将模拟器与真实总线隔离的规则、轨迹导出以及八种界面语言。界面和 Web Serial 传输本身没有单元测试（本段末尾的端到端检查会针对建模的板卡驱动它们），而且在本环境中这些都没有对真实的 URTC 板卡运行过（这里没有可用于测试的 USB-CAN 适配器）：Flasher Studio、Tester Studio 和 CAN 总线协议分析器是真实代码，仅由这些测试、类型检查（`npm run lint`）和代码审查验证。Control/OLED/Specs-BOM/Thermal IR Inspection 是明确标注的沙盒标签页，没有任何 CAN 流量。迄今已交付的确切内容请参阅 `CHANGELOG.md`。`npm run test:e2e` 还会在真实浏览器（Playwright）中打开构建好的页面，并对接建模的板卡：离线副本、热计数历史和已保存的会话都以此方式检查。
+**诚实性检查 - 今天真正能运行的部分：** `npm test`（Vitest）覆盖纯逻辑：SLCAN 解析、请求与应答的匹配、固件镜像和清单检查、工具限值、确认对话框、将模拟器与真实总线隔离的规则、轨迹导出以及八种界面语言。界面和 Web Serial 传输针对建模的板卡进行测试。维护者已通过 USB-CAN 适配器在真实板卡上使用本页面进行连接与读取、工具控制和固件升级；该试用并未覆盖所有面板，也未覆盖之后所做的改动，这些仅由上述测试、类型检查（`npm run lint`）和代码审查验证。OLED/Specs-BOM/Thermal IR Inspection 是明确标注的沙盒标签页，没有任何 CAN 流量；Control 在开启真实发送之前同样是沙盒，开启后会向真实板卡下达指令。迄今已交付的确切内容请参阅 `CHANGELOG.md`。`npm run test:e2e` 还会在真实浏览器（Playwright）中打开构建好的页面，并对接建模的板卡：离线副本、热计数历史和已保存的会话都以此方式检查。
 
 ---
 
-> **安全与安防现状：**本生态系统不是经认证的安全系统，目前也不存在已组装的 URTC 板卡。主板的引导程序用公钥表校验镜像的 Ed25519 记录（`<image>.imgsig`），自身不保存任何机密；扩展从机的引导程序只检查普通 SHA-256，并且只安装主板确认过的镜像；正式构建的公钥表中是发布用的镜像签名公钥，而台架构建信任一把公开的开发密钥，因此任何人都可以生成这类引导程序接受的镜像；尚未向任何真实板卡发送过任何内容。在依赖此处任何说法来保障人身安全之前，请先阅读[安全基线](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/SECURITY_BASELINE.md)和[威胁模型](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/THREAT_MODEL.md)。
+> **安全与安防现状：**本生态系统不是经认证的安全系统。主板的引导程序用公钥表校验镜像的 Ed25519 记录（`<image>.imgsig`），自身不保存任何机密；扩展从机的引导程序只检查普通 SHA-256，并且只安装主板确认过的镜像；正式构建的公钥表中是发布用的镜像签名公钥，而台架构建信任一把公开的开发密钥，因此任何人都可以生成这类引导程序接受的镜像；在真实板卡上的试用并不等于安全验证。在依赖此处任何说法来保障人身安全之前，请先阅读[安全基线](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/SECURITY_BASELINE.md)和[威胁模型](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/THREAT_MODEL.md)。
 
 ## 📋 速览
 
@@ -48,7 +48,7 @@ GPL-3.0-or-later - see LICENSE
 | 测试 | 1990 (`npm test`) |
 | 技术栈 | Web Serial API / TypeScript |
 | 目标 | 使用者电脑上的网页浏览器 |
-| 真实硬件 | 仅模拟：使用模拟器、替身或仿真测试；此版本没有在真实硬件上运行的记录 |
+| 真实硬件 | 维护者已在真实板卡上试用：连接与读取、工具控制和固件升级；之后的改动仅由测试覆盖 |
 
 **跳转到：** [概述](#-概述) · [架构](#-架构) · [功能](#-功能) · [安全](#-安全与防护) · [接口](#-接口) · [快速开始](#-快速开始) · [测试](#-测试) · [结构](#-仓库结构) · [相关项目](#-相关项目)
 
@@ -72,7 +72,7 @@ GPL-3.0-or-later - see LICENSE
 
 一个基于浏览器的**通用机器人工具控制器（URTC）**配套工具——一个 React/Vite
 单页应用，通过 [Web Serial API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API)，
-经由 USB-CAN 适配器与真实的 URTC 硬件通信（但从未在真实硬件上运行过），使用与两款桌面配套工具
+经由 USB-CAN 适配器与真实的 URTC 硬件通信，使用与两款桌面配套工具
 [URTC Flasher](https://github.com/JuanenRac/URTC-FLASHER) 和
 [URTC Tester](https://github.com/JuanenRac/URTC-TESTER) 相同的 SLCAN 帧格式和
 CAN 协议。目标是把这两款工具的主要工作流集中到单个浏览器标签页内，而非它们的简化演示版；尚未达到完全对等（见下文“尚未覆盖”）——Flasher Studio 和 Tester Studio 标签页发送和接收的正是
@@ -86,7 +86,7 @@ CAN 协议。目标是把这两款工具的主要工作流集中到单个浏览�
 - **真实的、由硬件驱动的标签页** —— Flasher Studio、Tester Studio，以及 CAN
   总线协议分析器。这些只有在你连接了一个真实的 USB-CAN 适配器（顶部标题栏
   右侧的按钮）之后才会有任何作用；它们发送的每一条指令、显示的每一个读数
-  都来自 CAN 总线（该路径从未在真实适配器或板卡上运行过）。这也包括真实的**热成像相机读数**——Tester Studio
+  都来自 CAN 总线（维护者已用真实适配器和板卡使用过该路径）。这也包括真实的**热成像相机读数**——Tester Studio
   的“热成像检测”面板（`0x250`/`0x251`/`0x254`/`0x255`）通过 CAN 查询工具头
   实际的 MLX90640 红外阵列。
 - **离线沙盒标签页** —— 控制（工具目录）、OLED、规格/BOM，以及热成像红外
@@ -316,7 +316,7 @@ Studio 只负责传送该签名——与桌面版 `URTC Flasher` 相同的模式
   `candlelight`/`slcan` 的 CANable，或任何支持标准 `lawicel` SLCAN 串口
   协议的适配器）——这与两款桌面工具通过各自的串口传输方式所支持的适配器
   类型相同。
-- 总线设置为 **1 Mbit/s**（早期板卡为 500 kbit/s）。连接时，应用会依次尝试 1000、500、250、125 kbit/s 及其他标准速率，并保留第一个有板卡应答版本查询的速率；目前还不能手动选择速率，也不能在没有板卡应答时仅作监听。
+- 总线设置为 **1 Mbit/s**（早期板卡为 500 kbit/s）。连接时，页面只监听、不发送任何内容，依次尝试 1000、500、250、125 kbit/s 及其他标准速率，并采用第一个能听到工具头的速率；也可以在顶部标题栏手动选择速率。
 - **混用速度的总线**是通过症状而不是工具头声明的速度来识别的（速度不同的工具头无法被听到）：页面会判断真正到达的健康帧（`0x1B8`），当能听到的工具头报告错误计数器或总线关闭，或总线上有被指定为 500 kbit/s 制作的工具头时，显示警告。阈值保存在此浏览器中，键为 `urtc-web-studio-bus-health`，是一个与其他工具的 `bus_health` 部分相同的 JSON 对象（`tec_warn`、`rec_warn`、`bus_off_warn`，1 到 255 的整数，以及 `legacy_heads`）；无法读取时使用默认值（96、96、1）。该判断是 URTC-COMMON 的 Python 模块的 TypeScript 副本，并按相同的用例验证。已用帧测试；尚未在真实总线上运行。
 - 一款支持 Web Serial 的浏览器——**Chrome 或 Edge**。Firefox 和 Safari
   未实现 Web Serial，将完全无法连接。
@@ -445,8 +445,6 @@ URTC-WEB-STUDIO/
 
 ## 🗺️ 路线图与已知限制
 
-- 仅监听模式和手动选择比特率：无法接入没有任何板卡应答的总线。
-- 读取热成像图像时不会先检查传感器是否就绪，也不会重试丢失的数据块。
 - 在浏览器中直接从 GitHub 发布版本下载固件文件：GitHub 从不带 CORS 头的主机提供发布版本的文件，因此下载可能被阻止（内置镜像，或从磁盘选择的文件连同其 `.manifest.json`，始终可用）。
 
 ## 🌍 语言

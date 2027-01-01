@@ -14,6 +14,8 @@ const ThermalCameraViewer = lazy(() => import('./components/ThermalCameraViewer'
 const SpecsAndBomViewer = lazy(() => import('./components/SpecsAndBomViewer').then(m => ({ default: m.SpecsAndBomViewer })));
 const TesterStudio = lazy(() => import('./components/TesterStudio').then(m => ({ default: m.TesterStudio })));
 import { ConfirmDialog } from './components/ConfirmDialog';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { useFlashGuard } from './hooks/useFlashGuard';
 import { NodePickerDialog } from './components/NodePickerDialog';
 import { useNodePicker } from './hooks/useNodePicker';
 import { usePwa } from './hooks/usePwa';
@@ -328,14 +330,27 @@ export default function App() {
     setStopAllFailed(failed > 0);
   };
 
+  // True from the first click on an update until it ends, the download and the checks before the first frame included.
+  const [preparing, setPreparing] = useState(false);
+  const transferring = preparing || flasher.flasherState.mode !== 'idle';
+  useFlashGuard(transferring);
+
   const handleDisconnect = async () => {
+    if (transferring) {
+      if (!window.confirm(t('flasher.confirm_disconnect_busy', 'A firmware transfer is running. Disconnecting stops it, and a board that is being updated stays in update mode until it is updated or powered off and on. Disconnect anyway?'))) return;
+      flasher.cancel();
+    }
     await runAllSafeOff();
     await serialCan.disconnect();
   };
 
   // What the board reported is only valid while it is connected.
   useEffect(() => {
-    if (!serialCan.isConnected) { setBoardStatus(NO_BOARD_STATUS); setBusHealth([]); setBusRates(null); infoFramesRef.current = []; }
+    if (!serialCan.isConnected) {
+      setBoardStatus(NO_BOARD_STATUS); setBusHealth([]); setBusRates(null); infoFramesRef.current = [];
+      // the versions belong to the board that answered them: the next one is another until it says so
+      setBoardVersion(null); setSlaveVersion(null); setSlaveAppVersion(null);
+    }
   }, [serialCan.isConnected]);
 
   // Handle jumper toggle (sandbox only: it changes the simulated board, nothing is sent)
@@ -645,8 +660,22 @@ export default function App() {
     return t('flasher.error_fetch_firmware', 'Failed to fetch firmware file');
   };
 
+  // One transfer at a time: the place is taken before anything is downloaded or asked, so a second click starts nothing.
+  const exclusively = async (work: () => Promise<void>) => {
+    if (!flasher.reserve()) return;
+    setPreparing(true);
+    try {
+      await work();
+    } finally {
+      flasher.release();
+      setPreparing(false);
+    }
+  };
+  const handleStartCanOta = (...args: Parameters<typeof runCanOta>) => { void exclusively(() => runCanOta(...args)); };
+  const handleReadback = () => { void exclusively(runReadback); };
+
   // Start REAL CAN-OTA update (main board or expansion slave)
-  const handleStartCanOta = async (
+  const runCanOta = async (
     target: 'main' | 'slave',
     fwFile: string,
     fileObj: File | null | undefined,
@@ -903,7 +932,7 @@ export default function App() {
   };
 
   // Backup / readback the main board's currently installed firmware over CAN
-  const handleReadback = async () => {
+  const runReadback = async () => {
     if (!serialCan.isConnected) {
       alert(t('flasher.alert_connect_first', 'Please connect to the USB-CAN adapter first using the top header.'));
       return;
@@ -1088,7 +1117,7 @@ export default function App() {
 
         {/* Main Workspace */}
         <main className="flex-1 p-2 md:p-4 space-y-4 pb-8 min-w-0">
-          
+                    <ErrorBoundary key={activeTab}>
           {(activeTab === 'control' || activeTab === 'oled' || activeTab === 'thermal') && (
             <div className="flex items-start gap-2 px-3 py-2 rounded-lg bg-sky-950/60 text-sky-300 border border-sky-800/70 text-xs font-medium">
               <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -1227,6 +1256,7 @@ export default function App() {
             onReadback={handleReadback}
             onCancel={handleCancelFlash}
             flasherState={flasher.flasherState}
+            preparing={preparing}
             isConnected={serialCan.isConnected}
             boardVersion={boardVersion}
             onQueryVersion={handleQueryVersion}
@@ -1273,6 +1303,7 @@ export default function App() {
           />
           </Suspense>
         )}
+          </ErrorBoundary>
       </main>
       </div>
     </div>

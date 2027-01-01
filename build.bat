@@ -58,12 +58,21 @@ echo ***************************************************************************
 echo.
 echo.
 call npm ci
+if errorlevel 1 goto :failed
 
 echo ========================================
 echo  Compiling URTC Web Studio (Prod Mode)
 echo ========================================
 call npm run build
+if errorlevel 1 goto :failed
 echo.
 echo Build complete! The static output is in dist/site/ - preview it locally with:
 echo npm run preview
 %KEEP_OPEN%
+exit /b 0
+
+:failed
+echo.
+echo BUILD FAILED: see the error above. Nothing in dist/site/ can be taken as built.
+%KEEP_OPEN%
+exit /b 1

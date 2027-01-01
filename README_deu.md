@@ -33,11 +33,11 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Ehrlicher Zwischenstand: Was heute wirklich funktioniert:** `npm test` (Vitest) deckt die reine Logik ab: SLCAN-Parsing, Zuordnung von Anfrage und Antwort, Prüfungen von Firmware-Images und Manifesten, Werkzeuggrenzen, Bestätigungen, die Regeln, die den Simulator vom echten Bus trennen, den Trace-Export und die acht Oberflächensprachen. Die Oberflächen und der Web-Serial-Transport selbst haben keine Unit-Tests (die End-to-End-Prüfungen am Ende dieses Absatzes steuern sie gegen eine modellierte Platine), und nichts davon ist in dieser Umgebung gegen eine echte URTC-Platine gelaufen (hier gibt es keinen USB-CAN-Adapter zum Testen): Flasher Studio, Tester Studio und der CAN-Bus-Protokollanalysator sind echter Code, der nur durch diese Tests, die Typprüfung (`npm run lint`) und Code-Durchsicht verifiziert ist. Control/OLED/Specs-BOM/Thermal IR Inspection sind offen als Sandbox-Tabs gekennzeichnet, ohne jeglichen CAN-Verkehr. Siehe `CHANGELOG.md` für das, was bisher genau ausgeliefert wurde. `npm run test:e2e` öffnet außerdem die gebaute Seite in einem echten Browser (Playwright) gegen eine modellierte Platine: So werden die Offline-Kopie, der Verlauf der thermischen Zähler und die gespeicherte Sitzung geprüft.
+**Ehrlicher Zwischenstand: Was heute wirklich funktioniert:** `npm test` (Vitest) deckt die reine Logik ab: SLCAN-Parsing, Zuordnung von Anfrage und Antwort, Prüfungen von Firmware-Images und Manifesten, Werkzeuggrenzen, Bestätigungen, die Regeln, die den Simulator vom echten Bus trennen, den Trace-Export und die acht Oberflächensprachen. Die Oberflächen und der Web-Serial-Transport werden gegen eine modellierte Platine getestet. Der Maintainer hat die Seite mit einer echten Platine über einen USB-CAN-Adapter für Verbindung und Messwerte, Werkzeugsteuerung und Firmware-Update benutzt; dieser Versuch deckt weder jedes Panel noch die seither vorgenommenen Änderungen ab, die nur durch diese Tests, die Typprüfung (`npm run lint`) und Code-Durchsicht abgedeckt sind. OLED/Specs-BOM/Thermal IR Inspection sind offen als Sandbox-Tabs gekennzeichnet, ohne jeglichen CAN-Verkehr; auch Control ist eine Sandbox, bis das echte Senden eingeschaltet wird, und steuert dann die echte Platine. Siehe `CHANGELOG.md` für das, was bisher genau ausgeliefert wurde. `npm run test:e2e` öffnet außerdem die gebaute Seite in einem echten Browser (Playwright) gegen eine modellierte Platine: So werden die Offline-Kopie, der Verlauf der thermischen Zähler und die gespeicherte Sitzung geprüft.
 
 ---
 
-> **Stand von Sicherheit (Safety) und Security:** Dieses Ökosystem ist kein zertifiziertes Sicherheitssystem, und es existiert noch keine bestückte URTC-Platine. Der Bootloader der Hauptplatine prüft einen Ed25519-Eintrag des Images (`<image>.imgsig`) gegen eine Tabelle öffentlicher Schlüssel und hält kein Geheimnis, und der Bootloader des Erweiterungs-Slaves prüft ein einfaches SHA-256 und installiert nur ein Image, das die Hauptplatine bestätigt; die Tabelle des offiziellen Builds enthält die öffentlichen Image-Signaturschlüssel der Releases, und ein Bench-Build vertraut einem öffentlichen Entwicklungsschlüssel, sodass jeder ein Image erzeugen kann, das ein solcher Bootloader akzeptiert; an eine echte Platine wurde noch nichts gesendet. Lesen Sie die [Sicherheitsbasis](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/SECURITY_BASELINE.md) und das [Bedrohungsmodell](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/THREAT_MODEL.md), bevor Sie sich bei der Sicherheit einer Person auf eine Aussage in diesem Repository verlassen.
+> **Stand von Sicherheit (Safety) und Security:** Dieses Ökosystem ist kein zertifiziertes Sicherheitssystem. Der Bootloader der Hauptplatine prüft einen Ed25519-Eintrag des Images (`<image>.imgsig`) gegen eine Tabelle öffentlicher Schlüssel und hält kein Geheimnis, und der Bootloader des Erweiterungs-Slaves prüft ein einfaches SHA-256 und installiert nur ein Image, das die Hauptplatine bestätigt; die Tabelle des offiziellen Builds enthält die öffentlichen Image-Signaturschlüssel der Releases, und ein Bench-Build vertraut einem öffentlichen Entwicklungsschlüssel, sodass jeder ein Image erzeugen kann, das ein solcher Bootloader akzeptiert; ein Versuch mit einer echten Platine ist keine Sicherheitsvalidierung. Lesen Sie die [Sicherheitsbasis](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/SECURITY_BASELINE.md) und das [Bedrohungsmodell](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/THREAT_MODEL.md), bevor Sie sich bei der Sicherheit einer Person auf eine Aussage in diesem Repository verlassen.
 
 ## 📋 Auf einen Blick
 
@@ -48,7 +48,7 @@ GPL-3.0-or-later - see LICENSE
 | Tests | 1990 (`npm test`) |
 | Technik | Web Serial API / TypeScript |
 | Ziel | Ein Webbrowser auf dem PC des Benutzers |
-| Auf echter Hardware | Nur simuliert: gegen Emulatoren, Attrappen oder Simulatoren getestet; für diese Version ist kein Lauf auf echter Hardware vermerkt |
+| Auf echter Hardware | Vom Maintainer an einer echten Platine erprobt: Verbindung und Messwerte, Werkzeugsteuerung und Firmware-Update; spätere Änderungen sind nur durch Tests abgedeckt |
 
 **Weiter zu:** [Überblick](#-überblick) · [Architektur](#-architektur) · [Funktionen](#-funktionen) · [Sicherheit](#-sicherheit-und-schutz) · [Schnittstellen](#-schnittstellen) · [Schnellstart](#-schnellstart) · [Tests](#-tests) · [Struktur](#-struktur-des-repositorys) · [Verwandte](#-verwandte-projekte)
 
@@ -71,7 +71,7 @@ GPL-3.0-or-later - see LICENSE
 ## 🎯 Überblick
 
 Ein browserbasierter Begleiter für den **Universal Robot Tool Controller (URTC)** -
-eine React/Vite-Single-Page-App, die mit echter URTC-Hardware (bisher nie mit solcher betrieben) über einen
+eine React/Vite-Single-Page-App, die mit echter URTC-Hardware über einen
 USB-CAN-Adapter mit der [Web Serial API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API)
 spricht, wobei dasselbe SLCAN-Framing und CAN-Protokoll wie bei den beiden
 Desktop-Begleit-Tools verwendet wird, [URTC Flasher](https://github.com/JuanenRac/URTC-FLASHER) und
@@ -87,7 +87,7 @@ Diese App hat zwei Arten von Tabs:
   Bus Protocol Analyzer. Diese tun erst etwas, sobald Sie einen echten
   USB-CAN-Adapter angeschlossen haben (Schaltfläche oben rechts in der
   Kopfzeile); jeder Befehl, den sie senden, und jede Anzeige, die sie zeigen,
-  kommt vom CAN-Bus (dieser Weg wurde nie mit einem echten Adapter oder einer echten Platine betrieben). Dies schließt die **echte
+  kommt vom CAN-Bus (der Maintainer hat diesen Weg mit einem echten Adapter und einer echten Platine benutzt). Dies schließt die **echte
   Wärmebildkamera-Ablesung** ein - das Panel „Thermal Inspection“ von Tester
   Studio (`0x250`/`0x251`/`0x254`/`0x255`) fragt das tatsächliche MLX90640-IR-Array
   des Werkzeugkopfs über CAN ab.
@@ -360,7 +360,7 @@ Jede Datei eines offiziellen Releases hat eine Release-Signatur (`<Datei>.sig`, 
   `candlelight`/`slcan`, oder jeder Adapter, der das standardmäßige serielle
   SLCAN-Protokoll `lawicel` spricht) - dieselbe Adapterklasse, die beide
   Desktop-Tools über ihren eigenen seriellen Transport unterstützen.
-- Der Bus auf **1 Mbit/s** eingestellt (500 kbit/s für frühe Platinen). Beim Verbinden probiert die App nacheinander 1000, 500, 250, 125 kbit/s und die übrigen Standardraten und behält die erste, bei der eine Platine auf eine Versionsabfrage antwortet; die Rate lässt sich noch nicht von Hand wählen, und es lässt sich nicht nur mithören, ohne dass eine Platine antwortet.
+- Der Bus auf **1 Mbit/s** eingestellt (500 kbit/s für frühe Platinen). Beim Verbinden hört die Seite nur mit, ohne etwas zu senden, nacheinander bei 1000, 500, 250, 125 kbit/s und den übrigen Standardraten und behält die erste, bei der sie einen Kopf hört; die Rate lässt sich auch von Hand in der Kopfzeile wählen.
 - **Ein Bus mit gemischten Geschwindigkeiten** wird an seinen Symptomen erkannt, nicht an einer Geschwindigkeit, die die Köpfe angeben (ein Kopf mit anderer Geschwindigkeit ist nicht zu hören): Die Seite beurteilt die Gesundheitsframes (`0x1B8`), die tatsächlich ankommen, und zeigt eine Warnung, wenn die gehörten Köpfe Fehlerzähler oder ein Bus-off melden oder wenn ein als für 500 kbit/s gebaut benannter Kopf am Bus hängt. Die Schwellen werden in diesem Browser unter dem Schlüssel `urtc-web-studio-bus-health` als JSON-Objekt wie der Abschnitt `bus_health` der anderen Werkzeuge gespeichert (`tec_warn`, `rec_warn`, `bus_off_warn`, ganze Zahlen von 1 bis 255, und `legacy_heads`); Unlesbares ergibt die Standardwerte (96, 96, 1). Die Beurteilung ist die TypeScript-Kopie des Python-Moduls von URTC-COMMON und wird an denselben Fällen gemessen. Mit Frames getestet; nichts ist auf einem echten Bus gelaufen.
 - Ein Browser mit Web-Serial-Unterstützung - **Chrome oder Edge**. Firefox und
   Safari implementieren Web Serial nicht und können sich überhaupt nicht
@@ -498,8 +498,6 @@ Die kommentierte Liste jeder Quelldatei, eine Zeile je Datei, steht in [docs/SOU
 
 ## 🗺️ Roadmap und bekannte Grenzen
 
-- Ein reiner Mithörmodus und die manuelle Wahl der Bitrate: Ein Bus, auf dem keine Platine antwortet, lässt sich nicht aufschalten.
-- Das Auslesen des Wärmebilds prüft nicht vorab, ob der Sensor bereit ist, und wiederholt keinen verlorenen Block.
 - Eine Firmware-Datei direkt aus dem GitHub-Release im Browser herunterladen: GitHub liefert Release-Dateien von einem Host ohne CORS-Header aus, der Download kann daher blockiert sein (das mitgelieferte Image oder eine von der Festplatte gewählte Datei mit ihrer `.manifest.json` funktionieren immer).
 
 ## 🌍 Sprachen

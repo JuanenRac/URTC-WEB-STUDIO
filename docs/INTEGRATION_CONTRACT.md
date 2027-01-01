@@ -34,9 +34,12 @@ server API.
 
 - The tool, the fault state and the version shown for the board come only from
   frames received from the bus.
-- The sandbox tabs (Control, OLED, Thermal IR) model a board. They transmit
-  nothing, the frames they log are flagged as simulated, and while a board is
-  connected they produce no simulated answer.
+- The sandbox tabs (OLED, Thermal IR) model a board. They transmit nothing,
+  the frames they log are flagged as simulated, and while a board is connected
+  they produce no simulated answer.
+- The Control tab is a sandbox too until real send is switched on. With it on
+  and a board connected it commands the real tool (a laser, a drill, a heater),
+  after the confirmation of each dangerous action.
 - With a board connected, the predefined messages of the protocol analyzer send
   only plain queries; the others stay simulated.
 - Tester Studio shows a tool panel only for the tool the board itself reported,

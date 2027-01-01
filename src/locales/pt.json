@@ -6,7 +6,10 @@
     "simulator_notice": "Simulador: este separador simula uma placa e não envia nada para o barramento. Ligue um adaptador USB-CAN para trabalhar com a placa real no Tester Studio e no Flasher Studio.",
     "simulator_notice_connected": "Simulador: este separador simula uma placa e não envia nada para o barramento. O que mostra não é o que a placa ligada comunica; use o Tester Studio e o Flasher Studio para a placa real.",
     "loading": "A carregar...",
-    "simulator_notice_real_send": "Simulador, barramento real: este separador modela uma placa, e só o botão que diz enviar para a placa real coloca uma trama no barramento, e só depois de confirmar essa trama."
+    "simulator_notice_real_send": "Simulador, barramento real: este separador modela uma placa, e só o botão que diz enviar para a placa real coloca uma trama no barramento, e só depois de confirmar essa trama.",
+    "tab_error_title": "Não foi possível desenhar esta parte da página",
+    "tab_error_text": "O resto da página e PARAR TUDO continuam a funcionar. Recarregue a página para tentar de novo.",
+    "page_error_text": "A página deixou de funcionar e não consegue enviar nada. A placa corta as saídas pelo seu próprio tempo limite; use a paragem física se algo continuar ligado e depois recarregue."
   },
   "config": {
     "language_en": "English",
@@ -448,7 +451,13 @@
     "image_header_policy_hint": "O que fazer com uma imagem sem cabeçalho no interior. Um cabeçalho presente é sempre verificado e um incorreto é sempre recusado.",
     "image_header_policy_accept": "Aceitar",
     "image_header_policy_warn": "Aceitar com um aviso",
-    "image_header_policy_require": "Exigir cabeçalho"
+    "image_header_policy_require": "Exigir cabeçalho",
+    "err_version_mismatch": "A placa responde como aplicação com a versão {{actual}}, e não {{expected}}: a atualização não foi instalada.",
+    "status_outcome_unknown": "Não é possível saber se a atualização foi instalada.",
+    "log_outcome_unknown": "Não chegou a confirmação final. A placa responde como aplicação com a versão {{version}}, o que não permite saber se é a imagem nova que está a correr: em caso de dúvida, volte a gravar.",
+    "err_update_running": "Já está em curso uma atualização ou uma leitura.",
+    "keep_visible": "Mantenha este separador visível e o computador ativo enquanto durar a transferência. Fechar ou recarregar a página pede confirmação.",
+    "confirm_disconnect_busy": "Há uma transferência de firmware em curso. Desligar interrompe-a, e uma placa que está a ser atualizada fica em modo de atualização até ser atualizada ou desligada e ligada. Desligar mesmo assim?"
   },
   "thermal": {
     "title": "Câmara Térmica Infravermelha MLX90640 de 32x24",
@@ -929,7 +938,10 @@
     "estop_timeout_result": "Silêncio do mestre: em vigor {{running}} ms (0 = inativo), guardado {{stored}} ms (0 = predefinição)",
     "estop_timeout_invalid": "O silêncio tem de ser 0 ou estar entre {{min}} e {{max}} ms: não foi escrito nada",
     "estop_timeout_mismatch": "A cabeça não guardou o silêncio pedido (guardado {{stored}} ms): o seu firmware pode ser mais antigo ou ter recusado o valor",
-    "estop_timeout_unsupported": "A cabeça não responde à consulta do silêncio: o seu firmware pode ser mais antigo"
+    "estop_timeout_unsupported": "A cabeça não responde à consulta do silêncio: o seu firmware pode ser mais antigo",
+    "features_write_confirm": "As funções da placa são substituídas pelas assinaladas e guardadas nela. Desligadas por esta escrita: {{off}}.",
+    "features_changed": "A placa já não indica o que foi lido antes (outra placa ou cabeça?). Nada foi escrito: verifique as caixas e escreva de novo.",
+    "features_query_first": "Escrever fica disponível depois de Consultar ter lido esta placa."
   },
   "selfupdate": {
     "new_available": "Está a ser servida uma versão mais recente do Studio ({{served}}; esta página é a {{built}}). Nada recarrega sozinho: recarregue quando não houver uma gravação nem uma sessão de bancada em curso.",

@@ -109,6 +109,42 @@ describe('a tool panel in a page', () => {
     await waitFor(() => expect(sent[sent.length - 1][1].every((b) => b === 0)).toBe(true));
   });
 
+  it('STOP ALL ends the repetition of a panel: nothing is sent afterwards and Active is unchecked', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const { ctx, sent } = makeCtx();
+    draw(5, ctx);
+    const active = screen.getAllByRole('checkbox').find((c) => c.closest('label')?.textContent?.includes('Active')) as HTMLInputElement;
+    await act(async () => { fireEvent.click(active); });
+    await act(async () => { confirmController.answer(true); });
+    await act(async () => { await vi.advanceTimersByTimeAsync(600); });
+    expect(sent.length).toBeGreaterThan(1);
+    await act(async () => { await runAllSafeOff(); });
+    const after = sent.length;
+    await act(async () => { await vi.advanceTimersByTimeAsync(2000); });
+    expect(sent.length).toBe(after);
+    expect(sent[after - 1][1].every((b) => b === 0)).toBe(true);
+    expect(active.checked).toBe(false);
+  });
+
+  it('a hidden page ends the repetition the same way', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const { ctx, sent } = makeCtx();
+    draw(5, ctx);
+    const active = screen.getAllByRole('checkbox').find((c) => c.closest('label')?.textContent?.includes('Active')) as HTMLInputElement;
+    await act(async () => { fireEvent.click(active); });
+    await act(async () => { confirmController.answer(true); });
+    await act(async () => { await vi.advanceTimersByTimeAsync(600); });
+    const hidden = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+    await act(async () => { document.dispatchEvent(new Event('visibilitychange')); });
+    const after = sent.length;
+    await act(async () => { await vi.advanceTimersByTimeAsync(2000); });
+    expect(sent.length).toBe(after);
+    expect(sent[after - 1][1].every((b) => b === 0)).toBe(true);
+    expect(active.checked).toBe(false);
+    expect(activeSafeOffCount()).toBe(0);
+    hidden.mockRestore();
+  });
+
   it('does not repeat a command that was not confirmed', async () => {
     const { ctx, sent } = makeCtx();
     draw(9, ctx);

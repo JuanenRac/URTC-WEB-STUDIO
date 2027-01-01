@@ -33,11 +33,11 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Point d'honnêteté : ce qui fonctionne réellement aujourd'hui :** `npm test` (Vitest) couvre la logique pure : l'analyse SLCAN, l'appariement requête/réponse, les contrôles d'image de firmware et de manifeste, les limites des outils, les confirmations, les règles qui séparent le simulateur du vrai bus, l'export de traces et les huit langues de l'interface. Les écrans et le transport Web Serial lui-même n'ont pas de tests unitaires (les contrôles de bout en bout à la fin de ce paragraphe les pilotent face à une carte modélisée), et rien de tout cela n'a tourné contre une vraie carte URTC dans cet environnement (pas d'adaptateur USB-CAN ici pour le tester) : Flasher Studio, Tester Studio et l'Analyseur de Protocole CAN Bus sont du vrai code vérifié uniquement par ces tests, la vérification de types (`npm run lint`) et la relecture du code. Control/OLED/Specs-BOM/Thermal IR Inspection sont des onglets bac à sable ouvertement déclarés comme tels, sans aucun trafic CAN. Voir `CHANGELOG.md` pour savoir exactement ce qui a été livré jusqu'à présent. `npm run test:e2e` ouvre en plus la page compilée dans un vrai navigateur (Playwright) face à une carte modélisée : c'est ainsi que sont vérifiés la copie hors ligne, l'historique des compteurs thermiques et la session enregistrée.
+**Point d'honnêteté : ce qui fonctionne réellement aujourd'hui :** `npm test` (Vitest) couvre la logique pure : l'analyse SLCAN, l'appariement requête/réponse, les contrôles d'image de firmware et de manifeste, les limites des outils, les confirmations, les règles qui séparent le simulateur du vrai bus, l'export de traces et les huit langues de l'interface. Les écrans et le transport Web Serial sont testés face à une carte modélisée. Le mainteneur a utilisé la page avec une vraie carte via un adaptateur USB-CAN pour la connexion et les lectures, le contrôle des outils et la mise à jour du firmware ; cet essai ne couvre ni tous les panneaux ni les changements faits depuis, couverts uniquement par ces tests, la vérification de types (`npm run lint`) et la relecture du code. OLED/Specs-BOM/Thermal IR Inspection sont des onglets bac à sable ouvertement déclarés comme tels, sans aucun trafic CAN ; Control l'est aussi tant que l'envoi réel n'est pas activé, et commande alors la vraie carte. Voir `CHANGELOG.md` pour savoir exactement ce qui a été livré jusqu'à présent. `npm run test:e2e` ouvre en plus la page compilée dans un vrai navigateur (Playwright) face à une carte modélisée : c'est ainsi que sont vérifiés la copie hors ligne, l'historique des compteurs thermiques et la session enregistrée.
 
 ---
 
-> **État de la sûreté et de la cybersécurité :** cet écosystème n'est pas un système de sécurité certifié et aucune carte URTC assemblée n'existe encore. Le bootloader de la carte principale vérifie un enregistrement Ed25519 de l'image (`<image>.imgsig`) par rapport à une table de clés publiques et ne détient aucun secret, et celui de l'esclave d'extension contrôle un simple SHA-256 et n'installe qu'une image que la carte principale confirme ; la table de la compilation officielle contient les clés publiques de signature d'images des versions, et une compilation de banc fait confiance à une clé publique de développement, si bien que n'importe qui peut produire une image qu'un tel bootloader accepte ; rien n'a été transmis à une carte réelle. Lisez la [base de sécurité](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/SECURITY_BASELINE.md) et le [modèle de menaces](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/THREAT_MODEL.md) avant de vous fier à une affirmation de ce dépôt quant à la sécurité d'une personne.
+> **État de la sûreté et de la cybersécurité :** cet écosystème n'est pas un système de sécurité certifié. Le bootloader de la carte principale vérifie un enregistrement Ed25519 de l'image (`<image>.imgsig`) par rapport à une table de clés publiques et ne détient aucun secret, et celui de l'esclave d'extension contrôle un simple SHA-256 et n'installe qu'une image que la carte principale confirme ; la table de la compilation officielle contient les clés publiques de signature d'images des versions, et une compilation de banc fait confiance à une clé publique de développement, si bien que n'importe qui peut produire une image qu'un tel bootloader accepte ; un essai avec une vraie carte n'est pas une validation de sécurité. Lisez la [base de sécurité](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/SECURITY_BASELINE.md) et le [modèle de menaces](https://github.com/JuanenRac/URTC-DOCS/blob/main/docs/THREAT_MODEL.md) avant de vous fier à une affirmation de ce dépôt quant à la sécurité d'une personne.
 
 ## 📋 En un coup d'œil
 
@@ -48,7 +48,7 @@ GPL-3.0-or-later - see LICENSE
 | Tests | 1990 (`npm test`) |
 | Technologie | Web Serial API / TypeScript |
 | Cible | Un navigateur web sur le PC de l'utilisateur |
-| Sur matériel réel | Simulé seulement : testé avec des émulateurs, des doubles de test ou des simulateurs ; aucune exécution sur du matériel réel n'est consignée pour cette version |
+| Sur matériel réel | Essayé sur une vraie carte par le mainteneur : connexion et lectures, contrôle des outils et mise à jour du firmware ; les changements ultérieurs ne sont couverts que par des tests |
 
 **Aller à :** [Présentation](#-présentation) · [Architecture](#-architecture) · [Fonctionnalités](#-fonctionnalités) · [Sécurité](#-sécurité-et-protection) · [Interfaces](#-interfaces) · [Démarrage rapide](#-démarrage-rapide) · [Tests](#-tests) · [Structure](#-structure-du-dépôt) · [Liés](#-projets-liés)
 
@@ -71,7 +71,7 @@ GPL-3.0-or-later - see LICENSE
 ## 🎯 Présentation
 
 Un compagnon basé sur navigateur pour l'**Universal Robot Tool Controller (URTC)** -
-une app monopage React/Vite qui est conçue pour parler à du matériel URTC réel (elle n'en a jamais piloté) via un adaptateur
+une app monopage React/Vite qui est conçue pour parler à du matériel URTC réel via un adaptateur
 USB-CAN grâce à la [Web Serial API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API),
 utilisant le même format de trames SLCAN et le même protocole CAN que les deux outils
 compagnons de bureau, [URTC Flasher](https://github.com/JuanenRac/URTC-FLASHER) et
@@ -86,7 +86,7 @@ Cette app a deux types d'onglets :
 - **Onglets réels, pilotés par le matériel** - Flasher Studio, Tester Studio, et le
   CAN Bus Protocol Analyzer. Ceux-ci ne font quelque chose qu'une fois que vous
   avez connecté un vrai adaptateur USB-CAN (bouton en haut à droite de l'en-tête) ;
-  chaque commande qu'ils envoient et chaque lecture qu'ils affichent provient du bus CAN (ce chemin n'a jamais été exécuté avec un vrai adaptateur ni une vraie carte). Cela inclut la **lecture réelle de la caméra thermique** - le panneau
+  chaque commande qu'ils envoient et chaque lecture qu'ils affichent provient du bus CAN (le mainteneur a utilisé ce chemin avec un vrai adaptateur et une vraie carte). Cela inclut la **lecture réelle de la caméra thermique** - le panneau
   « Thermal Inspection » de Tester Studio (`0x250`/`0x251`/`0x254`/`0x255`) interroge
   la matrice IR MLX90640 réelle de la tête d'outil via CAN.
 - **Onglets bac à sable hors ligne** - Control (catalogue d'outils), OLED, Specs/BOM,
@@ -356,7 +356,7 @@ Chaque fichier d'une release officielle a une signature de release (`<fichier>.s
   exécutant `candlelight`/`slcan`, ou tout adaptateur parlant le protocole série
   SLCAN `lawicel` standard) - la même classe d'adaptateur que les deux outils de
   bureau supportent via leur propre transport Série.
-- Le bus réglé à **1 Mbit/s** (500 kbit/s pour les premières cartes). À la connexion, l'app essaie tour à tour 1000, 500, 250, 125 kbit/s et les autres débits standard, et garde le premier auquel une carte répond à une requête de version ; on ne peut pas encore choisir le débit à la main ni écouter sans qu'une carte réponde.
+- Le bus réglé à **1 Mbit/s** (500 kbit/s pour les premières cartes). À la connexion, la page ne fait qu'écouter, sans rien envoyer, tour à tour à 1000, 500, 250, 125 kbit/s et aux autres débits standard, et garde le premier auquel elle entend une tête ; le débit peut aussi être choisi à la main dans l'en-tête.
 - **Un bus qui mélange les vitesses** est reconnu à ses symptômes, et non à une vitesse que les têtes déclareraient (une tête à une autre vitesse ne s'entend pas) : la page juge les trames de santé (`0x1B8`) qui arrivent réellement et affiche un avertissement quand les têtes entendues signalent des compteurs d'erreurs ou un bus-off, ou quand une tête désignée comme prévue pour 500 kbit/s est sur le bus. Les seuils sont conservés dans ce navigateur sous la clé `urtc-web-studio-bus-health`, comme un objet JSON semblable à la section `bus_health` des autres outils (`tec_warn`, `rec_warn`, `bus_off_warn`, entiers de 1 à 255, et `legacy_heads`) ; ce qui est illisible donne les valeurs par défaut (96, 96, 1). Le jugement est la copie TypeScript du module Python d'URTC-COMMON et est tenu aux mêmes cas. Testé avec des trames ; rien n'a tourné sur un vrai bus.
 - Un navigateur avec support Web Serial - **Chrome ou Edge**. Firefox et Safari
   n'implémentent pas Web Serial et ne pourront pas se connecter du tout.
@@ -489,8 +489,6 @@ La liste annotée de chaque fichier source, une ligne par fichier, est dans [doc
 
 ## 🗺️ Feuille de route et limites connues
 
-- Un mode écoute seule et le choix du débit à la main : on ne peut pas rejoindre un bus sur lequel aucune carte ne répond.
-- La lecture de l'image thermique ne vérifie pas d'abord que le capteur est prêt et ne réessaie pas un bloc perdu.
 - Télécharger un fichier de firmware directement depuis la release GitHub dans le navigateur : GitHub sert les fichiers d'une release depuis un hôte sans en-têtes CORS, le téléchargement peut donc être bloqué (l'image incluse, ou un fichier choisi sur le disque avec son `.manifest.json`, fonctionnent toujours).
 
 ## 🌍 Langues

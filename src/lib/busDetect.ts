@@ -9,6 +9,7 @@
 import { BITRATE_TRY_ORDER } from './busRate';
 import { CAN_ID_HEALTH_PROFILE } from './busHealth';
 import { CAN_ID_HEALTH_INFO } from './healthInfo';
+import { CAN_ID_HEARTBEAT, CAN_ID_STATUS } from './generated/urtcCanIds';
 
 export interface BusRate { label: string; code: string }
 
@@ -24,9 +25,12 @@ export interface BusDetectIo {
   listen(identifiers: readonly number[], milliseconds: number): Promise<boolean>;
 }
 
-/** The identifiers that only a head of this family sends on its own (health and identity) or in answer to the version question. */
+/**
+ * The identifiers that only a head of this family sends on its own (health and identity; the heartbeat and the status of a head in
+ * its bootloader, which is the one that may need recovering) or in answer to the version question.
+ */
 export function passiveIdentifiers(versionResponse: number, bootloaderVersionResponse: number): number[] {
-  return [CAN_ID_HEALTH_PROFILE, CAN_ID_HEALTH_INFO, versionResponse, bootloaderVersionResponse];
+  return [CAN_ID_HEALTH_PROFILE, CAN_ID_HEALTH_INFO, CAN_ID_HEARTBEAT, CAN_ID_STATUS, versionResponse, bootloaderVersionResponse];
 }
 
 export interface DetectOptions {
