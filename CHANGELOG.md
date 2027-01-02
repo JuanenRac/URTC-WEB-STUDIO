@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A reading that stops arriving says so:** after 3 s without frames the value of a tool panel is dimmed and marked with the seconds of silence.
+- **Usable on a narrow screen and with the keyboard:** below 640 px the menu is a bar at the bottom; the open tab is marked, tool cards answer to Enter and the space bar, field labels belong to their controls and the focus stays inside a confirmation.
+- With a board connected the simulated firmware version is no longer shown next to the logo, and the CAN analyzer shows the speed of the bus in use.
+- The cancelled update and the reasons a frame is refused are shown in the language of the page.
+- Tests that could end green without checking now check; the copy of the shared CAN vectors is current.
+- The local build check runs the tests with the coverage floor, as the CI does (`tools/build_test.py --e2e` adds the browser tests); the shared tools are current.
 - - The shared code and texts copied from URTC-COMMON are up to date with its latest changes.
 
 ### Fixed

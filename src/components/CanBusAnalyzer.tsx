@@ -14,6 +14,7 @@ interface CanBusAnalyzerProps {
   onClearLog: () => void;
   onTriggerPreset: (presetName: string) => void;
   replay: TraceReplay;
+  busRate?: string;
 }
 
 // A row never changes once logged (the frames are immutable and keyed by their sequence number), so the
@@ -50,7 +51,7 @@ export const CanBusAnalyzer: React.FC<CanBusAnalyzerProps> = ({
   onSendCustomFrame,
   onClearLog,
   onTriggerPreset,
-  replay
+  replay, busRate
 }) => {
   const { t } = useTranslation();
   const [customId, setCustomId] = useState<string>('0x100');
@@ -188,7 +189,7 @@ export const CanBusAnalyzer: React.FC<CanBusAnalyzerProps> = ({
         <div className="px-5 py-3 border-b border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
           <span>{t('canbus.stream_title', 'REAL-TIME CAN FRAME STREAM ({{count}} FRAMES)', { count: canFrames.length })}</span>
           <span className="text-emerald-400 flex items-center gap-1">
-            <ShieldCheck className="w-3.5 h-3.5" /> {t('canbus.mbps_active', '1 Mbit/s')}
+            <ShieldCheck className="w-3.5 h-3.5" /> {busRate ?? t('canbus.mbps_active', '1 Mbit/s')}
           </span>
         </div>
 

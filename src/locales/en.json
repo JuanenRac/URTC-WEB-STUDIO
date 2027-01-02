@@ -461,7 +461,8 @@
     "log_outcome_unknown": "No final confirmation was received. The board answers as application with version {{version}}, which does not tell whether the new image is the one running: flash again if in doubt.",
     "err_update_running": "An update or a readback is already running.",
     "keep_visible": "Keep this tab visible and the computer awake while the transfer runs. Closing or reloading the page asks for confirmation.",
-    "confirm_disconnect_busy": "A firmware transfer is running. Disconnecting stops it, and a board that is being updated stays in update mode until it is updated or powered off and on. Disconnect anyway?"
+    "confirm_disconnect_busy": "A firmware transfer is running. Disconnecting stops it, and a board that is being updated stays in update mode until it is updated or powered off and on. Disconnect anyway?",
+    "err_cancelled": "Cancelled by user"
   },
   "thermal": {
     "title": "MLX90640 32x24 Thermal Infrared Camera Array",
@@ -737,7 +738,8 @@
     "read_thermal_image": "Read Thermal Image",
     "no_handler_notice": "No CAN handler for this tool - its actuator/sensor lives on the robot mainboard, not this board.",
     "setpoint_0_445": "Setpoint (0-445 C)",
-    "thermal_read_failed": "Reading the thermal image failed: {{message}}"
+    "thermal_read_failed": "Reading the thermal image failed: {{message}}",
+    "stale": "no data for {{seconds}} s"
   },
   "hooks": {
     "web_serial_unsupported": "Web Serial API is not supported in this browser. Please use Chrome or Edge.",
@@ -750,7 +752,10 @@
     "send_failed": "CAN send failed ({{description}}): {{message}}",
     "writer_unavailable": "Serial port writer is not available (port disconnected).",
     "invalid_frame": "Refusing malformed CAN frame: {{reason}}",
-    "not_connected": "Not connected to a USB-CAN adapter."
+    "not_connected": "Not connected to a USB-CAN adapter.",
+    "invalid_id": "identifier must be an integer from 0x000 to 0x7FF",
+    "invalid_length": "payload cannot exceed 8 bytes",
+    "invalid_byte": "every payload value must be an integer from 0x00 to 0xFF"
   },
   "confirm": {
     "title_caution": "Please confirm",

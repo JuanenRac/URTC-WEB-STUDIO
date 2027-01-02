@@ -461,7 +461,8 @@
     "log_outcome_unknown": "最終確認が届きませんでした。ボードはアプリケーションとしてバージョン {{version}} を返していますが、新しいイメージが動作しているかは分かりません。不明な場合はもう一度書き込んでください。",
     "err_update_running": "更新または読み出しはすでに実行中です。",
     "keep_visible": "転送中はこのタブを表示したままにし、コンピューターをスリープさせないでください。ページを閉じる・再読み込みする前に確認が表示されます。",
-    "confirm_disconnect_busy": "ファームウェアの転送中です。切断すると中止され、更新中のボードは、更新するか電源を入れ直すまで更新モードのままになります。それでも切断しますか？"
+    "confirm_disconnect_busy": "ファームウェアの転送中です。切断すると中止され、更新中のボードは、更新するか電源を入れ直すまで更新モードのままになります。それでも切断しますか？",
+    "err_cancelled": "ユーザーが中止しました"
   },
   "thermal": {
     "title": "MLX90640 32x24 サーマル赤外線カメラアレイ",
@@ -737,7 +738,8 @@
     "read_thermal_image": "サーマル画像を読み取り",
     "no_handler_notice": "このツールには対応する CAN ハンドラーがありません——そのアクチュエーター/センサーは本ボードではなく、ロボットのメインボード上にあります。",
     "setpoint_0_445": "設定値（0-445 C）",
-    "thermal_read_failed": "サーマル画像の読み取りに失敗しました：{{message}}"
+    "thermal_read_failed": "サーマル画像の読み取りに失敗しました：{{message}}",
+    "stale": "{{seconds}} 秒間データなし"
   },
   "hooks": {
     "web_serial_unsupported": "このブラウザーは Web Serial API をサポートしていません。Chrome または Edge を使用してください。",
@@ -750,7 +752,10 @@
     "send_failed": "CAN 送信に失敗しました（{{description}}）：{{message}}",
     "writer_unavailable": "シリアルポートライターが利用できません（ポートが切断されています）。",
     "invalid_frame": "不正な CAN フレームを拒否しました：{{reason}}",
-    "not_connected": "USB-CAN アダプターに接続されていません。"
+    "not_connected": "USB-CAN アダプターに接続されていません。",
+    "invalid_id": "識別子は 0x000 から 0x7FF の整数である必要があります",
+    "invalid_length": "データは 8 バイトを超えられません",
+    "invalid_byte": "データの各値は 0x00 から 0xFF の整数である必要があります"
   },
   "confirm": {
     "title_caution": "確認してください",

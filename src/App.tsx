@@ -1244,6 +1244,7 @@ export default function App() {
             onClearLog={() => setCanFrames([])}
             onTriggerPreset={handleTriggerPreset}
             replay={traceReplay}
+            busRate={serialCan.isConnected ? /\(([^)]*bit\/s)\)/.exec(serialCan.portName)?.[1] : undefined}
           />
           </Suspense>
         )}

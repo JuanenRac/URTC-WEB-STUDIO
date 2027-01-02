@@ -461,7 +461,8 @@
     "log_outcome_unknown": "No ha llegado la confirmación final. La placa responde como aplicación con la versión {{version}}, y eso no permite saber si está funcionando la imagen nueva: si dudas, vuelve a grabar.",
     "err_update_running": "Ya hay una actualización o una lectura en marcha.",
     "keep_visible": "Mantén esta pestaña visible y el equipo despierto mientras dura la transferencia. Cerrar o recargar la página pide confirmación.",
-    "confirm_disconnect_busy": "Hay una transferencia de firmware en marcha. Desconectar la detiene, y una placa que se está actualizando se queda en modo actualización hasta que se actualice o se apague y encienda. ¿Desconectar igualmente?"
+    "confirm_disconnect_busy": "Hay una transferencia de firmware en marcha. Desconectar la detiene, y una placa que se está actualizando se queda en modo actualización hasta que se actualice o se apague y encienda. ¿Desconectar igualmente?",
+    "err_cancelled": "Cancelado por el usuario"
   },
   "thermal": {
     "title": "Cámara Térmica Infrarroja MLX90640 de 32x24",
@@ -737,7 +738,8 @@
     "read_thermal_image": "Leer Imagen Térmica",
     "no_handler_notice": "No hay manejador CAN para esta herramienta - su actuador/sensor vive en la placa principal del robot, no en esta placa.",
     "setpoint_0_445": "Consigna (0-445 C)",
-    "thermal_read_failed": "Falló la lectura de la imagen térmica: {{message}}"
+    "thermal_read_failed": "Falló la lectura de la imagen térmica: {{message}}",
+    "stale": "sin datos desde hace {{seconds}} s"
   },
   "hooks": {
     "web_serial_unsupported": "La API Web Serial no es compatible con este navegador. Usa Chrome o Edge.",
@@ -750,7 +752,10 @@
     "send_failed": "Fallo al enviar trama CAN ({{description}}): {{message}}",
     "writer_unavailable": "El escritor del puerto serie no está disponible (puerto desconectado).",
     "invalid_frame": "Se rechaza una trama CAN no válida: {{reason}}",
-    "not_connected": "No hay conexión con un adaptador USB-CAN."
+    "not_connected": "No hay conexión con un adaptador USB-CAN.",
+    "invalid_id": "el identificador debe ser un entero de 0x000 a 0x7FF",
+    "invalid_length": "los datos no pueden superar 8 bytes",
+    "invalid_byte": "cada valor de los datos debe ser un entero de 0x00 a 0xFF"
   },
   "confirm": {
     "title_caution": "Confirma la acción",

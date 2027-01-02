@@ -461,7 +461,8 @@
     "log_outcome_unknown": "Non è arrivata la conferma finale. La scheda risponde come applicazione con la versione {{version}}, il che non dice se è in esecuzione la nuova immagine: in caso di dubbio, ripeti la programmazione.",
     "err_update_running": "È già in corso un aggiornamento o una rilettura.",
     "keep_visible": "Tieni questa scheda visibile e il computer attivo durante il trasferimento. La chiusura o il ricaricamento della pagina chiede conferma.",
-    "confirm_disconnect_busy": "È in corso un trasferimento del firmware. La disconnessione lo interrompe e una scheda in aggiornamento resta in modalità aggiornamento finché non viene aggiornata o spenta e riaccesa. Disconnettere comunque?"
+    "confirm_disconnect_busy": "È in corso un trasferimento del firmware. La disconnessione lo interrompe e una scheda in aggiornamento resta in modalità aggiornamento finché non viene aggiornata o spenta e riaccesa. Disconnettere comunque?",
+    "err_cancelled": "Annullato dall'utente"
   },
   "thermal": {
     "title": "Termocamera Infrarossa MLX90640 32x24",
@@ -737,7 +738,8 @@
     "read_thermal_image": "Leggi Immagine Termica",
     "no_handler_notice": "Nessun gestore CAN per questo utensile - il suo attuatore/sensore si trova sulla scheda principale del robot, non su questa scheda.",
     "setpoint_0_445": "Setpoint (0-445 C)",
-    "thermal_read_failed": "Lettura dell'immagine termica non riuscita: {{message}}"
+    "thermal_read_failed": "Lettura dell'immagine termica non riuscita: {{message}}",
+    "stale": "nessun dato da {{seconds}} s"
   },
   "hooks": {
     "web_serial_unsupported": "L'API Web Serial non è supportata in questo browser. Usa Chrome o Edge.",
@@ -750,7 +752,10 @@
     "send_failed": "Invio del frame CAN non riuscito ({{description}}): {{message}}",
     "writer_unavailable": "Il writer della porta seriale non è disponibile (porta disconnessa).",
     "invalid_frame": "Frame CAN non valido rifiutato: {{reason}}",
-    "not_connected": "Nessun adattatore USB-CAN connesso."
+    "not_connected": "Nessun adattatore USB-CAN connesso.",
+    "invalid_id": "l'identificatore deve essere un intero da 0x000 a 0x7FF",
+    "invalid_length": "i dati non possono superare 8 byte",
+    "invalid_byte": "ogni valore dei dati deve essere un intero da 0x00 a 0xFF"
   },
   "confirm": {
     "title_caution": "Conferma richiesta",

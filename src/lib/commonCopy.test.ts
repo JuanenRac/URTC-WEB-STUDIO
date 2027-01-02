@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -26,8 +27,7 @@ describe("the copies of URTC-COMMON", () => {
     });
   }
 
-  it("have not fallen behind the shared repository", () => {
-    if (!existsSync(common)) return;
+  it.skipIf(!existsSync(common))("have not fallen behind the shared repository", () => {
     expect(digest(join(__dirname, "generated", "urtcCanIds.ts"))).toBe(digest(join(common, "generated", "urtcCanIds.ts")));
     expect(digest(join(__dirname, "canConformance.vectors.json"))).toBe(digest(join(common, "conformance", "can_vectors.json")));
   });

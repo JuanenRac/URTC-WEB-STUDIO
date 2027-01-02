@@ -558,7 +558,7 @@ covers:
 
 2. The documentation (this README and its own translations -
    `README_spa.md`, `README_ita.md`, `README_fra.md`, `README_deu.md`,
-   `README_zho.md`, `README_jpn.md`) is
+   `README_zho.md`, `README_jpn.md`, `README_por.md`) is
    available under **Creative Commons Attribution-ShareAlike 4.0
    International (CC BY-SA 4.0)**. Full text at
    https://creativecommons.org/licenses/by-sa/4.0/.

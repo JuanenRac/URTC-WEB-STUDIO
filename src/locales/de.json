@@ -461,7 +461,8 @@
     "log_outcome_unknown": "Es kam keine abschließende Bestätigung. Die Platine antwortet als Anwendung mit Version {{version}}; daraus lässt sich nicht erkennen, ob das neue Image läuft: Im Zweifel erneut flashen.",
     "err_update_running": "Ein Update oder ein Auslesen läuft bereits.",
     "keep_visible": "Lassen Sie diesen Tab sichtbar und den Rechner wach, solange die Übertragung läuft. Schließen oder Neuladen der Seite fragt nach.",
-    "confirm_disconnect_busy": "Eine Firmware-Übertragung läuft. Trennen bricht sie ab, und eine Platine, die gerade aktualisiert wird, bleibt im Update-Modus, bis sie aktualisiert oder aus- und eingeschaltet wird. Trotzdem trennen?"
+    "confirm_disconnect_busy": "Eine Firmware-Übertragung läuft. Trennen bricht sie ab, und eine Platine, die gerade aktualisiert wird, bleibt im Update-Modus, bis sie aktualisiert oder aus- und eingeschaltet wird. Trotzdem trennen?",
+    "err_cancelled": "Vom Benutzer abgebrochen"
   },
   "thermal": {
     "title": "MLX90640-Wärmebildkamera 32x24",
@@ -737,7 +738,8 @@
     "read_thermal_image": "Wärmebild lesen",
     "no_handler_notice": "Kein CAN-Handler für dieses Werkzeug - sein Aktuator/Sensor befindet sich auf der Roboter-Hauptplatine, nicht auf dieser Platine.",
     "setpoint_0_445": "Sollwert (0-445 C)",
-    "thermal_read_failed": "Das Auslesen des Wärmebilds ist fehlgeschlagen: {{message}}"
+    "thermal_read_failed": "Das Auslesen des Wärmebilds ist fehlgeschlagen: {{message}}",
+    "stale": "keine Daten seit {{seconds}} s"
   },
   "hooks": {
     "web_serial_unsupported": "Die Web-Serial-API wird von diesem Browser nicht unterstützt. Bitte Chrome oder Edge verwenden.",
@@ -750,7 +752,10 @@
     "send_failed": "Senden des CAN-Frames fehlgeschlagen ({{description}}): {{message}}",
     "writer_unavailable": "Der Serial-Port-Writer ist nicht verfügbar (Port getrennt).",
     "invalid_frame": "Ungültiger CAN-Frame wird abgelehnt: {{reason}}",
-    "not_connected": "Nicht mit einem USB-CAN-Adapter verbunden."
+    "not_connected": "Nicht mit einem USB-CAN-Adapter verbunden.",
+    "invalid_id": "die Kennung muss eine ganze Zahl von 0x000 bis 0x7FF sein",
+    "invalid_length": "die Nutzdaten dürfen 8 Byte nicht überschreiten",
+    "invalid_byte": "jeder Datenwert muss eine ganze Zahl von 0x00 bis 0xFF sein"
   },
   "confirm": {
     "title_caution": "Bitte bestätigen",

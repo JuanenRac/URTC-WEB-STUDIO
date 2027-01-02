@@ -58,16 +58,33 @@ const ControlView: React.FC<{ control: UrtcPanelControl; value: PanelValue; onCh
   );
 };
 
+// a board that stops sending must not leave its last value looking current
+export const STALE_READING_MS = 3000;
+
 const ReadingView: React.FC<{ ctx: ToolCtx; reading: UrtcPanelReading; t: TFn }> = ({ ctx, reading, t }) => {
   const [state, setState] = useState<{ value: number | null; seen: string | null }>({ value: null, seen: null });
-  useEffect(() => ctx.subscribe(reading.canId, (f) => setState((prev) => readingStep(reading, f, prev))),
-    [ctx, reading.canId, reading.offset, reading.width, reading.format, reading.match]);
+  const heard = useRef<number | null>(null);
+  const [silentSeconds, setSilentSeconds] = useState(0);
+  useEffect(() => ctx.subscribe(reading.canId, (f) => {
+    heard.current = Date.now();
+    setSilentSeconds(0);
+    setState((prev) => readingStep(reading, f, prev));
+  }), [ctx, reading.canId, reading.offset, reading.width, reading.format, reading.match]);
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const silent = heard.current === null ? 0 : Date.now() - heard.current;
+      setSilentSeconds(silent >= STALE_READING_MS ? Math.floor(silent / 1000) : 0);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
   const { value } = state;
+  const stale = value !== null && silentSeconds > 0;
   const shown = readingShown(reading, value, state.seen, t('testertool.yes', 'YES'), t('testertool.no', 'no'));
   const tone = shown.tone === 'on' ? 'text-emerald-400' : shown.tone === 'off' ? 'text-slate-500' : 'text-slate-200';
   return (
     <div data-testid={`reading-${reading.id}`}>
-      {panelText(t, reading.label)} <span className={`font-mono ${tone}`}>{shown.text}</span>
+      {panelText(t, reading.label)} <span className={`font-mono ${tone} ${stale ? 'opacity-40' : ''}`}>{shown.text}</span>
+      {stale && <span role="status" className="ml-2 text-[10px] text-amber-400">{t('testertool.stale', 'no data for {{seconds}} s', { seconds: silentSeconds })}</span>}
       {reading.graph_max ? <LiveGraph value={value} yMax={reading.graph_max} /> : null}
     </div>
   );

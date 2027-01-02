@@ -126,7 +126,15 @@ export const ToolCatalog: React.FC<ToolCatalogProps> = ({
               return (
                 <div
                   key={tool.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={isSelected}
                   onClick={() => onSelectTool(tool.id)}
+                  onKeyDown={(e) => {
+                    if (e.target !== e.currentTarget || (e.key !== 'Enter' && e.key !== ' ')) return;
+                    e.preventDefault();
+                    onSelectTool(tool.id);
+                  }}
                   className={`p-3 rounded-lg border cursor-pointer transition-all relative ${
                     isSelected
                       ? 'bg-amber-500/10 border-amber-500/50 text-slate-100 shadow-sm shadow-amber-500/10'

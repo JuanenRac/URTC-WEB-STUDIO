@@ -461,7 +461,8 @@
     "log_outcome_unknown": "Aucune confirmation finale n'a été reçue. La carte répond en tant qu'application avec la version {{version}}, ce qui ne dit pas si la nouvelle image est celle qui tourne : en cas de doute, flashez à nouveau.",
     "err_update_running": "Une mise à jour ou une relecture est déjà en cours.",
     "keep_visible": "Gardez cet onglet visible et l'ordinateur éveillé pendant le transfert. Fermer ou recharger la page demande une confirmation.",
-    "confirm_disconnect_busy": "Un transfert de firmware est en cours. La déconnexion l'arrête, et une carte en cours de mise à jour reste en mode mise à jour jusqu'à ce qu'elle soit mise à jour ou éteinte puis rallumée. Déconnecter quand même ?"
+    "confirm_disconnect_busy": "Un transfert de firmware est en cours. La déconnexion l'arrête, et une carte en cours de mise à jour reste en mode mise à jour jusqu'à ce qu'elle soit mise à jour ou éteinte puis rallumée. Déconnecter quand même ?",
+    "err_cancelled": "Annulé par l'utilisateur"
   },
   "thermal": {
     "title": "Caméra Thermique Infrarouge MLX90640 32x24",
@@ -737,7 +738,8 @@
     "read_thermal_image": "Lire l'Image Thermique",
     "no_handler_notice": "Aucun gestionnaire CAN pour cet outil - son actionneur/capteur se trouve sur la carte principale du robot, pas sur cette carte.",
     "setpoint_0_445": "Consigne (0-445 C)",
-    "thermal_read_failed": "La lecture de l'image thermique a échoué : {{message}}"
+    "thermal_read_failed": "La lecture de l'image thermique a échoué : {{message}}",
+    "stale": "aucune donnée depuis {{seconds}} s"
   },
   "hooks": {
     "web_serial_unsupported": "L'API Web Serial n'est pas prise en charge par ce navigateur. Veuillez utiliser Chrome ou Edge.",
@@ -750,7 +752,10 @@
     "send_failed": "Échec de l'envoi de la trame CAN ({{description}}) : {{message}}",
     "writer_unavailable": "L'écrivain du port série n'est pas disponible (port déconnecté).",
     "invalid_frame": "Trame CAN non valide rejetée : {{reason}}",
-    "not_connected": "Aucun adaptateur USB-CAN connecté."
+    "not_connected": "Aucun adaptateur USB-CAN connecté.",
+    "invalid_id": "l'identifiant doit être un entier de 0x000 à 0x7FF",
+    "invalid_length": "les données ne peuvent pas dépasser 8 octets",
+    "invalid_byte": "chaque valeur des données doit être un entier de 0x00 à 0xFF"
   },
   "confirm": {
     "title_caution": "Veuillez confirmer",

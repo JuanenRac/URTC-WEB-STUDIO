@@ -72,11 +72,10 @@ describe("the chart of a record", () => {
   });
 
   it("has no trigger line for a record with no error flag, and copes with one sample", () => {
-    const calm = parseBlackBox(hex(BB.valid[0].hex));
-    if (triggerIndex(calm) === null) expect(blackBoxChart(calm, 400, 160).triggerX).toBeNull();
     const single = { version: 2, sampleCount: 1, writeIndex: 1, samples: [{ tickMs: 5, toolId: 0, currentTemperature: 25, targetTemperature: 0, flags: 0 }] };
     const chart = blackBoxChart(single, 400, 160);
     expect(chart.spanMs).toBe(0);
+    expect(chart.triggerX).toBeNull();   // no error flag, no trigger line
     expect(chart.current.startsWith("8.0,")).toBe(true);
     expect(blackBoxChart({ version: 2, sampleCount: 0, writeIndex: 0, samples: [] }, 400, 160).current).toBe("");
   });

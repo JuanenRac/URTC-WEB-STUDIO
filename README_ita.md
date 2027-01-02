@@ -568,7 +568,7 @@ disponibili sotto licenze diverse - ciascuna adatta a ciò che effettivamente co
 
 2. La documentazione (questo README e le proprie traduzioni - `README_spa.md`,
    `README_ita.md`, `README_fra.md`, `README_deu.md`, `README_zho.md`,
-   `README_jpn.md`) è disponibile sotto
+   `README_jpn.md`, `README_por.md`) è disponibile sotto
    **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**.
    Testo completo su https://creativecommons.org/licenses/by-sa/4.0/.
 

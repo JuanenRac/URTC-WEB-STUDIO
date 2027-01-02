@@ -68,7 +68,8 @@ describe("sync-firmware from a local folder", () => {
     const src = temp();
     cpSync(bundled, src, { recursive: true });
     withoutHmac(src);
-    if (existsSync(record(src))) expect(() => sync.checkFolder(src, { allowUnsigned: true })).not.toThrow();
+    expect(existsSync(record(src))).toBe(true);
+    expect(() => sync.checkFolder(src, { allowUnsigned: true })).not.toThrow();
   });
 
   it("refuses an application manifest with neither hmac_sha256 nor a .imgsig record", () => {
@@ -83,7 +84,7 @@ describe("sync-firmware from a local folder", () => {
     const src = temp();
     cpSync(bundled, src, { recursive: true });
     withoutHmac(src);
-    if (!existsSync(record(src))) return;
+    expect(existsSync(record(src))).toBe(true);
     writeFileSync(record(src), "zz".repeat(76));
     expect(() => sync.checkFolder(src, { allowUnsigned: true })).toThrow(/image signature record/);
     rmSync(record(src));
