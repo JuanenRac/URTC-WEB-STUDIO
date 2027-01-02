@@ -75,6 +75,7 @@ describe('a tool panel in a page', () => {
     for (const label of labels) expect(label.control).not.toBeNull();
   });
 
+  it('sends the command of a button with the values of the controls', async () => {
     const { ctx, sent } = makeCtx();
     draw(0, ctx);
     fireEvent.change(screen.getAllByRole('spinbutton')[1], { target: { value: '300' } });
