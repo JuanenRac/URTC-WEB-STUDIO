@@ -581,7 +581,7 @@ dem, was sie tatsächlich abdeckt:
 
 2. Die Dokumentation (dieses README und seine eigenen Übersetzungen -
    `README_spa.md`, `README_ita.md`, `README_fra.md`, `README_deu.md`,
-   `README_zho.md`, `README_jpn.md`) ist
+   `README_zho.md`, `README_jpn.md`, `README_por.md`) ist
    unter **Creative Commons Attribution-ShareAlike 4.0 International
    (CC BY-SA 4.0)** verfügbar. Vollständiger Text unter
    https://creativecommons.org/licenses/by-sa/4.0/.

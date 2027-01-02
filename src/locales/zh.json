@@ -461,7 +461,8 @@
     "log_outcome_unknown": "未收到最终确认。电路板以应用程序身份应答，版本为 {{version}}，但无法据此判断运行的是否为新镜像：如有疑问请重新烧录。",
     "err_update_running": "已有更新或回读正在进行。",
     "keep_visible": "传输期间请保持此标签页可见，并让计算机保持唤醒。关闭或重新加载页面时会要求确认。",
-    "confirm_disconnect_busy": "固件传输正在进行。断开连接会中止传输，正在更新的电路板将停留在更新模式，直到完成更新或断电重启。仍要断开吗？"
+    "confirm_disconnect_busy": "固件传输正在进行。断开连接会中止传输，正在更新的电路板将停留在更新模式，直到完成更新或断电重启。仍要断开吗？",
+    "err_cancelled": "已由用户取消"
   },
   "thermal": {
     "title": "MLX90640 32x24 热成像红外相机阵列",
@@ -737,7 +738,8 @@
     "read_thermal_image": "读取热成像",
     "no_handler_notice": "此工具没有对应的 CAN 处理程序——其执行器/传感器位于机器人主板上，而非本板卡。",
     "setpoint_0_445": "设定值（0-445 C）",
-    "thermal_read_failed": "读取热成像图像失败：{{message}}"
+    "thermal_read_failed": "读取热成像图像失败：{{message}}",
+    "stale": "已 {{seconds}} 秒无数据"
   },
   "hooks": {
     "web_serial_unsupported": "此浏览器不支持 Web Serial API。请使用 Chrome 或 Edge。",
@@ -750,7 +752,10 @@
     "send_failed": "CAN 发送失败（{{description}}）：{{message}}",
     "writer_unavailable": "串口写入器不可用（端口已断开连接）。",
     "invalid_frame": "已拒绝格式错误的 CAN 帧：{{reason}}",
-    "not_connected": "未连接到 USB-CAN 适配器。"
+    "not_connected": "未连接到 USB-CAN 适配器。",
+    "invalid_id": "标识符必须是 0x000 到 0x7FF 的整数",
+    "invalid_length": "数据不能超过 8 字节",
+    "invalid_byte": "每个数据值必须是 0x00 到 0xFF 的整数"
   },
   "confirm": {
     "title_caution": "请确认",

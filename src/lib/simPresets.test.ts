@@ -8,6 +8,7 @@ const state = (connected: boolean) => ({ connected, activeToolId: 0, activeToolN
 
 describe("predefined messages and the real bus", () => {
   it("with a board connected, only a plain query is ever sent", () => {
+    expect(ALL_IDS.filter((id) => planPreset(id, state(true)).realQuery).length).toBeGreaterThan(0);
     for (const id of ALL_IDS) {
       const plan = planPreset(id, state(true));
       if (plan.realQuery) {

@@ -522,7 +522,7 @@ URTC Web Studio 版权所有 (c) 2026 JuanenRac（Electro Hobby 3D）。分发�
    https://www.gnu.org/licenses/gpl-3.0.html。
 
 2. 文档（本 README 及其自身的翻译版本——`README_spa.md`、`README_ita.md`、
-   `README_fra.md`、`README_deu.md`、`README_zho.md`、`README_jpn.md`）
+   `README_fra.md`、`README_deu.md`、`README_zho.md`、`README_jpn.md`、`README_por.md`）
    依据 **知识共享 署名-相同方式共享 4.0 国际许可协议（CC BY-SA 4.0）**
    提供。完整文本见 https://creativecommons.org/licenses/by-sa/4.0/。
 

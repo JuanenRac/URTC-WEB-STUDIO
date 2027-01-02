@@ -354,11 +354,11 @@ export function useSerialCanBus(onFrameReceived: (frame: CanFrame) => void) {
     // malformed text while the UI still logged it as a successful command.
     let invalidReason: string | null = null;
     if (!Number.isInteger(id) || id < 0 || id > 0x7FF) {
-      invalidReason = 'identifier must be an integer from 0x000 to 0x7FF';
+      invalidReason = t('hooks.invalid_id', 'identifier must be an integer from 0x000 to 0x7FF');
     } else if (data.length > 8) {
-      invalidReason = 'payload cannot exceed 8 bytes';
+      invalidReason = t('hooks.invalid_length', 'payload cannot exceed 8 bytes');
     } else if (data.some(byte => !Number.isInteger(byte) || byte < 0 || byte > 0xFF)) {
-      invalidReason = 'every payload value must be an integer from 0x00 to 0xFF';
+      invalidReason = t('hooks.invalid_byte', 'every payload value must be an integer from 0x00 to 0xFF');
     }
     if (invalidReason) {
       // It fails like a send without a connection: a caller must never take a refused frame for a sent one.

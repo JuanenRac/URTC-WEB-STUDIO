@@ -101,7 +101,7 @@ export function useFlasher(serialCan: SerialCanBus) {
   }, []);
 
   const checkCancelled = () => {
-    if (stopRequestedRef.current) throw new FlashError('Cancelled by user');
+    if (stopRequestedRef.current) throw new FlashError(t('flasher.err_cancelled', 'Cancelled by user'));
   };
 
   // crypto.subtle (Web Crypto) only exists in a secure context (HTTPS or

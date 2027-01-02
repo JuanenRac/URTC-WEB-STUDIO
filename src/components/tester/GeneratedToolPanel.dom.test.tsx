@@ -52,7 +52,29 @@ describe('a tool panel in a page', () => {
     expect(screen.getByTestId('reading-live').textContent).toContain('220');
   });
 
-  it('sends the command of a button with the values of the controls', async () => {
+  it('says a reading is old once the board stops sending it, and clears the mark when it comes back', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const { ctx, emit } = makeCtx();
+    draw(0, ctx);
+    await act(async () => { await vi.advanceTimersByTimeAsync(5000); });
+    expect(screen.getByTestId('reading-live').textContent).not.toContain('no data');
+    emit(0x135, [0x00, 0xdc]);
+    await act(async () => { await vi.advanceTimersByTimeAsync(2000); });
+    expect(screen.getByTestId('reading-live').textContent).not.toContain('no data');
+    await act(async () => { await vi.advanceTimersByTimeAsync(2000); });
+    expect(screen.getByTestId('reading-live').textContent).toContain('no data for 4 s');
+    emit(0x135, [0x00, 0xdd]);
+    expect(screen.getByTestId('reading-live').textContent).not.toContain('no data');
+  });
+
+  it('ties the label of a field to its control', () => {
+    const { ctx } = makeCtx();
+    const { container } = draw(0, ctx);
+    const labels = [...container.querySelectorAll<HTMLLabelElement>('label[for]')];
+    expect(labels.length).toBeGreaterThan(0);
+    for (const label of labels) expect(label.control).not.toBeNull();
+  });
+
     const { ctx, sent } = makeCtx();
     draw(0, ctx);
     fireEvent.change(screen.getAllByRole('spinbutton')[1], { target: { value: '300' } });

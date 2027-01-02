@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 import CRC32 from 'crc-32';
 import { CanFrame } from '../types';
 import * as generated from './generated/urtcCanIds';

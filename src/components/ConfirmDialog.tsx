@@ -9,11 +9,21 @@ import { confirmController } from '../lib/confirmController';
 export const ConfirmDialog: React.FC = () => {
   const request = useSyncExternalStore(confirmController.subscribe, confirmController.getSnapshot);
   const cancelRef = useRef<HTMLButtonElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!request) return;
     cancelRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') confirmController.answer(false); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') confirmController.answer(false);
+      if (e.key !== 'Tab') return;
+      // the focus stays inside the question while it is open
+      const buttons = [...(boxRef.current?.querySelectorAll('button') ?? [])];
+      if (buttons.length === 0) return;
+      e.preventDefault();
+      const at = buttons.indexOf(document.activeElement as HTMLButtonElement);
+      buttons[(at + (e.shiftKey ? buttons.length - 1 : 1)) % buttons.length].focus();
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [request]);
@@ -24,7 +34,7 @@ export const ConfirmDialog: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) confirmController.answer(false); }}>
-      <div role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message"
+      <div ref={boxRef} role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message"
         className={`w-full max-w-md rounded-2xl border bg-slate-900 p-5 shadow-2xl ${danger ? 'border-red-700/70' : 'border-amber-600/60'}`}>
         <div className="flex items-start gap-3">
           <div className={`mt-0.5 ${danger ? 'text-red-400' : 'text-amber-400'}`}><Icon className="w-6 h-6" /></div>

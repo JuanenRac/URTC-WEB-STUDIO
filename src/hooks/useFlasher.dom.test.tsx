@@ -291,7 +291,13 @@ describe('flashMain: the signing key', () => {
     expect(text(s.hook).log.some(l => l.includes('bbbbbbbbbbbbbbbb'))).toBe(true);
   });
 
-  it('takes the key of the record over the manifest and survives a version query that fails', async () => {
+  it('takes the key of the record over the manifest', async () => {
+    vi.mocked(queryMainVersion).mockResolvedValue(bootloader({ bootKeyId: 'c3'.repeat(8) }));
+    const s = setup();
+    expect(await attempt(() => s.hook.result.current.flashMain(image(), key({ signature: new Uint8Array(0), record: record(0xC3), refuseKeyMismatch: true })))).toBe('');
+  });
+
+  it('survives a version query that fails', async () => {
     vi.mocked(queryMainVersion).mockRejectedValue(new Error('bus'));
     const s = setup();
     expect(await attempt(() => s.hook.result.current.flashMain(image(), key({ signature: new Uint8Array(0), record: record(0xC3), refuseKeyMismatch: true })))).toBe('');

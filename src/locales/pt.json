@@ -461,7 +461,8 @@
     "log_outcome_unknown": "Não chegou a confirmação final. A placa responde como aplicação com a versão {{version}}, o que não permite saber se é a imagem nova que está a correr: em caso de dúvida, volte a gravar.",
     "err_update_running": "Já está em curso uma atualização ou uma leitura.",
     "keep_visible": "Mantenha este separador visível e o computador ativo enquanto durar a transferência. Fechar ou recarregar a página pede confirmação.",
-    "confirm_disconnect_busy": "Há uma transferência de firmware em curso. Desligar interrompe-a, e uma placa que está a ser atualizada fica em modo de atualização até ser atualizada ou desligada e ligada. Desligar mesmo assim?"
+    "confirm_disconnect_busy": "Há uma transferência de firmware em curso. Desligar interrompe-a, e uma placa que está a ser atualizada fica em modo de atualização até ser atualizada ou desligada e ligada. Desligar mesmo assim?",
+    "err_cancelled": "Cancelado pelo utilizador"
   },
   "thermal": {
     "title": "Câmara Térmica Infravermelha MLX90640 de 32x24",
@@ -737,7 +738,8 @@
     "read_thermal_image": "Ler Imagem Térmica",
     "no_handler_notice": "Não há manipulador CAN para esta ferramenta - o seu atuador/sensor reside na placa principal do robô, não nesta placa.",
     "setpoint_0_445": "Setpoint (0-445 C)",
-    "thermal_read_failed": "A leitura da imagem térmica falhou: {{message}}"
+    "thermal_read_failed": "A leitura da imagem térmica falhou: {{message}}",
+    "stale": "sem dados há {{seconds}} s"
   },
   "hooks": {
     "web_serial_unsupported": "A API Web Serial não é suportada por este navegador. Utilize o Chrome ou o Edge.",
@@ -750,7 +752,10 @@
     "send_failed": "Falha ao enviar trama CAN ({{description}}): {{message}}",
     "writer_unavailable": "O escritor da porta série não está disponível (porta desligada).",
     "invalid_frame": "Trama CAN inválida rejeitada: {{reason}}",
-    "not_connected": "Sem ligação a um adaptador USB-CAN."
+    "not_connected": "Sem ligação a um adaptador USB-CAN.",
+    "invalid_id": "o identificador tem de ser um inteiro de 0x000 a 0x7FF",
+    "invalid_length": "os dados não podem exceder 8 bytes",
+    "invalid_byte": "cada valor dos dados tem de ser um inteiro de 0x00 a 0xFF"
   },
   "confirm": {
     "title_caution": "Confirme, por favor",

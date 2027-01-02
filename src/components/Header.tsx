@@ -88,7 +88,7 @@ export const Header: React.FC<HeaderProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-lg font-bold text-slate-100 tracking-tight">{t('header.title', 'URTC Web Studio')}</h1>
-                <button
+                {!isConnected && <button
                   onClick={() => onSetFirmwareVersion(firmwareVersion.startsWith('0.0') ? '0.1.0' : '0.0.0')}
                   className={`px-2 py-0.5 rounded text-xs font-mono font-semibold border transition-all flex items-center gap-1 ${
                     firmwareVersion.startsWith('0.0')
@@ -101,7 +101,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <span className="text-[10px] opacity-75">
                     ({firmwareVersion.startsWith('0.0') ? t('header.tools_count_10', '12 Tools') : t('header.tools_count_11', '25 Tools')})
                   </span>
-                </button>
+                </button>}
               </div>
               <p className="text-xs text-slate-400">{t('header.subtitle', 'Universal Robot Tool Controller • Open Hardware Studio')}</p>
             </div>

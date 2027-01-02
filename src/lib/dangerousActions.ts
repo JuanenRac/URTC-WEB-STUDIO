@@ -1,3 +1,4 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // Which actions ask "are you sure?" before anything leaves for the board, and
 // how serious each one is. The rule is the same in every panel: anything that
 // moves, heats, fires, cuts or writes to the board's memory is confirmed;

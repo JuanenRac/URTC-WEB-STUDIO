@@ -1,5 +1,5 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 export const Section: React.FC<{ title: string; subtitle?: string; children: React.ReactNode; className?: string }> = ({ title, subtitle, children, className }) => (
@@ -12,12 +12,17 @@ export const Section: React.FC<{ title: string; subtitle?: string; children: Rea
   </div>
 );
 
-export const Field: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
-  <div className="space-y-1">
-    <label className="block text-[11px] font-semibold text-slate-400">{label}</label>
-    {children}
-  </div>
-);
+// the label belongs to its control: a single input, select or textarea takes the id the label points to; anything else is a named group
+export const Field: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => {
+  const id = useId();
+  const only = React.isValidElement<{ id?: string }>(children) && ['input', 'select', 'textarea'].includes(children.type as string) ? children : null;
+  return (
+    <div className="space-y-1" {...(only ? {} : { role: 'group', 'aria-labelledby': `${id}-label` })}>
+      <label id={`${id}-label`} htmlFor={only ? only.props.id ?? id : undefined} className="block text-[11px] font-semibold text-slate-400">{label}</label>
+      {only ? React.cloneElement(only, { id: only.props.id ?? id }) : children}
+    </div>
+  );
+};
 
 export const inputCls = "w-full px-2.5 py-1.5 bg-slate-950 border border-slate-700 rounded-lg text-xs font-mono text-slate-200 focus:outline-none focus:border-purple-500";
 export const btnCls = "px-3 py-1.5 bg-slate-800 hover:bg-slate-700 disabled:opacity-40 border border-slate-700 rounded-lg text-xs font-semibold text-slate-200 transition whitespace-nowrap";
